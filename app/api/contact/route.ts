@@ -103,7 +103,10 @@ export async function POST(req: Request) {
         from: process.env.LEAD_FROM_EMAIL ?? "SKOX <onboarding@resend.dev>",
         to: [to],
         reply_to: lead.email,
-        subject: `Operations review: ${lead.company || lead.name}`,
+        subject:
+          lead.projectType === "survey_5_address"
+            ? `Free sample, 5 addresses: ${lead.company || lead.name}`
+            : `Operations review: ${lead.company || lead.name}`,
         text,
       }),
     });
