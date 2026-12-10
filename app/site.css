@@ -555,3 +555,14 @@
   .ub .mock-before, .ub .hero-stroke { display:none; }
   .ub .btn.pulse .dot { animation:none; }
 }
+
+/* Free sample on a trade page (/surveying): copy left, form right. */
+.ub .sample { background:var(--sky); margin:12px 12px 0; border-radius:var(--r-stage); }
+.ub .sample h2 { margin-top:10px; }
+.ub .sample .intro { margin-top:18px; color:var(--ink-2); font-size:18px; }
+.ub .sample .steps { margin-top:28px; }
+.ub .sample-proof { margin-top:24px; color:var(--ink-2); }
+.ub .sample-form, .ub .sample-sent { background:var(--sheet); border-radius:var(--r-panel); padding:28px; box-shadow:var(--sh-sheet); }
+.ub .sample-sent h3 { margin:0 0 8px; }
+.ub .sample textarea { min-height:150px; }
+@media (max-width:980px) { .ub .sample .c7-12 { margin-top:32px; } .ub .sample-form { padding:20px; } }

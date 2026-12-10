@@ -37,6 +37,8 @@ export type Industry = {
     source: string;
   };
   review: { intro: string; steps: { title: string; body?: string }[]; proof: string };
+  /** A free sample offered on the page, under the hero, with its own form. */
+  sample?: { link: string; title: string; intro: string; steps: { title: string; body?: string }[]; proof: string };
 };
 
 const WAGE =
@@ -101,6 +103,17 @@ export const industries: Industry[] = [
       intro: "60 to 90 minutes, in your office or on a screen share.",
       steps: [{ title: "Show us how a job comes in." }, { title: "Get a proposal in your numbers." }, { title: "Decide. It's good for 14 days." }],
       proof: "The job above is a sample. A desk like it is in testing at a Florida survey firm; its name and hours go here when the owner says yes.",
+    },
+    sample: {
+      link: "Or send us 5 addresses, free",
+      title: "Send us 5 addresses. Get the research packets free.",
+      intro: "Your next 5 jobs, researched by tomorrow: appraiser card, aerials, recorded plat and deed, in one named folder per job. No call needed.",
+      steps: [
+        { title: "Send the addresses.", body: "Five upcoming jobs and the county." },
+        { title: "Get the packets.", body: "Within one business day, one folder per job." },
+        { title: "Decide.", body: "If it saves you time, we talk about every job. If not, keep the packets." },
+      ],
+      proof: "On a real run, one address became a full packet in 15.3 seconds, straight from county public records.",
     },
   },
   {

@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Figures, ReadyList, ReviewSection, SectionHead, Steps } from "@/components/site/Bits";
 import { home, nav, review, site, stills } from "@/content/site";
 import { industries, industryBySlug } from "@/content/industries";
+import { SampleForm } from "@/components/site/SampleForm";
 
 /** One question page per industry, from content/industries.ts. */
 export const dynamicParams = false;
@@ -55,9 +56,15 @@ export default async function IndustryPage({ params }: { params: Promise<{ indus
                   <Link className="btn paper" href={reviewHref} data-cta="hero">
                     {nav.action.label} <span className="dot" />
                   </Link>
-                  <Link className="link" href="#job">
-                    See the whole job
-                  </Link>
+                  {industry.sample ? (
+                    <Link className="link" href="#sample" data-cta="hero-sample">
+                      {industry.sample.link}
+                    </Link>
+                  ) : (
+                    <Link className="link" href="#job">
+                      See the whole job
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
@@ -66,6 +73,23 @@ export default async function IndustryPage({ params }: { params: Promise<{ indus
             </div>
           </div>
         </div>
+
+        {industry.sample && (
+          <section id="sample" className="sample">
+            <div className="wrap grid">
+              <div className="c1-5 sample-copy">
+                <p className="q">Free sample</p>
+                <h2>{industry.sample.title}</h2>
+                <p className="intro">{industry.sample.intro}</p>
+                <Steps steps={industry.sample.steps} />
+                <p className="small sample-proof">{industry.sample.proof}</p>
+              </div>
+              <div className="c7-12">
+                <SampleForm />
+              </div>
+            </div>
+          </section>
+        )}
 
         <section id="job">
           <div className="wrap">
