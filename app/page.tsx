@@ -6,7 +6,7 @@ import { HowDesk } from "@/components/site/HowDesk";
 import { WorkCards } from "@/components/site/WorkCards";
 import { SoftwarePicker } from "@/components/site/SoftwarePicker";
 import { CostCalculator } from "@/components/site/CostCalculator";
-import { Figures, ReviewSection, SectionHead, Strike } from "@/components/site/Bits";
+import { FaqSection, Figures, ReviewSection, SectionHead, Strike } from "@/components/site/Bits";
 import { home, nav, quoteDeskMock } from "@/content/site";
 import { industries } from "@/content/industries";
 
@@ -125,32 +125,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="faq">
-          <div className="wrap">
-            <SectionHead title={home.faq.title} gap={40} />
-            <dl className="faq">
-              {home.faq.items.map((item) => (
-                <div key={item.q}>
-                  <dt>{item.q}</dt>
-                  <dd>
-                    <p className="a">{item.a}</p>
-                    <p className="more">{item.more}</p>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                mainEntity: home.faq.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: `${item.a} ${item.more}` } })),
-              }),
-            }}
-          />
-        </section>
+        <FaqSection title={home.faq.title} items={home.faq.items} />
 
         <ReviewSection title={home.review.title} intro={home.review.intro} steps={home.review.steps} cta={home.review.cta} proofTitle={home.review.proofTitle} proof={home.review.proof} />
       </main>
