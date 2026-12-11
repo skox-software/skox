@@ -233,6 +233,38 @@ const recordsFolder: DeskMock = {
   before: { src: "/brand/stills/pile.jpg", alt: "", title: "Today: the same folder, by hand.", line: "A text, the truck, an inbox, the paper tray, the camera roll, the filing box.", hand: "30:00" },
 };
 
+const plumbingQuote: DeskMock = {
+  desk: "Quote Desk",
+  inbox: [
+    { kind: "Web form", label: "Request: replace a 50-gallon water heater" },
+    { kind: "Photos", label: "4 photos: the tank, the venting, the shutoff" },
+    { kind: "Property record", label: "County appraiser: built 1998, one story" },
+    { kind: "Your notes", label: "Voice memo from the site visit" },
+  ],
+  work: [
+    { label: "Read the request and the photos", time: "0:09" },
+    { label: "Pulled the property record", time: "0:12" },
+    { label: "Read your site-visit notes", time: "0:07" },
+    { label: "Listed parts and labor from your notes", time: "0:15" },
+    { label: "Flagged it: no expansion tank in the photos", time: "0:03" },
+    { label: "Laid out the job, ready for your price", time: "0:41" },
+  ],
+  out: {
+    title: "Quote: water heater swap, sample home",
+    lines: ["Parts and labor laid out from your notes and photos", "No expansion tank in the photos: flagged", "Price left blank. That's yours."],
+    stamp: "Waiting on your price",
+    action: "Price it",
+  },
+  meter: [
+    { n: "80", label: "quotes laid out" },
+    { n: "40", label: "office hours back" },
+    { n: "$1,234", label: "of payroll not spent" },
+  ],
+  meterNote: `Sample shop: 80 quotes a month at 30 minutes each of writing them up at night, ${NOTE}`,
+  total: "1:27",
+  before: { src: "/brand/stills/hvac.jpg", alt: "", title: "Today: the same quote, at 9:47 pm.", line: "The photos, the notes, the property record, the price book. 80 times a month.", hand: "30:00" },
+};
+
 export const demos: Demo[] = [
   {
     slug: "desk",
@@ -280,14 +312,14 @@ export const demos: Demo[] = [
   {
     slug: "quote",
     keywords: ["QUOTE"],
-    title: "Quote Desk demo: the quote drafted from the records",
-    description: "A new address comes in; the Quote Desk pulls the records, finds your prior jobs nearby and drafts the quote from your rate sheet. You approve it.",
+    title: "Quote Desk demo: the job laid out, ready for your price",
+    description: "A request comes in; the Quote Desk reads the photos, the property record and your notes and lays out the whole job for your price. You approve.",
     eyebrow: "Sample desk: the Quote Desk",
-    h1: "The quote, drafted before you get home.",
-    lead: "A new address comes in. The desk pulls the property records, finds your prior jobs nearby and lays out the quote from your rate sheet. Nothing goes out without you.",
-    scenarios: [{ tab: "Quote", key: "quote", mock: quoteDeskMock }],
-    stops: ["The price.", "Anything the records won't give. It says so, never guesses.", "The customer."],
-    trade: "Surveying",
+    h1: "It's 9:47 pm. The quote's already laid out.",
+    lead: "A request comes in. The desk reads the photos, pulls the property record and your site notes, and lays out the whole job, ready for your price. It doesn't guess a number and it doesn't send a thing.",
+    scenarios: [{ tab: "Quote", key: "quote", mock: plumbingQuote }],
+    stops: ["The price.", "Anything the photos and notes don't settle. It flags it, never guesses.", "Sending the quote and the customer."],
+    trade: "HVAC and plumbing",
   },
   {
     slug: "intake",
