@@ -566,3 +566,19 @@
 .ub .sample-sent h3 { margin:0 0 8px; }
 .ub .sample textarea { min-height:150px; }
 @media (max-width:980px) { .ub .sample .c7-12 { margin-top:32px; } .ub .sample-form { padding:20px; } }
+
+/* The cost calculator under the ledger: the owner's own arithmetic. */
+.ub .calc { margin-top:40px; padding:28px; background:var(--sheet); border-radius:var(--r-panel); box-shadow:var(--sh-sheet); }
+.ub .calc h3 { font-size:22px; }
+.ub .calc > .small { color:var(--ink-2); margin-top:6px; }
+.ub .calc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px; }
+.ub .calc .field label { display:block; font-size:var(--t-s); color:var(--ink-2); margin-bottom:6px; }
+.ub .calc .field input { width:100%; min-height:44px; padding:10px 12px; font:500 18px/1.2 var(--body); font-variant-numeric:tabular-nums; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-field); }
+.ub .calc .field input:focus-visible { outline:2px solid var(--blue); outline-offset:1px; }
+.ub .calc-out { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; padding-top:20px; border-top:2px solid var(--ink); }
+.ub .calc-out > div { display:flex; flex-direction:column; gap:4px; }
+.ub .calc-out strong { font-family:var(--display); font-weight:800; font-size:var(--t-stat); line-height:1; letter-spacing:var(--tr-display); }
+.ub .calc-out .desk strong { color:var(--blue); }
+.ub .calc-out .small { color:var(--ink-2); }
+.ub .calc .btn { margin-top:20px; }
+@media (max-width:700px) { .ub .calc { padding:20px; } .ub .calc-grid, .ub .calc-out { grid-template-columns:1fr; } }

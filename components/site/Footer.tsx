@@ -2,9 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import lockup from "@/public/brand/lockup-dark.png";
 import { footer } from "@/content/site";
+import { AgentWidget } from "@/components/AgentWidget";
 
 export function Footer() {
   return (
+    <>
+    <AgentWidget />
     <footer>
       <div className="wrap grid">
         <div className="c1-4">
@@ -31,5 +34,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

@@ -5,6 +5,7 @@ import { ApprovalSlip } from "@/components/site/ApprovalSlip";
 import { HowDesk } from "@/components/site/HowDesk";
 import { WorkCards } from "@/components/site/WorkCards";
 import { SoftwarePicker } from "@/components/site/SoftwarePicker";
+import { CostCalculator } from "@/components/site/CostCalculator";
 import { Figures, ReviewSection, SectionHead, Strike } from "@/components/site/Bits";
 import { home, nav, quoteDeskMock } from "@/content/site";
 import { industries } from "@/content/industries";
@@ -120,6 +121,7 @@ export default function Home() {
           <div className="wrap">
             <SectionHead title={math.title} intro={math.intro} gap={40} />
             <Figures hire={math.hire} desk={math.desk} source={math.source} />
+            <CostCalculator />
           </div>
         </section>
 
