@@ -248,7 +248,7 @@ export const home = {
     title: "Work we've done.",
     intro: "Real jobs, no names. Names go up when owners say yes.",
     items: [
-      { status: "In testing", who: "A Florida land survey firm", what: "Type an address. The county records for the job land in its folder." },
+      { status: "In testing", who: "A Florida land survey firm", what: "Type an address. The county records for the job land in its folder. The work it takes on was four people's, at $20 an hour." },
       { status: "Running daily", who: "Our own office", what: "Leads file themselves and unsubscribes are honored on their own. Our own office runs on desks." },
       { status: "Shipped", who: "A medical clinic", what: "A point of sale, with every product set up by SKU." },
       { status: "Shipped", who: "Client dashboards", what: "Spotify, TikTok, Instagram, Authorize.net and Acuity on one screen." },
@@ -273,6 +273,24 @@ export const home = {
       points: ["You keep the other three quarters", "There's a minimum; the review tells you if your work clears it", "Not running the agreed jobs by day 90? Cancel and keep what was built"],
     },
     source: "Wage: US median for secretaries and administrative assistants, Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025.",
+    /**
+     * The owner's own arithmetic, not a price list. The default wage is the
+     * same loaded BLS admin rate the hero meter uses ($926 for 30 hours).
+     */
+    calculator: {
+      title: "What one job costs you now.",
+      intro: "Pick the job you'd hand off first. Rough numbers are fine.",
+      jobs: "Times a month",
+      minutes: "Minutes each, by hand",
+      wage: "Hourly cost of whoever does it ($)",
+      defaultWage: 31,
+      nowLabel: "Costs you now, a month",
+      hoursUnit: "office hours",
+      deskLabel: "A desk, roughly",
+      deskUnit: "a month, at the quarter rule",
+      note: "An estimate, not a quote. There's a minimum and a one-time setup; the review sets both in your real numbers.",
+      cta: "Bring these numbers to the review",
+    },
   },
   /** Every line is a sourced figure from docs/research/small-business-busywork-evidence.md §8. */
   now: {

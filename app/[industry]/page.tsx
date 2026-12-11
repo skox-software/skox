@@ -5,10 +5,13 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { DeskMockup } from "@/components/site/DeskMockup";
 import Link from "next/link";
-import { Figures, ReadyList, ReviewSection, SectionHead, Steps } from "@/components/site/Bits";
+import { FaqSection, Figures, ReadyList, ReviewSection, SectionHead, Steps } from "@/components/site/Bits";
 import { home, nav, review, site, stills } from "@/content/site";
 import { industries, industryBySlug } from "@/content/industries";
 import { SampleForm } from "@/components/site/SampleForm";
+
+/** Owner questions every trade page shares with the homepage, after the trade's own. */
+const SHARED_FAQ = home.faq.items.filter((item) => item.q === "Do we have to change our software?" || item.q === "Is our data safe?");
 
 /** One question page per industry, from content/industries.ts. */
 export const dynamicParams = false;
@@ -121,6 +124,8 @@ export default async function IndustryPage({ params }: { params: Promise<{ indus
             <Figures hire={industry.math.hire} desk={industry.math.desk} source={industry.math.source} />
           </div>
         </section>
+
+        <FaqSection title={home.faq.title} items={[...industry.faq, ...SHARED_FAQ]} />
 
         <ReviewSection
           href={reviewHref}

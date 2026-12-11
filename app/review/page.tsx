@@ -13,10 +13,12 @@ export const metadata: Metadata = {
 };
 
 
-export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ industry?: string; software?: string }> }) {
-  const { industry, software } = await searchParams;
+export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ industry?: string; software?: string; estimate?: string }> }) {
+  const { industry, software, estimate } = await searchParams;
   /** From the homepage software picker: the owner already told us what they run. */
   const picked = typeof software === "string" ? software.trim().slice(0, 60) : "";
+  /** From the homepage calculator: the numbers the owner already entered. */
+  const estimated = typeof estimate === "string" ? estimate.trim().slice(0, 160) : "";
   return (
     <div className="ub">
       <Header />
@@ -35,7 +37,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
         </div>
         <div className="wrap grid review-body">
           <div className="c1-6">
-            <ReviewForm initialIndustry={typeof industry === "string" ? industry.slice(0, 120) : ""} software={picked} />
+            <ReviewForm initialIndustry={typeof industry === "string" ? industry.slice(0, 120) : ""} software={picked} estimate={estimated} />
           </div>
           <div className="side" style={{ gridColumn: "8 / 13" }}>
             <ReadyList {...review.ready} />

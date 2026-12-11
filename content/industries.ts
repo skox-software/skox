@@ -1,5 +1,6 @@
 import { quoteDeskJob, quoteDeskMock, type SheetRow, type TicketHead } from "@/content/site";
 import type { DeskMock } from "@/components/site/DeskMockup";
+import type { FaqItem } from "@/components/site/Bits";
 
 /**
  * One question page per industry. A page ships only when a sample desk runs
@@ -30,6 +31,8 @@ export type Industry = {
   strip?: { n: string; label: string }[];
   job: { title: string; intro: string; steps: { title: string; body?: string }[] };
   stops: { title: string; intro: string; items: string[] };
+  /** Trade questions for the FAQ block and its FAQPage markup. Only facts already on this page: never invent proof. */
+  faq: FaqItem[];
   math: {
     intro: string;
     hire: { amount: string; unit: string; title: string; points: string[] };
@@ -93,6 +96,11 @@ export const industries: Industry[] = [
       intro: "These stay with a person, every time.",
       items: ["The quote amount.", "Anything a county won't give. It says so, never guesses.", "The client."],
     },
+    faq: [
+      { q: "Which county records does it pull?", a: "The appraiser record, the plat and deed, the flood zone, and zoning and setbacks.", more: "It also finds your own prior jobs nearby. Anything a county won't give, it says so and never guesses." },
+      { q: "Who sets the quote amount?", a: "You do. The desk drafts the quote from your rate sheet.", more: "The quote amount and the client stay with a person, every time." },
+      { q: "Can we try it before a review?", a: "Yes. Send us 5 addresses and get the research packets free.", more: "Within one business day you get one folder per job: appraiser card, aerials, recorded plat and deed. No call needed." },
+    ],
     math: {
       intro: "",
       hire: { amount: "$47,540", unit: "a year, before benefits", title: "The next office hire", points: ["Every year they stay", "Weeks to learn the county sites", "Out sick in busy season"] },
@@ -196,6 +204,11 @@ export const industries: Industry[] = [
       intro: "These stay with a person, every time.",
       items: ["Sending the vendor.", "Anything outside your rules. It says so, never guesses.", "The tenant and the owner."],
     },
+    faq: [
+      { q: "How does it decide how urgent a request is?", a: "From your rules, not its own.", more: "It reads the request and any photo, checks the lease and the unit's history, then sets the urgency your rulebook gives. Anything outside your rules, it says so and never guesses." },
+      { q: "Which vendor does it pick?", a: "The one on your vendor list for that building.", more: "The work order carries the photos, access notes and the not-to-exceed amount from your rulebook." },
+      { q: "Does it send the work order?", a: "No. Your coordinator approves and sends it.", more: "Sending the vendor, the tenant and the owner stay with a person, every time." },
+    ],
     math: {
       intro: "",
       hire: { amount: "$47,540", unit: "a year, before benefits", title: "The next maintenance coordinator", points: ["Every year they stay", "Weeks to learn the buildings", "Out sick when the pipes freeze"] },
@@ -264,6 +277,11 @@ export const industries: Industry[] = [
       intro: "These stay with a person, every time.",
       items: ["The exam and the commitment.", "Anything the records don't settle. It says so, never guesses.", "Buyers, sellers, lenders and agents."],
     },
+    faq: [
+      { q: "Which records does it pull?", a: "The vesting deed, open mortgages, liens, judgments, HOA records and property tax status.", more: "Then it lists the requirements to clear and files it all in the order folder." },
+      { q: "Does it examine the title?", a: "No. The exam and the commitment stay with your examiner.", more: "Anything the records don't settle, it says so and never guesses." },
+      { q: "Does it talk to buyers or lenders?", a: "No.", more: "Buyers, sellers, lenders and agents stay with your team." },
+    ],
     math: {
       intro: "",
       hire: { amount: "$47,540", unit: "a year, before benefits", title: "The next office hire", points: ["Every year they stay", "Weeks to learn the county records", "Out sick at month-end closings"] },
@@ -332,6 +350,11 @@ export const industries: Industry[] = [
       intro: "These stay with a person, every time.",
       items: ["Signing and filing.", "A payee it can't match. It says so, never guesses.", "The client conversation."],
     },
+    faq: [
+      { q: "What does it do with the W-9s?", a: "Reads every one: name, TIN and address.", more: "Then it matches payees to the client's books and drafts requests for the W-9s that are missing." },
+      { q: "Does it handle card payments?", a: "Yes. It leaves card payments out of the 1099 totals.", more: "Then it prepares the 1099-NEC and 1099-MISC batch for your preparer." },
+      { q: "Does it file the 1099s?", a: "No. Your preparer reviews, signs and files.", more: "A payee it can't match, it says so and never guesses. The client conversation stays with you." },
+    ],
     math: {
       intro: "",
       hire: { amount: "$47,540", unit: "a year, before benefits", title: "The next office hire", points: ["Every year they stay", "Hired for one season, gone by spring", "Out sick in January"] },
@@ -400,6 +423,11 @@ export const industries: Industry[] = [
       intro: "These stay with a person, every time.",
       items: ["Taking the case.", "A possible conflict. It flags it, never clears it.", "Legal advice and the client relationship."],
     },
+    faq: [
+      { q: "Does it clear conflicts?", a: "No. It runs the names against your conflict list and flags a possible conflict.", more: "It never clears one. That call stays with your attorney." },
+      { q: "What does it set up for a new matter?", a: "It opens the matter in your practice system and sends the intake forms.", more: "It chases what's missing and drafts the engagement letter from your template, without sending it." },
+      { q: "Does it give legal advice?", a: "No.", more: "Taking the case, legal advice and the client relationship stay with a person, every time." },
+    ],
     math: {
       intro: "",
       hire: { amount: "$47,540", unit: "a year, before benefits", title: "The next office hire", points: ["Every year they stay", "Weeks to learn your intake rules", "Out sick when the phones ring"] },
@@ -468,6 +496,11 @@ export const industries: Industry[] = [
       intro: "These stay with a person, every time.",
       items: ["Issuing the certificate.", "Coverage that doesn't match. It flags it, never bends it.", "Binding, quoting and the client."],
     },
+    faq: [
+      { q: "How does it check a certificate request?", a: "It reads the contract clause and checks it against the client's policies in your system.", more: "Coverage that doesn't match, it flags and never bends." },
+      { q: "What wording does it use?", a: "Only your approved endorsements, drafted on ACORD 25.", more: "It also logs the holder for renewal reminders." },
+      { q: "Does it issue certificates or bind coverage?", a: "No. Your account manager issues the certificate.", more: "Binding, quoting and the client stay with your team." },
+    ],
     math: {
       intro: "",
       hire: { amount: "$47,540", unit: "a year, before benefits", title: "The next office hire", points: ["Every year they stay", "Weeks to learn your carriers", "Out sick at renewal season"] },
@@ -536,6 +569,11 @@ export const industries: Industry[] = [
       intro: "These stay with a person, every time.",
       items: ["Signing and submitting.", "A requirement it can't confirm. It says so, never guesses.", "The customer, the inspector and the crew."],
     },
+    faq: [
+      { q: "What goes in the permit packet?", a: "The application, filled from the signed contract, plus your license and insurance.", more: "It also lists the inspections to schedule." },
+      { q: "How does it handle lien waivers?", a: "It requests them from your suppliers and tracks which ones came back.", more: "You see what's still out before you need it." },
+      { q: "Does it submit the permit?", a: "No. You submit and sign.", more: "A requirement it can't confirm, it says so and never guesses. The customer, the inspector and the crew stay with you." },
+    ],
     math: {
       intro: "",
       hire: { amount: "$47,540", unit: "a year, before benefits", title: "The next office hire", points: ["Every year they stay", "Weeks to learn each county's portal", "Out sick in the busy season"] },
@@ -604,6 +642,11 @@ export const industries: Industry[] = [
       intro: "These stay with a person, every time.",
       items: ["Anything clinical.", "A coverage answer it can't confirm. It says so, never guesses.", "The patient conversation."],
     },
+    faq: [
+      { q: "What does it set up for a new patient?", a: "It reads the intake forms and the insurance card and creates the patient in your system.", more: "Then it prepares the visit's paperwork. Your front desk confirms." },
+      { q: "Does it check insurance eligibility?", a: "Yes. It checks eligibility with the payer and notes the coverage.", more: "A coverage answer it can't confirm, it says so and never guesses." },
+      { q: "Does it touch anything clinical?", a: "No.", more: "Anything clinical and the patient conversation stay with your team. Missing intake answers are flagged for the front desk." },
+    ],
     math: {
       intro: "",
       hire: { amount: "$47,540", unit: "a year, before benefits", title: "The next office hire", points: ["Every year they stay", "Weeks to learn your payers", "Out sick on a full schedule"] },
@@ -672,6 +715,11 @@ export const industries: Industry[] = [
       intro: "These stay with a person, every time.",
       items: ["Sending the invoice and paying the carrier.", "A mismatch. It flags it, never pays it.", "Shippers, carriers and disputes."],
     },
+    faq: [
+      { q: "What does it match?", a: "The signed BOL and proof of delivery against the rate confirmation.", more: "It checks pieces, weight and the delivery date." },
+      { q: "Does it handle accessorials?", a: "Yes, with their receipts, like a lumper receipt.", more: "Then it drafts the shipper's invoice and the carrier's pay with the documents attached." },
+      { q: "Does it pay carriers?", a: "No. A mismatch is flagged, never paid.", more: "Sending invoices, paying carriers and handling disputes stay with your team." },
+    ],
     math: {
       intro: "",
       hire: { amount: "$47,540", unit: "a year, before benefits", title: "The next office hire", points: ["Every year they stay", "Weeks to learn your TMS", "Out sick at month-end"] },
@@ -740,6 +788,11 @@ export const industries: Industry[] = [
       intro: "These stay with a person, every time.",
       items: ["Sending the invoice.", "A price it can't find. It says so, never guesses.", "The customer and the tech."],
     },
+    faq: [
+      { q: "How does it price a ticket?", a: "Labor and parts, from your price book.", more: "It reads the tech's notes and photos first. A price it can't find, it says so and never guesses." },
+      { q: "Does it apply service agreements?", a: "Yes. It checks the customer's agreement and applies the discount.", more: "It also logs warranty parts." },
+      { q: "Does it send the invoice?", a: "No. It drafts it in QuickBooks and your office sends it.", more: "The customer and the tech stay with you." },
+    ],
     math: {
       intro: "",
       hire: { amount: "$47,540", unit: "a year, before benefits", title: "The next office hire", points: ["Every year they stay", "Weeks to learn your price book", "Out sick in the first heat wave"] },

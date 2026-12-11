@@ -48,10 +48,10 @@ const EMPTY: Lead = {
  * lands on /review/booked so the platforms see a real URL. Nothing is sent
  * until the visitor presses the button.
  */
-export function ReviewForm({ initialIndustry = "", software = "" }: { initialIndustry?: string; software?: string }) {
+export function ReviewForm({ initialIndustry = "", software = "", estimate = "" }: { initialIndustry?: string; software?: string; estimate?: string }) {
   const [lead, setLead] = useState<Lead>({ ...EMPTY, industry: initialIndustry });
   /** From the homepage picker: shown as a lead-in above the box, joined on send. The visitor types only the job. */
-  const leadIn = software ? `We use ${software}.` : "";
+  const leadIn = [software ? `We use ${software}.` : "", estimate ? `Our estimate: ${estimate}.` : ""].filter(Boolean).join(" ");
   const outgoing = (l: Lead): Lead => (leadIn && l.broken.trim() ? { ...l, broken: `${leadIn} ${l.broken.trim()}` } : l);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [state, setState] = useState<"idle" | "sending" | "failed">("idle");

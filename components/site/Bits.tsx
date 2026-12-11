@@ -116,3 +116,37 @@ export function ReadyList({ title, items }: { title: string; items: readonly { t
     </div>
   );
 }
+
+export type FaqItem = { q: string; a: string; more: string };
+
+/** "Questions owners ask": the list, plus FAQPage markup built from the same items. */
+export function FaqSection({ title, items }: { title: string; items: readonly FaqItem[] }) {
+  return (
+    <section id="faq">
+      <div className="wrap">
+        <SectionHead title={title} gap={40} />
+        <dl className="faq">
+          {items.map((item) => (
+            <div key={item.q}>
+              <dt>{item.q}</dt>
+              <dd>
+                <p className="a">{item.a}</p>
+                <p className="more">{item.more}</p>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: `${item.a} ${item.more}` } })),
+          }),
+        }}
+      />
+    </section>
+  );
+}
