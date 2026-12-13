@@ -138,6 +138,47 @@
 .ub .stage .lead { font-size:var(--t-lead); line-height:1.4; max-width:34ch; margin-top:28px; }
 .ub .stage .actions { display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-top:34px; }
 
+/* ── home: the real run. A navy stage over survey points, the recording as a lit screen. ── */
+.ub .run-hero { padding:12px 12px 0; }
+.ub .run-stage { position:relative; isolation:isolate; overflow:hidden; border-radius:var(--r-stage); color:var(--on-dark);
+  background:radial-gradient(120% 80% at 70% 0%, #12306F 0%, #0A1A3F 45%, #071026 100%); }
+.ub .run-stage::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:url(/hero/parcel-dots.svg) center/cover no-repeat; opacity:.55;
+  -webkit-mask-image:radial-gradient(90% 70% at 70% 30%, #000 30%, transparent 85%); mask-image:radial-gradient(90% 70% at 70% 30%, #000 30%, transparent 85%); }
+.ub .run-stage > .wrap { padding-top:72px; padding-bottom:64px; }
+.ub .run-copy { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:20px 56px; align-items:end; }
+.ub .run-copy > * { min-width:0; }
+.ub .run-hero h1 { font-size:clamp(42px,5.2vw,80px); line-height:.96; letter-spacing:-0.035em; max-width:12ch; }
+.ub .run-side .lead { font-size:var(--t-lead); line-height:1.4; color:var(--on-dark-2); max-width:34ch; }
+.ub .run-side .actions { display:flex; gap:14px 22px; align-items:center; flex-wrap:wrap; margin-top:26px; }
+.ub .run-side .link { color:var(--paper); }
+.ub .run-side .btn.blue .dot { background:var(--paper); }
+.ub .run-hero :focus-visible { outline-color:var(--paper); }
+.ub .run-screen { margin:56px auto 0; max-width:1080px; }
+.ub .run-media { position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#0A1A3F;
+  border:1px solid rgba(127,166,255,.45);
+  box-shadow:0 0 0 6px rgba(11,92,255,.10), 0 0 60px rgba(11,92,255,.45), 0 40px 90px rgba(0,0,0,.45); }
+.ub .run-media img, .ub .run-media video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.ub .run-screen figcaption { margin-top:14px; text-align:center; font-size:var(--t-xs); color:#A9BDF0; letter-spacing:.02em; }
+.ub .mock-hero .run-screen { margin:0; max-width:none; }
+.ub .mock-hero .run-screen figcaption { color:var(--paper); }
+.ub .run-sound { position:absolute; left:12px; bottom:12px; z-index:2; display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border:1px solid rgba(250,250,248,.5); border-radius:var(--r-pill); background:rgba(7,16,38,.78); color:var(--paper); font:600 var(--t-s)/1 var(--body); cursor:pointer; }
+.ub .run-sound:hover { background:rgba(7,16,38,.92); }
+@media (max-width:980px) {
+  .ub .run-copy { grid-template-columns:1fr; }
+  .ub .run-stage > .wrap { padding-top:44px; padding-bottom:36px; }
+  .ub .run-screen { margin-top:36px; }
+}
+@media (max-width:700px) {
+  .ub .run-media { aspect-ratio:4/5; border-radius:10px; }
+}
+@media (max-width:600px) {
+  .ub .run-hero { padding:8px 8px 0; }
+  .ub .run-stage { border-radius:var(--r-panel); }
+  .ub .run-hero h1 { font-size:clamp(38px,10.5vw,56px); }
+  .ub .run-side .actions .btn { width:100%; justify-content:center; white-space:normal; text-align:center; line-height:1.25; padding:14px 20px; }
+}
+
 /* The approval slip: the desk's work struck off, the decision left for you. */
 .ub .slip { margin:0 0 0 auto; width:100%; max-width:520px; background:var(--sheet); color:var(--ink); border-radius:var(--r-sheet); box-shadow:var(--sh-sheet); padding:24px 28px 14px; }
 .ub .slip-cap { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-bottom:12px; border-bottom:2px solid var(--ink); }

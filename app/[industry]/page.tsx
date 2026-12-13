@@ -9,6 +9,8 @@ import { Figures, ReadyList, ReviewSection, SectionHead, Steps } from "@/compone
 import { home, nav, review, site, stills } from "@/content/site";
 import { industries, industryBySlug } from "@/content/industries";
 import { SampleForm } from "@/components/site/SampleForm";
+import { TrackedLink } from "@/components/site/TrackedLink";
+import { RunVideo } from "@/components/site/RunVideo";
 
 /** One question page per industry, from content/industries.ts. */
 export const dynamicParams = false;
@@ -50,8 +52,18 @@ export default async function IndustryPage({ params }: { params: Promise<{ indus
                 <p className="q">
                   {industry.trade}: {industry.desk}
                 </p>
-                <h1>{industry.question}</h1>
+                <h1>{industry.headline ?? industry.question}</h1>
                 <p className="lead">{industry.lead}</p>
+                {industry.sample?.cta ? (
+                  <div className="actions">
+                    <TrackedLink className="btn paper" href="#sample" from={`${industry.slug}_hero`} cta="sample">
+                      {industry.sample.cta} <span className="dot" />
+                    </TrackedLink>
+                    <TrackedLink className="link" href={reviewHref} from={`${industry.slug}_hero`} cta="review">
+                      {industry.sample.review ?? nav.action.label}
+                    </TrackedLink>
+                  </div>
+                ) : (
                 <div className="actions">
                   <Link className="btn paper" href={reviewHref} data-cta="hero">
                     {nav.action.label} <span className="dot" />
@@ -66,10 +78,18 @@ export default async function IndustryPage({ params }: { params: Promise<{ indus
                     </Link>
                   )}
                 </div>
+                )}
               </div>
             </div>
             <div className="c6-12">
-              <DeskMockup mock={industry.mock} />
+              {industry.run ? (
+                <figure className="run-screen">
+                  <RunVideo video={industry.run} />
+                  <figcaption>{industry.run.caption}</figcaption>
+                </figure>
+              ) : (
+                <DeskMockup mock={industry.mock} />
+              )}
             </div>
           </div>
         </div>
