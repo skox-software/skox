@@ -1,4 +1,4 @@
-import { quoteDeskJob, quoteDeskMock, type SheetRow, type TicketHead } from "@/content/site";
+import { booking, runVideos, type RunVideoConfig, quoteDeskJob, quoteDeskMock, type SheetRow, type TicketHead } from "@/content/site";
 import type { DeskMock } from "@/components/site/DeskMockup";
 
 /**
@@ -13,6 +13,10 @@ export type Industry = {
   desk: string;
   /** The owner's question. The H1, and the <title> unless seoTitle is set. */
   question: string;
+  /** The recorded run, shown in the hero in place of the sample mockup. */
+  run?: RunVideoConfig;
+  /** A plainer H1 than the question, when the page leads with what the desk does. The question stays the <title>. */
+  headline?: string;
   /** A <title> with the words owners search for, when the question lacks them. */
   seoTitle?: string;
   description: string;
@@ -38,7 +42,7 @@ export type Industry = {
   };
   review: { intro: string; steps: { title: string; body?: string }[]; proof: string };
   /** A free sample offered on the page, under the hero, with its own form. */
-  sample?: { link: string; title: string; intro: string; steps: { title: string; body?: string }[]; proof: string };
+  sample?: { link: string; /** When set, the offer leads the hero and the review drops to a text link. */ cta?: string; review?: string; title: string; intro: string; steps: { title: string; body?: string }[]; proof: string };
 };
 
 const WAGE =
@@ -50,10 +54,12 @@ export const industries: Industry[] = [
     trade: "Surveying",
     desk: "the Quote Desk",
     question: "Can AI pull the county records for every survey job?",
+    headline: "Every record for the job. One click.",
+    run: runVideos.surveying,
     seoTitle: "Can AI draft every survey quote from the county records?",
     description:
       "A new address comes in; the Quote Desk pulls the appraiser record, plat, flood zone and zoning and drafts the quote from your rates. You approve it.",
-    lead: "Usually, yes. A new address comes in and the desk drafts the quote from the county records. The surveyor approves it.",
+    lead: "Type an address. The appraiser card, plat, deed and aerials land in one folder. You check it and go.",
     mock: quoteDeskMock,
     sheet: {
       caption: quoteDeskJob.caption,
@@ -106,6 +112,8 @@ export const industries: Industry[] = [
     },
     sample: {
       link: "Or send us 5 addresses, free",
+      cta: "Send us 5 addresses, free",
+      review: booking.enabled ? "Or book a free operations review" : "Or request a free operations review",
       title: "Send us 5 addresses. Get the research packets free.",
       intro: "Your next 5 jobs, researched by tomorrow: appraiser card, aerials, recorded plat and deed, in one named folder per job. No call needed.",
       steps: [

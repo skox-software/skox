@@ -27,12 +27,12 @@ export default function OG() {
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", flexWrap: "wrap", fontSize: 92, fontWeight: 700, lineHeight: 1, letterSpacing: -4, maxWidth: 1000 }}>
-          <span style={{ marginRight: 24 }}>{home.hero.headlineBefore}</span>
-          <span style={{ display: "flex", position: "relative", marginRight: /^[.,!?]/.test(home.hero.headlineAfter) ? 0 : 24 }}>
-            {home.hero.struck}
+          <span style={{ marginRight: 24 }}>{home.og.headlineBefore}</span>
+          <span style={{ display: "flex", position: "relative", marginRight: /^[.,!?]/.test(home.og.headlineAfter) ? 0 : 24 }}>
+            {home.og.struck}
             <div style={{ position: "absolute", left: -4, right: -4, top: "52%", height: 9, backgroundColor: "#FAFAF8" }} />
           </span>
-          <span>{home.hero.headlineAfter}</span>
+          <span>{home.og.headlineAfter}</span>
         </div>
         <div style={{ display: "flex", marginTop: 36, fontSize: 30, opacity: 0.88 }}>{site.tagline}</div>
       </div>
