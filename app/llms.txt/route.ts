@@ -27,6 +27,9 @@ export function GET() {
     "",
     `- Free operations review: ${site.url}/review`,
     `- Email: ${site.email}`,
+    `- About: ${site.url}/about`,
+    `- Contact: ${site.url}/contact`,
+    `- Terms: ${site.url}/terms`,
     `- Privacy: ${site.url}/privacy`,
     "",
   ];

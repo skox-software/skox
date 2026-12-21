@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { about, company, footer, site } from "@/content/site";
+import { about, company, footer, home, site } from "@/content/site";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { WorkCards } from "@/components/site/WorkCards";
 
 export const metadata: Metadata = {
   title: about.title,
@@ -33,6 +34,18 @@ export default function About() {
             ))}
 
             <section>
+              <h2>{about.story.title}</h2>
+              {about.story.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </section>
+
+            <section>
+              <h2>{about.where.title}</h2>
+              <p>{about.where.body}</p>
+            </section>
+
+            <section>
               <h2>{about.people.title}</h2>
               <p>{about.people.body}</p>
               {company.people.length > 0 && (
@@ -51,9 +64,8 @@ export default function About() {
 
             <section>
               <h2>{about.work.title}</h2>
-              <p>
-                {about.work.body} <Link href={about.work.href}>{about.work.link}</Link>
-              </p>
+              <p>{about.work.body}</p>
+              <WorkCards items={home.work.items} />
             </section>
 
             <section>
@@ -61,6 +73,7 @@ export default function About() {
               <p>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
                 {company.legalName && <><br />{company.legalName}</>}
+                <br />{company.location.city}, {company.location.region}
                 {company.address.map((line) => (
                   <span key={line}><br />{line}</span>
                 ))}

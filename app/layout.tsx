@@ -9,7 +9,7 @@ import { AdPixels } from "@/components/AdPixels";
 import { ClarityTracker } from "@/components/ClarityTracker";
 import { TRACKING_ALLOWED_JS } from "@/lib/consent";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { home, site } from "@/content/site";
+import { company, home, site } from "@/content/site";
 import "./globals.css";
 import "./site.css";
 
@@ -57,8 +57,8 @@ export const viewport: Viewport = {
 /* Google Analytics 4 measurement ID (G-…). Unset means no Google tag at all. */
 const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
-/* Who UnBusy is, for search engines and AI answers. No founders, no address:
-   the site names nobody (SITE-PLAN decision 5). */
+/* Who UnBusy is, for search engines and AI answers. Founders and the town
+   match /about (Josh, 2026-12-20); no street address, no phone. */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -74,6 +74,15 @@ const jsonLd = {
       image: `${site.url}/opengraph-image`,
       slogan: site.tagline,
       areaServed: { "@type": "Country", name: "United States" },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: company.location.city,
+        addressRegion: company.location.regionCode,
+        addressCountry: "US",
+      },
+      founder: company.people.map((name) => ({ "@type": "Person", name })),
+      ...(company.legalName ? { legalName: company.legalName } : {}),
+      ...(company.social.length ? { sameAs: company.social.map((s) => s.href) } : {}),
     },
     {
       "@type": "WebSite",
