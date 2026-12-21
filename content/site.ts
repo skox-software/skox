@@ -9,7 +9,9 @@
  * - "UnBusy" describes people and work, never the firm.
  * - No invented proof. Every sample says "sample". Named clients only with
  *   their permission.
- * - No founder names, photos or phone number anywhere (Josh, 2026-10-27).
+ * - Founder names appear on /about only (Josh, 2026-12-20, so the firm reads
+ *   as a real company to partners and reviewers). Still no photos and no
+ *   phone number anywhere (Josh, 2026-10-27).
  */
 
 /**
@@ -36,6 +38,30 @@ export const site = {
   /** The host visitors land on; canonicals, OG and the sitemap use it. */
   url: "https://gounbusy.com",
 } as const;
+
+/**
+ * The company's own details, shown on /about, /contact, /terms and in the
+ * footer. Only real, confirmed facts go here: a blank value is left off the
+ * page, never filled with a placeholder.
+ */
+export const company: {
+  legalName: string;
+  address: string[];
+  governingState: string;
+  people: string[];
+  social: { label: string; href: string }[];
+} = {
+  /** The registered entity, exactly as filed, e.g. "UnBusy LLC". Blank until Josh confirms it. */
+  legalName: "",
+  /** The mailing address, one line per entry. Empty until there is one to publish. */
+  address: [],
+  /** The state whose law governs the site terms. Blank leaves the clause out. */
+  governingState: "",
+  /** The people behind the firm. Names only; no photos (see the rules above). */
+  people: ["Joshua Fox", "Reiss Skeen"],
+  /** Public profiles, e.g. { label: "LinkedIn", href: "https://…" }. Only ones that exist. */
+  social: [],
+};
 
 /**
  * The photographs: the paperwork of each trade, shot flat on the brand blue.
@@ -127,6 +153,9 @@ export const footer = {
   /** Continuity for anyone who knew us, or was emailed by us, before the rename. */
   formerly: "UnBusy was SKOX Software until October 2026. Same people, same work, new name.",
   links: [
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
+    { label: "Terms", href: "/terms" },
     { label: "Privacy", href: "/privacy" },
     { label: "Your privacy choices", href: "/privacy#choices" },
     { label: "Sign in", href: "/portal" },
@@ -248,7 +277,7 @@ export const home = {
     title: "Work we've done.",
     intro: "Real jobs, no names. Names go up when owners say yes.",
     items: [
-      { status: "In testing", who: "A Florida land survey firm", what: "Type an address. The county records for the job land in its folder." },
+      { status: "Running daily", who: "A Florida land survey firm", what: "Type an address. The county records for the job land in its folder." },
       { status: "Running daily", who: "Our own office", what: "Leads file themselves and unsubscribes are honored on their own. Our own office runs on desks." },
       { status: "Shipped", who: "A medical clinic", what: "A point of sale, with every product set up by SKU." },
       { status: "Shipped", who: "Client dashboards", what: "Spotify, TikTok, Instagram, Authorize.net and Acuity on one screen." },
@@ -308,7 +337,7 @@ export const home = {
     ],
     cta: CTA,
     proofTitle: "Proof, the honest version",
-    proof: "Every screen on this site is a sample and says so. Client names and hours go here when owners say yes.",
+    proof: "Every screen on this site is a sample and says so. We name a client only with their permission.",
   },
 } as const;
 
@@ -387,4 +416,73 @@ export const review = {
     },
     back: "Back to the start",
   },
+} as const;
+
+export const about = {
+  title: "About",
+  description: "Who UnBusy is, what we build and how we work with owner-run firms.",
+  headline: "About UnBusy",
+  lead: "We build and run the desks that take office busywork off small teams.",
+  blocks: [
+    {
+      title: "What we do",
+      body: "A desk is a tool we build to do one office job, start to finish, in the software your office already uses. It collects the documents and data, reads them against your rules and prepares the work. Then it stops at your decision.",
+    },
+    {
+      title: "Who we work with",
+      body: "Owner-run firms where the office work has outgrown the people doing it: surveyors, property managers, title and escrow offices, accountants, law offices, insurance agencies, contractors, medical and dental offices, freight companies, and HVAC and plumbing companies. If your trade isn't on that list, bring the job to a review.",
+    },
+    {
+      title: "How we work",
+      body: "Every job starts with a free review, 60 to 90 minutes, in your office or on a screen share. You get a proposal in your own numbers, good for 14 days. If you say yes, we build the desk and run it for one fixed monthly fee. If it isn't running the agreed jobs by day 90, you can cancel and keep what was built.",
+    },
+  ],
+  people: {
+    title: "Who we are",
+    /** Followed by the names in company.people. */
+    body: "UnBusy is two people. We do the reviews, build the desks and answer the email ourselves.",
+  },
+  name: { title: "Our name" },
+  work: { title: "Work we've done", body: "Real jobs, listed with their exact status.", link: "See the list", href: "/#work" },
+} as const;
+
+export const contact = {
+  title: "Contact",
+  description: "How to reach UnBusy: email, the free review, and where to send a privacy request.",
+  headline: "Contact",
+  lead: "Email is the fastest way to reach us. We reply within one business day.",
+  blocks: {
+    email: { title: "Email" },
+    review: { title: "Start a review", body: "Have a job you want off your team's plate? The review is free and takes 60 to 90 minutes.", link: nav.action.label, href: "/review" },
+    clients: { title: "Clients", body: "Your desk and your files are in the client portal.", link: "Sign in", href: "/portal" },
+    privacy: { title: "Privacy requests", body: "To see, correct or delete what we hold about you, email us. The details are on the privacy page.", link: "Privacy", href: "/privacy" },
+    mail: { title: "Mail" },
+  },
+} as const;
+
+/**
+ * Website terms. Plain wording, drafted in-house: have an attorney read them
+ * before relying on them. The governing-law clause appears only once
+ * company.governingState is set.
+ */
+export const terms = {
+  title: "Terms",
+  description: "The terms for using the UnBusy website.",
+  headline: "Terms of use",
+  updated: "20 December 2026",
+  blocks: [
+    { title: "What these terms cover", body: "These terms cover your use of this website. Work we do for a client is covered by the signed proposal and agreement for that work, not by this page. If the two ever disagree, the signed agreement wins." },
+    { title: "Who we are", body: "This site is run by UnBusy, which traded as SKOX Software until October 2026." },
+    { title: "Samples and figures", body: "Every screen, job and firm shown on this site is a sample unless it says otherwise, and the numbers beside them are worked examples. They are not a quote and not a promise of results. What a desk would do for your firm, and what it would cost, is set out in your own proposal after a review." },
+    { title: "Requesting a review", body: "Sending the review form is a request, not a contract. Neither of us owes the other anything until a proposal is signed. Please send only information you are allowed to share." },
+    { title: "Our content", body: "The words, images, designs and software on this site are ours or used with permission. You may view and share pages from the site. Please don't copy it wholesale, sell it or present it as your own." },
+    { title: "Acceptable use", body: "Don't try to break the site, get into parts of it that aren't yours, overload it, or use it to send spam or anything unlawful. The client portal is for clients and their teams, using their own sign-in." },
+    { title: "Links to other sites", body: "Some pages link to sites we don't run. We aren't responsible for what is on them." },
+    { title: "No warranty", body: "We work to keep this site accurate and available, but it is provided as it is, without warranties of any kind, to the extent the law allows." },
+    { title: "Limit of liability", body: "To the extent the law allows, we are not liable for indirect or consequential losses that come from using this website. Nothing here limits liability that cannot be limited by law, or what we owe a client under a signed agreement." },
+    { title: "Privacy", body: "What we collect through this site, and your choices about it, are on the privacy page." },
+    { title: "Changes", body: "If these terms change, the date at the top changes with them." },
+  ],
+  law: { title: "Governing law" },
+  contact: { title: "Questions" },
 } as const;

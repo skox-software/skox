@@ -13,6 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     })),
     { url: `${site.url}/review`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${site.url}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${site.url}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${site.url}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
 }
