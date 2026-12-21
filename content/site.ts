@@ -46,6 +46,7 @@ export const site = {
  */
 export const company: {
   legalName: string;
+  location: { city: string; region: string; regionCode: string };
   address: string[];
   governingState: string;
   people: string[];
@@ -53,6 +54,8 @@ export const company: {
 } = {
   /** The registered entity, exactly as filed, e.g. "UnBusy LLC". Blank until Josh confirms it. */
   legalName: "",
+  /** The town we work from, as Josh gave it on 2026-12-20. City level only; no street address. */
+  location: { city: "Winter Park", region: "Florida", regionCode: "FL" },
   /** The mailing address, one line per entry. Empty until there is one to publish. */
   address: [],
   /** The state whose law governs the site terms. Blank leaves the clause out. */
@@ -437,13 +440,29 @@ export const about = {
       body: "Every job starts with a free review, 60 to 90 minutes, in your office or on a screen share. You get a proposal in your own numbers, good for 14 days. If you say yes, we build the desk and run it for one fixed monthly fee. If it isn't running the agreed jobs by day 90, you can cancel and keep what was built.",
     },
   ],
+  where: {
+    title: "Where we are",
+    body: "We're based in Winter Park, Florida. For firms in Central Florida, we do the review in your office. Everywhere else in the United States, we do it on a screen share.",
+  },
+  /**
+   * One real job, told plainly. The firm is unnamed until its owner says yes.
+   * Every line is something that happened; no hours or savings are claimed.
+   */
+  story: {
+    title: "One job, start to finish",
+    paragraphs: [
+      "A Florida land survey office asked us whether AI could help. Before they can price a survey, staff look up the same public records for every job: the property appraiser record, an aerial, the plat, the deed, the flood zone and the zoning. Each one sits on a different county website.",
+      "We built the desk with the owner in the room. Staff type an address. The desk works out the county, pulls each record from the official source, names the files and saves them to the job folder. When a site can't be read, it says so and gives a one-click link. It never guesses.",
+      "It has run in that office every working day since October 2026, across more than a dozen Florida counties. People still review every file, and the owner still sets the price.",
+    ],
+  },
   people: {
     title: "Who we are",
     /** Followed by the names in company.people. */
     body: "UnBusy is two people. We do the reviews, build the desks and answer the email ourselves.",
   },
   name: { title: "Our name" },
-  work: { title: "Work we've done", body: "Real jobs, listed with their exact status.", link: "See the list", href: "/#work" },
+  work: { title: "Work we've done", body: "Real jobs, listed with their exact status. We name a client only with their permission." },
 } as const;
 
 export const contact = {
@@ -456,6 +475,7 @@ export const contact = {
     review: { title: "Start a review", body: "Have a job you want off your team's plate? The review is free and takes 60 to 90 minutes.", link: nav.action.label, href: "/review" },
     clients: { title: "Clients", body: "Your desk and your files are in the client portal.", link: "Sign in", href: "/portal" },
     privacy: { title: "Privacy requests", body: "To see, correct or delete what we hold about you, email us. The details are on the privacy page.", link: "Privacy", href: "/privacy" },
+    where: { title: "Where we are" },
     mail: { title: "Mail" },
   },
 } as const;

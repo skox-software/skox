@@ -528,6 +528,11 @@
 .ub .prose section { padding:22px 0; border-top:1px solid var(--rule); }
 .ub .prose h2 { font:600 var(--t-h3)/1.3 var(--body); letter-spacing:-0.01em; margin:0 0 8px; }
 .ub .prose p { color:var(--ink-2); }
+.ub .prose p + p { margin-top:12px; }
+.ub .prose .work-list { margin-top:16px; border-top-width:1px; }
+.ub .prose .work-list li { grid-template-columns:1fr auto; }
+.ub .prose .work-list p { grid-column:1/-1; grid-row:2; }
+.ub .prose .work-list .w-status { grid-column:2; grid-row:1; }
 .ub .prose a { text-decoration:underline; text-underline-offset:3px; color:var(--ink); }
 .ub .prose button { font:600 var(--t-ui)/1 var(--body); color:var(--ink); background:var(--sky); border:0; border-radius:var(--r-pill); min-height:44px; padding:0 18px; cursor:pointer; margin-top:10px; }
 .ub .page-actions { margin-top:32px; display:flex; gap:20px; align-items:center; flex-wrap:wrap; }

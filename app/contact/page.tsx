@@ -55,6 +55,13 @@ export default function Contact() {
               </p>
             </section>
 
+            <section>
+              <h2>{b.where.title}</h2>
+              <p>
+                {company.location.city}, {company.location.region}. Reviews are in your office in Central Florida, or on a screen share anywhere in the United States.
+              </p>
+            </section>
+
             {company.address.length > 0 && (
               <section>
                 <h2>{b.mail.title}</h2>

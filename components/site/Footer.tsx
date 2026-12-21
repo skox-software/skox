@@ -14,7 +14,7 @@ export function Footer() {
           <p className="line">{footer.line}</p>
           <p className="formerly">{footer.formerly}</p>
           <p className="legal">
-            {[company.legalName || site.name, ...company.address].join(" · ")}
+            {[company.legalName || site.name, ...(company.address.length ? company.address : [`${company.location.city}, ${company.location.region}`])].join(" · ")}
             {" · "}
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
