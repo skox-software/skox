@@ -205,7 +205,7 @@ export const industries: Industry[] = [
     review: {
       intro: "60 to 90 minutes, in your office or on a screen share.",
       steps: [{ title: "Show us how a request comes in." }, { title: "Get a proposal in your numbers." }, { title: "Decide. It's good for 14 days." }],
-      proof: "The request above is a sample. Client names and hours go here when owners say yes.",
+      proof: "The request above is a sample. We name a client only with their permission.",
     },
   },
   {
@@ -273,7 +273,7 @@ export const industries: Industry[] = [
     review: {
       intro: "60 to 90 minutes, in your office or on a screen share.",
       steps: [{ title: "Show us how an order comes in." }, { title: "Get a proposal in your numbers." }, { title: "Decide. It's good for 14 days." }],
-      proof: "The file above is a sample. Client names and hours go here when owners say yes.",
+      proof: "The file above is a sample. We name a client only with their permission.",
     },
   },
   {
@@ -341,7 +341,7 @@ export const industries: Industry[] = [
     review: {
       intro: "60 to 90 minutes, in your office or on a screen share.",
       steps: [{ title: "Show us last season's 1099 folder." }, { title: "Get a proposal in your numbers." }, { title: "Decide. It's good for 14 days." }],
-      proof: "The batch above is a sample. Client names and hours go here when owners say yes.",
+      proof: "The batch above is a sample. We name a client only with their permission.",
     },
   },
   {
@@ -409,7 +409,7 @@ export const industries: Industry[] = [
     review: {
       intro: "60 to 90 minutes, in your office or on a screen share.",
       steps: [{ title: "Show us how an inquiry comes in." }, { title: "Get a proposal in your numbers." }, { title: "Decide. It's good for 14 days." }],
-      proof: "The matter above is a sample. Client names and hours go here when owners say yes.",
+      proof: "The matter above is a sample. We name a client only with their permission.",
     },
   },
   {
@@ -477,7 +477,7 @@ export const industries: Industry[] = [
     review: {
       intro: "60 to 90 minutes, in your office or on a screen share.",
       steps: [{ title: "Show us how a request comes in." }, { title: "Get a proposal in your numbers." }, { title: "Decide. It's good for 14 days." }],
-      proof: "The certificate above is a sample. Client names and hours go here when owners say yes.",
+      proof: "The certificate above is a sample. We name a client only with their permission.",
     },
   },
   {
@@ -545,7 +545,7 @@ export const industries: Industry[] = [
     review: {
       intro: "60 to 90 minutes, in your office or on a screen share.",
       steps: [{ title: "Show us how a signed job turns into a permit." }, { title: "Get a proposal in your numbers." }, { title: "Decide. It's good for 14 days." }],
-      proof: "The packet above is a sample. Client names and hours go here when owners say yes.",
+      proof: "The packet above is a sample. We name a client only with their permission.",
     },
   },
   {
@@ -613,7 +613,7 @@ export const industries: Industry[] = [
     review: {
       intro: "60 to 90 minutes, in your office or on a screen share.",
       steps: [{ title: "Show us how a new patient gets set up." }, { title: "Get a proposal in your numbers." }, { title: "Decide. It's good for 14 days." }],
-      proof: "The patient above is a sample, with no real person's details. Client names and hours go here when owners say yes.",
+      proof: "The patient above is a sample, with no real person's details. We name a client only with their permission.",
     },
   },
   {
@@ -681,7 +681,7 @@ export const industries: Industry[] = [
     review: {
       intro: "60 to 90 minutes, in your office or on a screen share.",
       steps: [{ title: "Show us how a load gets billed." }, { title: "Get a proposal in your numbers." }, { title: "Decide. It's good for 14 days." }],
-      proof: "The load above is a sample. Client names and hours go here when owners say yes.",
+      proof: "The load above is a sample. We name a client only with their permission.",
     },
   },
   {
@@ -749,7 +749,7 @@ export const industries: Industry[] = [
     review: {
       intro: "60 to 90 minutes, in your office or on a screen share.",
       steps: [{ title: "Show us how a ticket becomes an invoice." }, { title: "Get a proposal in your numbers." }, { title: "Decide. It's good for 14 days." }],
-      proof: "The ticket above is a sample. Client names and hours go here when owners say yes.",
+      proof: "The ticket above is a sample. We name a client only with their permission.",
     },
   },
 ];

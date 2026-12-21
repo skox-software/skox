@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import lockup from "@/public/brand/lockup-dark.png";
-import { footer } from "@/content/site";
+import { company, footer, site } from "@/content/site";
 
 export function Footer() {
   return (
@@ -13,6 +13,11 @@ export function Footer() {
         <div className="c5-12 foot-right">
           <p className="line">{footer.line}</p>
           <p className="formerly">{footer.formerly}</p>
+          <p className="legal">
+            {[company.legalName || site.name, ...company.address].join(" · ")}
+            {" · "}
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
           <div className="links">
             {footer.links.map((link) =>
               link.href.startsWith("/portal") ? (

@@ -539,6 +539,9 @@
 .ub footer .foot-right { display:flex; justify-content:space-between; gap:28px; flex-wrap:wrap; align-items:start; }
 .ub footer .line { color:var(--on-dark-2); font-size:18px; max-width:40ch; }
 .ub footer .formerly { margin-top:10px; font-size:var(--t-s); color:rgba(250,250,248,.75); max-width:48ch; }
+.ub footer .legal { margin-top:10px; font-size:var(--t-s); color:rgba(250,250,248,.75); }
+.ub footer .legal a { text-decoration:underline; text-underline-offset:3px; }
+.ub .prose .people { list-style:none; padding:0; margin:10px 0 0; font-weight:600; color:var(--ink); }
 .ub footer .links { display:flex; gap:28px; flex-wrap:wrap; font-weight:500; }
 @media (max-width:600px) { .ub footer img { height:30px; } .ub footer .links a { display:inline-flex; align-items:center; min-height:44px; } }
 
