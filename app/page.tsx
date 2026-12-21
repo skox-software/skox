@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { ApprovalSlip } from "@/components/site/ApprovalSlip";
+import { RunVideo } from "@/components/site/RunVideo";
+import { TrackedLink } from "@/components/site/TrackedLink";
 import { HowDesk } from "@/components/site/HowDesk";
 import { WorkCards } from "@/components/site/WorkCards";
 import { SoftwarePicker } from "@/components/site/SoftwarePicker";
-import { Figures, ReviewSection, SectionHead, Strike } from "@/components/site/Bits";
-import { home, nav, quoteDeskMock } from "@/content/site";
+import { Figures, ReviewSection, SectionHead } from "@/components/site/Bits";
+import { home } from "@/content/site";
 import { industries } from "@/content/industries";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -17,27 +18,27 @@ export default function Home() {
     <div className="ub">
       <Header />
       <main id="top" tabIndex={-1}>
-        <div className="stage-hero" id="start">
-          <div className="stage">
-            <div className="wrap grid">
-              <div className="stage-copy">
-                <h1>
-                  {hero.headlineBefore} <Strike>{hero.struck}</Strike>
-                  {hero.headlineAfter}
-                </h1>
-                <p className="lead">{hero.lead}</p>
-                <div className="actions">
-                  <Link className="btn paper" href="/review" data-cta="hero">
-                    {hero.primary} <span className="dot" />
-                  </Link>
-                  <Link className="link" href="#software" data-cta="hero-secondary">
-                    {hero.secondary}
-                  </Link>
+        <div className="run-hero" id="start">
+          <div className="run-stage">
+            <div className="wrap">
+              <div className="run-copy">
+                <h1>{hero.headline}</h1>
+                <div className="run-side">
+                  <p className="lead">{hero.lead}</p>
+                  <div className="actions">
+                    <TrackedLink className="btn blue" href={hero.primaryHref} from="home_hero" cta="sample">
+                      {hero.primary} <span className="dot" />
+                    </TrackedLink>
+                    <TrackedLink className="btn paper" href="/review" from="home_hero" cta="review">
+                      {hero.secondary}
+                    </TrackedLink>
+                  </div>
                 </div>
               </div>
-              <div className="stage-art">
-                <ApprovalSlip title={home.hero.slipTitle} total={quoteDeskMock.total} steps={quoteDeskMock.work} cta={nav.action.label} />
-              </div>
+              <figure className="run-screen">
+                <RunVideo video={hero.video} />
+                <figcaption>{hero.video.caption}</figcaption>
+              </figure>
             </div>
           </div>
         </div>

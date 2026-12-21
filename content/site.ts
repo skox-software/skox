@@ -109,7 +109,7 @@ export const wall = [
 export const quoteDeskMock = {
   desk: "Quote Desk",
   inbox: [
-    { kind: "Email", label: "New survey request: a platted lot in Lake Mary" },
+    { kind: "Email", label: "New survey request: a platted lot in Seminole County" },
     { kind: "Attachment", label: "Prior survey, 2019.pdf" },
     { kind: "County portal", label: "Seminole County Property Appraiser" },
     { kind: "Spreadsheet", label: "Rates 2026.xlsx" },
@@ -137,6 +137,33 @@ export const quoteDeskMock = {
   total: "4:12",
   before: { src: "/brand/stills/surveying.jpg", alt: "", title: "Today: the same job, by hand.", line: "Four county sites, a PDF, a spreadsheet, an email. 40 times a month.", hand: "45:00" },
 } as const;
+
+/**
+ * The recorded run, one spot for every page that shows it. Each entry is a
+ * 16:9 cut (desktop) and a 4:5 cut (phone), MP4 + WebM, with a poster.
+ * The run: 4809 Dedication St, Osceola County, 2026-11-10, real speed, the
+ * city name blurred (output/unbusy-reels/one-click-take/TAKE.md).
+ *
+ * To swap a page to another cut (e.g. the presenter-led one for /surveying),
+ * change only its entry here. `audio: true` means the files carry sound: they
+ * still autoplay muted, and a "Sound on" button appears.
+ */
+export type RunCut = { mp4: string; webm: string; poster: string; width: number; height: number };
+export type RunVideoConfig = { label: string; caption: string; desktop: RunCut; phone: RunCut; audio?: boolean };
+
+const plainRun: RunVideoConfig = {
+  label: "Screen recording of one real run: an address goes in and six documents come back from Osceola County public records, with a stopwatch in the corner.",
+  caption: "One real run · real time · public records · Osceola County",
+  desktop: { mp4: "/hero/hero-run-desktop.mp4", webm: "/hero/hero-run-desktop.webm", poster: "/hero/hero-run-desktop.jpg", width: 1280, height: 720 },
+  phone: { mp4: "/hero/hero-run-phone.mp4", webm: "/hero/hero-run-phone.webm", poster: "/hero/hero-run-phone.jpg", width: 720, height: 900 },
+};
+
+export const runVideos: { home: RunVideoConfig; surveying: RunVideoConfig } = {
+  /** Home: the plain run, no presenter. */
+  home: plainRun,
+  /** /surveying: the plain run until the presenter-led cut is in public/hero/presenter/. */
+  surveying: plainRun,
+};
 
 export const nav = {
   links: [
@@ -181,14 +208,14 @@ export const quoteDeskJob = {
   sample: "Sample job. Real counties, sample address.",
   head: [
     { label: "Job", value: "26-0412, boundary survey" },
-    { label: "Address", value: "Sample address, Lake Mary, FL" },
+    { label: "Address", value: "Sample address, Seminole County, FL" },
     { label: "Received", value: "Today, 8:14 am, by email" },
   ] as TicketHead,
   rows: [
     { doc: "Property appraiser record", source: "Seminole County Property Appraiser", status: "Collected", time: "0:41" },
     { doc: "Plat and deed", source: "Clerk of Court, book 41, page 12", status: "Collected", time: "1:07" },
     { doc: "Flood zone", source: "FEMA NFHL, Zone X", status: "Read", time: "0:12" },
-    { doc: "Zoning and setbacks", source: "City of Lake Mary, R-1", status: "Read", time: "0:19" },
+    { doc: "Zoning and setbacks", source: "Seminole County zoning, R-1", status: "Read", time: "0:19" },
     { doc: "Quote", note: "Platted lot, two prior jobs within 0.3 miles", source: "From the firm's own rates", status: "Waiting on the owner", waiting: true, time: "1:53" },
   ] as SheetRow[],
   total: "4 min 12 s",
@@ -199,15 +226,20 @@ export const quoteDeskJob = {
 
 export const home = {
   title: "UnBusy: Get the busywork off your team",
+  /** The share card (app/opengraph-image.tsx) keeps the brand line, struck word and all. */
+  og: { headlineBefore: "AI that does your office's", struck: "busywork", headlineAfter: "." },
+  /**
+   * The headline is the whole business; the real run under it is the proof.
+   * The free sample leads for survey firms; the review is for everyone else.
+   * The caption is the only thing said about the run: no other numbers.
+   */
   hero: {
-    /** The struck word is the brand device; it is rendered with a blue line through it. */
-    headlineBefore: "AI that does your office's",
-    struck: "busywork",
-    headlineAfter: ".",
-    lead: "Built around the software you already use. You keep the final say.",
-    primary: CTA,
-    secondary: "What does your office run on?",
-    slipTitle: "Quote: boundary survey, platted lot in Lake Mary",
+    headline: "Your office's repeat work, done.",
+    lead: "We build AI desks for owner-run firms: one repeated job each, done start to finish, waiting on your OK. Here's one pulling every record for a survey job.",
+    primary: "Survey firm? Send us 5 addresses, free",
+    primaryHref: "/surveying#sample",
+    secondary: booking.enabled ? "Book a free operations review" : "Request a free operations review",
+    video: runVideos.home,
     trades: "Desks for:",
   },
   /**
