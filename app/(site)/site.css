@@ -29,7 +29,7 @@ main>section{padding:0 var(--pad) var(--gap)}
 
 /* Header */
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);padding:16px var(--pad)}
-.top.solid,.top:has(nav.open){background:#000}
+.top.solid,.top:has(nav.open,#services-menu:not([hidden])){background:#000}
 .logo{margin-right:auto}
 .logo svg{display:block;height:36px;width:auto;fill:#fff}
 @media(max-width:479px){.logo svg{height:30px}}
@@ -41,11 +41,31 @@ main>section{padding:0 var(--pad) var(--gap)}
 .menu i{display:block;width:22px;height:2px;margin:0 auto;background:#fff;box-shadow:0 -7px #fff,0 7px #fff}
 .menu[aria-expanded=true] i{box-shadow:none;transform:rotate(45deg)}
 .menu[aria-expanded=true] i::after{content:"";display:block;width:22px;height:2px;background:#fff;transform:rotate(90deg)}
+.drop button{display:flex;align-items:center;gap:8px;background:none;border:0;padding:10px 0;font-size:17px;cursor:pointer}
+.drop button:hover,.drop button[data-here]{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.drop svg{width:11px;fill:none;stroke:currentColor;stroke-width:1.6}
+.drop button[aria-expanded=true] svg{transform:rotate(180deg)}
+#services-menu p{display:flex;flex-wrap:wrap}
+#services-menu p a{text-decoration:underline}
+@media(min-width:900px){
+  #services-menu{position:absolute;inset:100% 0 auto;max-height:calc(100dvh - 80px);overflow-y:auto;background:#000;padding:20px var(--pad) 30px;border-bottom:1px solid var(--line)}
+  #services-menu ul{display:grid;grid-template-columns:repeat(3,1fr);gap:4px clamp(28px,4vw,64px)}
+  #services-menu ul a{display:block;height:100%;padding:18px 0;font-size:22px;line-height:1.25;letter-spacing:-.02em}
+  #services-menu small{display:block;margin-top:8px;max-width:24em;color:var(--soft);font-size:17px;line-height:1.4;letter-spacing:0}
+  #services-menu ul a:hover{text-decoration:none}#services-menu ul a:hover small{color:#fff}
+  #services-menu p{gap:6px 36px;margin-top:14px;padding-top:18px;border-top:1px solid var(--line)}
+}
 @media(max-width:899px){
   .top{gap:10px}.menu{display:block}
   .top nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;background:#000;padding:4px var(--pad) 28px;border-bottom:1px solid var(--line)}
   .top nav.open{display:flex}
-  .top nav a{font-size:26px;letter-spacing:-.02em;padding:14px 0}
+  .top nav a,.drop button{font-size:26px;letter-spacing:-.02em;padding:14px 0}
+  .top nav{max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
+  .drop button{width:100%;justify-content:space-between}.drop svg{width:16px}
+  #services-menu{padding-bottom:14px}
+  #services-menu a{display:block;width:100%;font-size:19px;letter-spacing:-.01em;padding:11px 0}
+  #services-menu small{display:none}
+  #services-menu p{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
 }
 
 /* The question */
