@@ -134,8 +134,11 @@ main>section{padding:0 var(--pad) var(--gap)}
 
 /* The three services */
 #services h2{max-width:11em}
-.first{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 48px;margin-top:clamp(40px,4.5vw,64px);padding:28px 0;border-block:1px solid var(--line)}
-.first p{margin-top:8px;max-width:34em;color:#C9C9C9}
+.first{background:var(--blue);border-radius:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 48px;margin-top:clamp(40px,4.5vw,64px);padding:clamp(24px,3.4vw,52px)}
+.first h3{font-size:clamp(28px,2.9vw,46px);letter-spacing:-.035em;line-height:1.08}
+.first p{margin-top:12px;max-width:34em}
+.first ul{margin:10px 0 0 1.1em;list-style:disc;font-size:clamp(20px,1.6vw,24px);line-height:1.5}
+.first .btn:hover{background:#000}.first :focus-visible{outline-color:#fff}
 .shelf{display:grid;gap:56px 28px;margin-top:clamp(44px,5vw,72px)}
 .shelf li{position:relative}
 .shelf h3{margin-top:22px}.shelf h3 a{text-decoration:none}.shelf h3 a::after{content:"";position:absolute;inset:0}
@@ -260,6 +263,7 @@ fieldset{border:0;margin:0 0 26px;padding:0}legend{font-weight:500;padding:0 0 1
 .talk input[aria-invalid=true]{border:2px solid #C4231C;padding:12px 15px}
 .err{font-weight:500;font-size:17px;color:#B3201A}.err:not(:empty){margin-top:8px}
 .talk form .btn{margin-top:28px;width:100%;padding-block:18px;font-size:20px;background:var(--blue);color:#fff}.talk form .btn:hover{background:#000}
+.talk form .next{margin-top:14px;font-size:17px;color:#555}
 .optional{font-weight:400;color:#555}
 .trap{position:absolute;left:-9999px}
 

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { builds, CALL, services } from '@/content/pages/copy';
+import { builds, CALL, callAnswers, services } from '@/content/pages/copy';
 import { Review } from './Review';
 import { Sheet } from './Sheets';
 import { BookButton, Closing, PageHead } from './Shell';
@@ -11,9 +11,11 @@ const [review, tools, training] = services;
 export const Services = () => (
   <section id="services">
     <h2>We figure it out and get it done</h2>
-    <p className="lead">A good idea is worth nothing until it’s running. So we don’t stop at advice. We build the fix, and the second half of the price isn’t due until it does the job.</p>
+    <p className="lead">A good idea is worth nothing until it’s running. So we don’t stop at advice. We build the fix.</p>
     <div className="first">
-      <div><h3>Start with a free {CALL}</h3><p>Twenty minutes by phone. You tell us the problem, and we tell you the next step. If we can’t help, we say so.</p></div>
+      <div><h3>Start with a free {CALL}</h3><p>Twenty minutes by phone. By the end you’ll know:</p>
+        <ul>{callAnswers.map((a) => <li key={a}>{a}</li>)}</ul>
+        <p>If it’s not for you, tell us once. We won’t chase you.</p></div>
       <BookButton />
     </div>
     <ul className="shelf">
@@ -25,6 +27,19 @@ export const Services = () => (
       ))}
     </ul>
     <p className="quiet aside">The sheets show made-up details.</p>
+  </section>
+);
+
+/** What an owner risks by saying yes, answered before they have to ask. Every line is already in the offer. */
+export const Safe = () => (
+  <section className="split" id="safe">
+    <h2>You don’t pay the second half until it works</h2>
+    <ul className="rows">
+      <li><b>The job is in writing</b>We agree on what the tool has to do before we build it. That’s how we both know when it’s done.</li>
+      <li><b>So are the price and the date</b>Both go in the contract before you pay for a build.</li>
+      <li><b>Half to start, half when it does the job</b>The monthly upkeep doesn’t start until then either.</li>
+      <li><b>A person approves the work</b>Your team checks it before it goes out. The tool points to what it isn’t sure about.</li>
+    </ul>
   </section>
 );
 
