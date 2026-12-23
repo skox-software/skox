@@ -29,8 +29,8 @@ export function Ask() {
   return (
     <section className="ask">
       <Dots calm={text.trim() !== ''} />
-      <h1><label htmlFor="ask">What’s holding your business back?</label></h1>
-      <p>UnBusy builds AI tools for small businesses. Tell us the problem and we’ll think it through with you, then build the fix for a fixed price.</p>
+      <h1><label htmlFor="ask">What’s keeping you late?</label></h1>
+      <p>You didn’t start a business to miss dinner. Tell us what’s eating your nights and weekends. We’ll think it through with you, then build an AI tool to take it on, for a fixed price.</p>
       <form className="box" action="/chat" onSubmit={submit} data-clarity-mask="true">
         <textarea id="ask" value={text} placeholder={examples[example]} onChange={(e) => setText(e.target.value)} />
         <footer>

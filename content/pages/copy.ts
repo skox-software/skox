@@ -14,15 +14,15 @@ export const office = [
 
 /** The buttons under the question. `say` goes in the box, `look` is where we would start. */
 export const problems = [
-  { chip: 'Quotes go out late', say: 'We lose jobs because our quotes go out late.', look: 'We’d follow one request from the first call to the sent quote, find where it sits waiting, and see how much of it can be drafted for you.' },
-  { chip: 'Work never gets billed', say: 'We do work we forget to bill for.', look: 'We’d put a month of finished jobs next to the invoices that went out and add up what’s missing.' },
+  { chip: 'Quotes after dinner', say: 'I’m still writing quotes after everyone’s gone to bed.', look: 'We’d follow one request from the first call to the sent quote, find where it waits for you, and see how much of it can be drafted before you sit down.' },
+  { chip: 'Invoices on Sunday', say: 'Sunday is when I catch up on invoices.', look: 'We’d put a month of finished jobs next to the invoices that went out, then see what could be ready for you to approve by Friday.' },
   { chip: 'Typing it all twice', say: 'We type the same thing into three different places.', look: 'We’d watch it happen once, then see if the software you already have can share it without anyone retyping.' },
-  { chip: 'I can’t see my numbers', say: 'I don’t know my numbers until the end of the month.', look: 'We’d ask which five numbers you’d check every morning, then find where each one lives today.' },
-  { chip: 'Can’t grow without hiring', say: 'We can’t take on more work without hiring.', look: 'We’d find the point where work backs up, and see if a tool can clear it before you add a salary.' },
+  { chip: 'I can’t take a day off', say: 'If I take a day off, everything waits for me.', look: 'We’d list everything that only you can do today, then see what a tool could get ready so your team can finish it.' },
+  { chip: 'Awake over the numbers', say: 'I lie awake not knowing if we made money this month.', look: 'We’d ask which five numbers you’d check every morning, then find where each one lives today.' },
   { chip: 'I don’t know where AI fits', say: 'I think AI could help us, but I don’t know where.', look: 'You’re who we built this for. Walk us through a normal week and we’ll point at the places worth a look.' },
 ];
 /** Shown one at a time in the empty box. */
-export const examples = ['We’re always behind on…', 'Every Friday someone spends the whole day on…', 'I wish I knew sooner when…', 'We keep losing track of…'];
+export const examples = ['I’m the last one out because…', 'Every Sunday night I’m still…', 'I missed the game again because…', 'I can’t switch off until…'];
 
 /** The three things we do. Each has a page at /services/<slug>, a card on the home page and a place in the menu.
     A build's price never appears without its upkeep. */
@@ -33,7 +33,7 @@ export const CALL = 'Get It Done call';
 export const callAnswers = ['Whether AI can help with it', 'Where we’d start', 'Roughly what it would cost'];
 export const services = [
   { slug: 'review', sheet: 'review', name: 'Find what to fix', text: 'We watch the work get done, then hand you a written plan: what each problem costs you, and which to fix first.', price: '$500, taken off the price of a build' },
-  { slug: 'tools', sheet: 'quotes', name: 'Build the tool', text: 'An AI tool that does one job, in the software you already use. Quotes, paperwork, reports and more.', price: `From ${usd(BUILD)}, plus upkeep from ${usd(UPKEEP)} a month` },
+  { slug: 'tools', sheet: 'quotes', name: 'Build the tool', text: 'An AI tool that takes one job off your plate, in the software you already use. Quotes, paperwork, reports and more.', price: `From ${usd(BUILD)}, plus upkeep from ${usd(UPKEEP)} a month` },
   { slug: 'training', sheet: 'training', name: 'Train your team', text: 'A half day of using AI on your team’s own tasks. Everyone leaves with one thing that works.', price: `From ${usd(TRAINING)}, with no build needed` },
 ];
 
