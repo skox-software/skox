@@ -8,10 +8,11 @@ const built = [
 
 export const About = () => (
   <>
-    <PageHead title="Two people. That’s the whole company.">We’re in Winter Park, Florida. We build AI tools for small businesses, one job at a time.</PageHead>
+    <PageHead title="Two people. That’s the whole company.">We’re in Winter Park, Florida. We take work off small business owners’ plates, one job at a time, with AI tools we build ourselves.</PageHead>
     <section className="split">
       <h2>How we work with you</h2>
       <div className="prose">
+        <p>You don’t need to care how any of this works. You need the job done and your time back. The rest is on us.</p>
         <p>Most owners we want to help already think AI could do something for them. They just can’t say what. So we look first and build second. We watch the work, put a yearly cost on it, and only then talk about a tool.</p>
         <p>We’d rather finish one job than start ten. If AI is the wrong fix, we’ll tell you, and you keep what we found.</p>
         <p>The people on your first call build your tool and answer your email.</p>

@@ -11,7 +11,7 @@ const [review, tools, training] = services;
 export const Services = () => (
   <section id="services">
     <h2>We figure it out and get it done</h2>
-    <p className="lead">A good idea is worth nothing until it’s running. So we don’t stop at advice. We look for the work that only gets done when you stay late, and build the tool that takes it on.</p>
+    <p className="lead">You want it done, and you want your time back. How it gets done is our problem. We go after the work that only happens when you stay late, and we don’t stop at advice.</p>
     <div className="first">
       <div><h3>Start with a free {CALL}</h3><p>Twenty minutes by phone. By the end you’ll know:</p>
         <ul>{callAnswers.map((a) => <li key={a}>{a}</li>)}</ul>
@@ -53,7 +53,7 @@ const Others = ({ not }: { not: string }) => (
 
 export const ReviewPage = () => (
   <>
-    <PageHead title={review.name}>Before anyone builds anything, we find out what’s slowing you down and what it costs. We call this the review.</PageHead>
+    <PageHead title={review.name}>You get a clear answer on where your time and money go, and what to fix first. We call this the review.</PageHead>
     <Review />
     <section className="split">
       <h2>How it goes</h2>
@@ -71,7 +71,7 @@ export const ReviewPage = () => (
 
 export const ToolsPage = () => (
   <>
-    <PageHead title={tools.name}>One tool, one job, in the software you already use. These are the five kinds we build most readily. Yours doesn’t have to be on the list.</PageHead>
+    <PageHead title={tools.name}>Tell us the job you’re tired of doing. We build the tool that does it, in the software you already use. Here are five we build most readily. Yours doesn’t have to be on the list.</PageHead>
     <section className="services">
       {builds.map((b) => (
         <article key={b.slug} id={b.slug}>

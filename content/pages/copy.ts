@@ -32,9 +32,9 @@ export const CALL = 'Get It Done call';
 /** What every caller hears before we hang up. Josh and Reiss have to keep this, so change it only with their yes. */
 export const callAnswers = ['Whether AI can help with it', 'Where we’d start', 'Roughly what it would cost'];
 export const services = [
-  { slug: 'review', sheet: 'review', name: 'Find what to fix', text: 'We watch the work get done, then hand you a written plan: what each problem costs you, and which to fix first.', price: '$500, taken off the price of a build' },
-  { slug: 'tools', sheet: 'quotes', name: 'Build the tool', text: 'An AI tool that takes one job off your plate, in the software you already use. Quotes, paperwork, reports and more.', price: `From ${usd(BUILD)}, plus upkeep from ${usd(UPKEEP)} a month` },
-  { slug: 'training', sheet: 'training', name: 'Train your team', text: 'A half day of using AI on your team’s own tasks. Everyone leaves with one thing that works.', price: `From ${usd(TRAINING)}, with no build needed` },
+  { slug: 'review', sheet: 'review', name: 'Find what’s eating your time', text: 'You get a written plan: what each problem costs you, which to fix first, and what to leave alone.', price: '$500, taken off the price of a build' },
+  { slug: 'tools', sheet: 'quotes', name: 'Take it off your plate', text: 'Pick one job you’re tired of doing: quotes, paperwork, reports or something odder. We build the AI tool that does it, and you approve the work.', price: `From ${usd(BUILD)}, plus upkeep from ${usd(UPKEEP)} a month` },
+  { slug: 'training', sheet: 'training', name: 'Train your team', text: 'So it doesn’t all come back to you. In a half day, everyone gets AI helping with one task of their own.', price: `From ${usd(TRAINING)}, with no build needed` },
 ];
 
 /** The five kinds of tool. The slug picks the sample sheet in components/site/Sheets.tsx and is the link on /services/tools. */
