@@ -1,63 +1,55 @@
 import Link from 'next/link';
-import { builds, CALL, callAnswers, services } from '@/content/pages/copy';
-import { jobs } from '@/content/pages/jobs';
+import { builds, CALL, services } from '@/content/pages/copy';
+import { PlanButton } from './PlanButton';
 import { Review } from './Review';
 import { Sheet } from './Sheets';
-import { BookButton, Closing, PageHead } from './Shell';
+import { Closing, PageHead } from './Shell';
 import { TalkButton } from './TalkButton';
 
 const [review, tools, training] = services;
 
-/** The home page section: three cards, each opening its own page. */
+/** The home page section: the build first, with the promise that goes with paying for it, then the two smaller offers. */
 export const Services = () => (
   <section id="services">
     <h2>We figure it out and get it done</h2>
-    <p className="lead">You want it done, and you want your time back. How it gets done is our problem. We go after the work that only happens when you stay late, and we don’t stop at advice.</p>
-    <div className="starter">
-      <div><h3>Start with a free {CALL}</h3><p>Twenty minutes by phone. By the end you’ll know:</p>
-        <ul>{callAnswers.map((a) => <li key={a}>{a}</li>)}</ul>
-        <p>If it’s not for you, tell us once. We won’t chase you.</p></div>
-      <BookButton />
+    <p className="lead">You want it done, and you want your time back. How it gets done is our problem.</p>
+    <div className="main-offer">
+      <div>
+        <h3>{tools.name}</h3>
+        <p>{tools.text}</p>
+        <p className="price">{tools.price}</p>
+        <div className="links"><PlanButton /><Link href={`/services/${tools.slug}`}>See what we could build</Link></div>
+      </div>
+      <Sheet slug="paperwork" />
     </div>
-    <ul className="shelf">
-      {services.map(({ slug, sheet, name, text, price }) => (
-        <li key={slug}>
-          <Sheet slug={sheet} />
-          <div><h3><Link href={`/services/${slug}`}>{name}</Link></h3><p>{text}</p><p className="price">{price}</p><span className="more" aria-hidden="true">Learn more</span></div>
-        </li>
-      ))}
-    </ul>
-    <p className="quiet aside">The sheets show made-up details.</p>
-  </section>
-);
-
-/** So an owner can spot their own trade. These are samples, not clients, and the line under the list says so. */
-export const Trades = () => (
-  <section id="trades">
-    <h2>What could it look like in your business?</h2>
-    <ul className="trades">{jobs.map(({ slug, trade, title }) => <li key={slug}><Link href={`/examples#${slug}`}>{trade}<small>{title}</small></Link></li>)}</ul>
-    <p className="quiet aside">Not on the list? Bring it anyway. The surveying tool is in use today. The others are examples of what we could build, not past work.</p>
+    <Safe />
+    <OfferList items={[review, training]} />
+    <p className="quiet aside">The sheet shows made-up details.</p>
   </section>
 );
 
 /** What an owner risks by saying yes, answered before they have to ask. Every line is already in the offer. */
-export const Safe = () => (
-  <section className="split" id="safe">
-    <h2>You don’t pay the second half until it works</h2>
-    <ul className="rows">
-      <li><b>The job is in writing</b>We agree on what the tool has to do before we build it. That’s how we both know when it’s done.</li>
+const Safe = () => (
+  <div className="promise" id="safe">
+    <h3>You don’t pay the second half until it works</h3>
+    <ul>
+      <li><b>The job is in writing</b>We agree on what the tool has to do before we build it.</li>
       <li><b>So are the price and the date</b>Both go in the contract before you pay for a build.</li>
       <li><b>Half to start, half when it does the job</b>The monthly upkeep doesn’t start until then either.</li>
-      <li><b>A person approves the work</b>Your team checks it before it goes out. The tool points to what it isn’t sure about.</li>
+      <li><b>A person approves the work</b>Your team checks it before it goes out.</li>
     </ul>
-  </section>
+  </div>
+);
+
+const OfferList = ({ items }: { items: typeof services }) => (
+  <ul className="others">{items.map(({ slug, name, text, price }) => <li key={slug}><h3><Link href={`/services/${slug}`}>{name}</Link></h3><p>{text}</p><p className="price">{price}</p></li>)}</ul>
 );
 
 /** The foot of each service page: the other two, so nobody has to go back to the menu. */
 const Others = ({ not }: { not: string }) => (
   <section>
     <h2>The other two</h2>
-    <ul className="others">{services.filter(({ slug }) => slug !== not).map(({ slug, name, text, price }) => <li key={slug}><h3><Link href={`/services/${slug}`}>{name}</Link></h3><p>{text}</p><p className="price">{price}</p></li>)}</ul>
+    <OfferList items={services.filter(({ slug }) => slug !== not)} />
   </section>
 );
 

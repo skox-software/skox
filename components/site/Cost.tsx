@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
-import Link from 'next/link';
 import { BUILD, FIRST_YEAR, UPKEEP, WEEKS, usd } from '@/content/pages/copy';
-import { saveNotes } from '@/lib/site/notes';
+import { hoursAnswer } from '@/content/pages/plan';
+import { PlanButton } from './PlanButton';
 
 const START = { hours: '10', rate: '30' };
 /* The tool never takes all of the work, so the advice leaves room. Above CLEAR, two thirds of it covers the whole first year.
@@ -22,14 +22,18 @@ export function Cost() {
   const theirs = hours !== START.hours || rate !== START.rate; // our starting numbers are only an example, so they never go to the form
   return (
     <section id="cost" className="cost">
+      <div>
       <h2>What is it taking from you?</h2>
       <p className="lead">Change the two numbers to yours.</p>
-      <p className="sentence">It takes us <label><span className="sr">Hours a week</span><input id="hours" type="number" inputMode="decimal" min="1" max="168" value={hours} onChange={(e) => setHours(capped(e.target.value, 168))} /></label> hours a week, and an hour of that time costs me <label>$<span className="sr">Cost of an hour in dollars</span><input id="rate" type="number" inputMode="decimal" min="1" max="500" value={rate} onChange={(e) => setRate(capped(e.target.value, 500))} /></label></p>
-      {total > 0 && <><p className="total"><output htmlFor="hours rate" style={{ fontSize: `min(${(128 / big.length).toFixed(1)}vw, 260px)` }}>{big}</output><span>of full-time work, every year</span></p>
-      <p className="total-line">That’s {text} of time. What would you do with some of it back?</p></>}
+      <p className="sentence">It takes us <label><span className="sr">Hours a week</span><input id="hours" type="number" inputMode="decimal" min="1" max="168" value={hours} onChange={(e) => setHours(capped(e.target.value, 168))} /></label> hours a week, and an hour of that time costs us <label>$<span className="sr">Cost of an hour in dollars</span><input id="rate" type="number" inputMode="decimal" min="1" max="500" value={rate} onChange={(e) => setRate(capped(e.target.value, 500))} /></label></p>
+      </div>
+      <div>
+      {total > 0 && <><p className="total"><output htmlFor="hours rate" style={{ fontSize: `min(${(150 / big.length).toFixed(1)}cqi, 200px)` }}>{big}</output><span>of full-time work, every year</span></p>
+      <p className="total-line">That’s {text} of time.</p></>}
       <p className="verdict" role="status">{verdict(total)}</p>
-      {total > SMALL && <Link className="btn" href="/chat" onClick={() => { if (theirs) saveNotes({ cost: text }); }}>Book a call about this</Link>}
+      {total > SMALL && <PlanButton note={theirs ? { cost: text, hours: hoursAnswer(amount(hours)) } : undefined} />}
       <p className="quiet aside">Losing sales instead of hours? Tell us what happens and we’ll work out the number together.</p>
+      </div>
     </section>
   );
 }

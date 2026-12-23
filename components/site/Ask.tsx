@@ -22,7 +22,7 @@ export function Ask() {
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    saveNotes({ work: text.trim(), topic: '', cost: '' });
+    saveNotes({ work: text.trim(), topic: '', cost: '', hours: '' });
     track('question_asked', { from: picked?.chip ?? (text.trim() ? 'own words' : 'blank') });
     router.push('/plan');
   }
