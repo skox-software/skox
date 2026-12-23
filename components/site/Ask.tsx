@@ -23,7 +23,7 @@ export function Ask() {
     e.preventDefault();
     saveNotes({ work: text.trim(), topic: '', cost: '' });
     track('question_asked', { from: picked?.chip ?? (text.trim() ? 'own words' : 'blank') });
-    router.push('/chat');
+    router.push('/plan');
   }
 
   return (
@@ -32,11 +32,11 @@ export function Ask() {
       <h1><label htmlFor="ask">What’s holding your business back?</label></h1>
       <p className="back">Get your time back.</p>
       <p>Tell us what’s eating your nights and weekends. We build AI tools that take it off your plate, for a fixed price.</p>
-      <form className="box" action="/chat" onSubmit={submit} data-clarity-mask="true">
+      <form className="box" action="/plan" onSubmit={submit} data-clarity-mask="true">
         <textarea id="ask" value={text} placeholder={examples[example]} onChange={(e) => setText(e.target.value)} />
         <footer>
-          <p role="status">{picked ? <><b>Where we’d start:</b> {picked.look}</> : 'A free 20-minute Get It Done call. If we can’t help, we say so.'}</p>
-          <button className="btn" type="submit">Talk it through with us</button>
+          <p role="status">{picked ? <><b>Where we’d start:</b> {picked.look}</> : 'We’ll email you a free plan to get it back. No call needed.'}</p>
+          <button className="btn" type="submit">Get my free plan</button>
         </footer>
       </form>
       <div className="chips" role="group" aria-label="Common problems">{problems.map((p) => (

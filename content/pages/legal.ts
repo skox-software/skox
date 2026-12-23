@@ -31,11 +31,11 @@ Email {email}.`,
 export const privacy = {
   updated: '23 December 2026',
   body: `## What we collect
-What you type into the call form: your name, your email address, your phone number, the day and time you pick, and whatever you tell us about the problem. If you picked a problem or worked out a cost on our site first, that comes with it. If you reached us from an ad or a search, the campaign parameters in the link are recorded alongside it.
+What you type into the call form or the free plan form: your name, your email address, and whatever you tell us about the problem. The call form also asks for your phone number and a day and time, and the plan form for the hours it takes and your kind of business. If you picked a problem or worked out a cost on our site first, that comes with it. If you reached us from an ad or a search, the campaign parameters in the link are recorded alongside it.
 ## What arrives with an enquiry
 When you send an enquiry, it also carries: the pages you viewed on this site during that visit, how many times you have visited, how you first found us, your approximate city and region (worked out from your IP address), and your device type. This summary is only put together when you contact us.
 ## Why we collect it
-To reply to you, to set up the call and to prepare a proposal for the work you have described, and to understand which kinds of businesses our advertising reaches. We do not sell it or rent it. The only sharing is the advertising measurement described below, which you can opt out of.
+To reply to you, to write your free plan, to set up a call and to prepare a proposal for the work you have described, and to understand which kinds of businesses our advertising reaches. We do not sell it or rent it. The only sharing is the advertising measurement described below, which you can opt out of.
 ## Who can see it
 The two of us. Enquiries are delivered by email through Resend and filed in our own client portal, which we built and run; the site and the portal run on Vercel, and the portal’s records are stored with Neon. All three process data on our behalf as hosting, storage and delivery providers. Usage data from Google Analytics is processed by Google, and the advertising tags described below are processed by Meta, Google and LinkedIn, and session recordings are processed by Microsoft Clarity.
 ## Analytics
