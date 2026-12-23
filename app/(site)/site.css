@@ -1,10 +1,12 @@
 /* Everything sits under .ub, so the client portal keeps its own look.
    The page is black. White is only for what an owner hands over or gets back: the question box,
-   the papers, the promise, the forms. Blue marks what the tool did and what needs a person. */
-html:has(.ub){scroll-padding-top:90px}
+   the papers, the promise, the forms. Blue marks what the tool did and what needs a person.
+   Glass is for things you press or type in, never for reading: the header, the question box's frame, tabs, second buttons. */
+html:has(.ub){scroll-padding-top:100px}
 @media(prefers-reduced-motion:no-preference){html:has(.ub){scroll-behavior:smooth}}
 body:has(.ub){margin:0;background:#000}
 .ub{--font:var(--font-ub),Arial,sans-serif;--blue:#1F4DF3;--soft:#A3A3A3;--line:#2E2E2E;--pad:clamp(20px,5vw,80px);--gap:clamp(80px,11vw,170px);
+--sheen:linear-gradient(#FFFFFF24,#FFFFFF0A 50%,#FFFFFF14);--edge:inset 0 0 0 1px #FFFFFF1F,inset 0 1px 1px #FFFFFF59,inset 0 -1px 1px #FFFFFF26;--rim:var(--edge),0 10px 34px #00000059;
 color-scheme:dark;background:#000;color:#fff;font:400 19px/1.5 var(--font);overflow-x:clip;-webkit-text-size-adjust:100%;
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -24,22 +26,30 @@ button,input,textarea{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 main{outline:0}
 main>section{padding:0 var(--pad) var(--gap)}
-.links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin-top:40px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:40px}
+.links a:not(.btn){border-radius:99px;padding:15px 24px;line-height:1.3;text-decoration:none;text-align:center;background:var(--sheen);box-shadow:var(--edge)}.links a:not(.btn):hover{background:#FFFFFF2E}
+.buy .links a:not(.btn){background:#0000000D;box-shadow:inset 0 0 0 1px #00000024}.buy .links a:not(.btn):hover{background:#0000001A}
 .aside{margin-top:26px;max-width:600px}
 .lead{max-width:34em;margin-top:24px;font-size:clamp(19px,1.55vw,23px);line-height:1.45}
-.lead a,.links a:not(.btn),.prose a,.aside a,.rows a,.legal a,.err a,.offers h3 a,.others h3 a{text-decoration:underline}
+.lead a,.prose a,.aside a,.rows a,.legal a,.err a,.offers h3 a,.others h3 a{text-decoration:underline}
 
-/* Header */
-.top{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);padding:16px var(--pad)}
-.top.solid,.top:has(nav.open,#services-menu:not([hidden])){background:#000}
+/* Header: a floating bar of dark glass. The page blurs through it and its rim catches light.
+   The glass is a layer behind the links, because a menu can't blur the page from inside a blurred header.
+   It's dark enough that white text reads over the white papers. */
+.top{--glass:#0A0A0AF2;--glass-menu:#0A0A0AF7}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top{--glass:#000000BF;--glass-menu:#000000D9}}
+@media(prefers-reduced-transparency:reduce){.top{--glass:#141414;--glass-menu:#141414}}
+.top{position:fixed;inset:12px calc(var(--pad) - 24px) auto;z-index:5;display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);padding:8px 8px 8px 24px}
+.top::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:99px;background:var(--sheen),var(--glass);box-shadow:var(--rim);-webkit-backdrop-filter:saturate(200%) blur(20px);backdrop-filter:saturate(200%) blur(20px)}
 .logo{margin-right:auto}
 .logo svg{display:block;height:36px;width:auto;fill:#fff}
 @media(max-width:479px){.logo svg{height:30px}}
 .top nav{display:flex;gap:28px}
 .top nav a{text-decoration:none;padding:10px 0;font-size:17px}
 .top nav a:hover,.top nav a[aria-current]{text-decoration:underline}
-.top .btn{padding:10px 18px;white-space:nowrap;font-size:17px}
-.menu{display:none;background:none;border:0;width:44px;height:44px;padding:0;cursor:pointer;margin-right:-10px}
+.top .btn{padding:12px 20px;white-space:nowrap;font-size:17px}
+@media(max-width:374px){.logo svg{height:25px}.top .btn{padding-inline:12px}}
+.menu{display:none;background:none;border:0;width:44px;height:44px;padding:0;cursor:pointer;}
 .menu i{display:block;width:22px;height:2px;margin:0 auto;background:#fff;box-shadow:0 -7px #fff,0 7px #fff}
 .menu[aria-expanded=true] i{box-shadow:none;transform:rotate(45deg)}
 .menu[aria-expanded=true] i::after{content:"";display:block;width:22px;height:2px;background:#fff;transform:rotate(90deg)}
@@ -52,19 +62,19 @@ main>section{padding:0 var(--pad) var(--gap)}
 #services-menu li a[aria-current],#services-menu li a:hover{text-decoration:none}#services-menu a[aria-current] b,#services-menu a:hover b{text-decoration:underline}#services-menu b{font-weight:400}
 #services-menu p a{text-decoration:underline}
 @media(min-width:900px){
-  #services-menu{position:absolute;inset:100% 0 auto;max-height:calc(100dvh - 80px);overflow-y:auto;background:#000;padding:20px var(--pad) 30px;border-bottom:1px solid var(--line)}
-  #services-menu ul{display:grid;grid-template-columns:repeat(3,1fr);gap:4px clamp(28px,4vw,64px)}
+  #services-menu{position:absolute;inset:calc(100% + 10px) 0 auto;max-height:calc(100dvh - 96px);overflow-y:auto;padding:12px 24px 24px;border-radius:30px;background:var(--glass-menu);box-shadow:var(--rim);-webkit-backdrop-filter:saturate(200%) blur(28px);backdrop-filter:saturate(200%) blur(28px)}
+  #services-menu ul{display:grid;grid-template-columns:repeat(3,1fr);gap:4px clamp(24px,2.6vw,48px)}
   #services-menu ul a{display:block;height:100%;padding:18px 0;font-size:22px;line-height:1.25;letter-spacing:-.02em}
   #services-menu small{display:block;margin-top:8px;max-width:24em;color:var(--soft);font-size:17px;line-height:1.4;letter-spacing:0}
   #services-menu ul a:hover small{color:#fff}
   #services-menu p{gap:6px 36px;margin-top:14px;padding-top:18px;border-top:1px solid var(--line)}
 }
 @media(max-width:899px){
-  .top{gap:10px}.menu{display:block;order:1}
-  .top nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;background:#000;padding:4px var(--pad) 28px;border-bottom:1px solid var(--line)}
+  .top{inset:10px 10px auto;gap:4px;padding:7px 5px 7px 16px}.menu{display:block;order:1}
+  .top nav{display:none;position:absolute;inset:calc(100% + 8px) 0 auto;flex-direction:column;gap:0;padding:10px 22px 16px;border-radius:30px;background:var(--glass-menu);box-shadow:var(--rim);-webkit-backdrop-filter:saturate(200%) blur(28px);backdrop-filter:saturate(200%) blur(28px)}
   .top nav.open{display:flex}
   .top nav a,.drop button{font-size:26px;letter-spacing:-.02em;padding:14px 0}
-  .top nav{max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
+  .top nav{max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain}
   .drop button{width:100%;justify-content:space-between}.drop svg{width:16px}
   #services-menu{padding-bottom:14px}
   #services-menu a{display:block;width:100%;font-size:19px;letter-spacing:-.01em;padding:11px 0}
@@ -77,19 +87,19 @@ main>section{padding:0 var(--pad) var(--gap)}
 .ask h1{max-width:10.5em}
 .ask>p{max-width:33em;margin-top:26px;font-size:clamp(18px,1.55vw,23px);line-height:1.42;color:#fff}
 .ask>.back{margin-top:24px;font-size:clamp(26px,2.6vw,38px);line-height:1.15;letter-spacing:-.02em}.ask>.back+p{margin-top:12px}
-.box{width:100%;max-width:860px;margin-top:clamp(30px,4.6vh,52px);background:#fff;color:#000;border-radius:26px;padding:12px;text-align:left;color-scheme:light}
+.box{width:100%;max-width:860px;margin-top:clamp(30px,4.6vh,52px);color:#fff;border-radius:32px;padding:10px;text-align:left}
 .box:focus-within{box-shadow:0 0 0 4px var(--blue)}
-.box textarea{display:block;width:100%;height:76px;border:0;outline:0;background:none;resize:none;padding:14px 16px;font-size:clamp(20px,1.8vw,25px);line-height:1.35;letter-spacing:-.01em}
+.box textarea{display:block;width:100%;height:92px;border:0;border-radius:22px;outline:0;background:#fff;color:#000;color-scheme:light;resize:none;padding:16px 20px;font-size:clamp(20px,1.8vw,25px);line-height:1.35;letter-spacing:-.01em}
 .box ::placeholder{color:#707070;opacity:1}
-.box footer{all:unset;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;min-height:76px}
-.box footer p{flex:1 1 300px;font-size:17px;line-height:1.4;color:#444;padding:0 16px 4px}
-.box footer b{font-weight:600;color:#000}
-.box .btn{background:var(--blue);color:#fff}.box .btn:hover{background:#000}
+.box footer{all:unset;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-top:10px;min-height:68px}
+.box footer p{flex:1 1 300px;font-size:17px;line-height:1.4;padding:0 20px 2px}
+.box footer b{font-weight:600}
+.box .btn:hover{background:#000}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:860px;margin-top:20px}
 .chips button{background:none;border:1px solid #5C5C5C;border-radius:99px;padding:10px 18px;font-size:17px;line-height:1.3;cursor:pointer}
 .chips button:hover{border-color:#fff}
 .chips button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
-@media(max-width:599px){.box .btn{width:100%;text-align:center}.box footer p{flex-basis:100%;padding-inline:14px}.chips{gap:8px;justify-content:flex-start}.chips button{padding:10px 12px;font-size:15.5px;letter-spacing:-.01em}.box textarea{height:84px}}
+@media(max-width:599px){.box .btn{width:100%;text-align:center}.box footer p{flex-basis:100%;padding-inline:14px}.chips{gap:8px;justify-content:flex-start}.chips button{padding:10px 12px;font-size:15.5px;letter-spacing:-.01em}.box textarea{height:96px}}
 
 
 /* The dot from the logo, grown to page size: it rises behind the question box, carries the examples, and comes back for the free plan. */
@@ -97,23 +107,24 @@ main>section{padding:0 var(--pad) var(--gap)}
 .ask canvas{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
 .box{position:relative}
 .box::before{content:"";position:absolute;z-index:-2;top:50%;left:50%;width:190vw;height:190vw;margin-left:-95vw;border-radius:50%;background:var(--blue)}
+/* The frame is glass, on its own layer so the dots and the big blue dot stay behind it. */
+.box::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:32px;background:var(--sheen),#00000052;box-shadow:var(--rim);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px)}
 #demo,#talk{background:var(--blue);--soft:#DFE6FF}
 #demo{padding-top:clamp(24px,4vw,64px);padding-bottom:calc(7vw + 48px);margin-bottom:clamp(72px,9vw,140px);border-radius:0 0 50% 50%/0 0 7vw 7vw}
 #talk{padding-top:calc(9vw + 48px);padding-bottom:clamp(72px,8vw,128px);border-radius:50% 50% 0 0/9vw 9vw 0 0}
-.ask .chips button{border-color:#A9BCFF}.ask .chips button:hover,.ask .chips button[aria-pressed=true]{border-color:#fff}
+.ask .chips button{border-color:#0000;background:var(--sheen);background-origin:border-box;box-shadow:var(--edge)}.ask .chips button:hover{border-color:#fff}.ask .chips button[aria-pressed=true]{background:#fff}
 .ask .box:focus-within{box-shadow:0 0 0 4px #A9BCFF}
 .ask .chips :focus-visible,#demo>:not(.papers) :focus-visible{outline-color:#fff}
-#demo .tabs button[aria-pressed=true]{border-color:#fff}
 #talk .btn:hover{background:#000}#talk :focus-visible{outline-color:#fff}
 
 /* The demonstration */
 .demo-head{display:grid;gap:28px;align-items:end}
-.tabs{display:flex;flex-wrap:wrap;gap:6px 26px}
-.tabs button{background:none;border:0;padding:10px 0;font-size:19px;color:var(--soft);cursor:pointer;border-bottom:2px solid #0000}
-.tabs button:hover{color:#fff}.tabs button[aria-pressed=true]{color:#fff;border-color:var(--blue)}
-@media(max-width:599px){.tabs{gap:4px 16px}.tabs button{font-size:17px}}
+.tabs{display:flex;justify-self:start;max-width:100%;padding:5px;border-radius:99px;background:var(--sheen),#00000026;box-shadow:var(--edge)}
+.tabs button{background:none;border:0;border-radius:99px;padding:11px 20px;font-size:17px;line-height:1.25;cursor:pointer}
+.tabs button:hover{background:#FFFFFF1F}.tabs button[aria-pressed=true]{background:#fff;color:#000}
+@media(max-width:599px){.tabs button{padding:11px 10px;font-size:15.5px;letter-spacing:-.015em}}@media(min-width:360px){.tabs button{white-space:nowrap}}
 .papers{display:grid;gap:14px;margin-top:44px;color:#000;color-scheme:light}
-.paper{background:#fff;padding:clamp(22px,3vw,44px);display:flex;flex-direction:column}
+.paper{background:#fff;border-radius:26px;padding:clamp(22px,3vw,44px);display:flex;flex-direction:column}
 .paper>small{font-size:16px;color:#555}
 .paper h3{margin-top:4px}
 .note{margin-top:26px;font-size:clamp(20px,1.9vw,27px);line-height:1.62;letter-spacing:-.01em}
@@ -126,6 +137,7 @@ main>section{padding:0 var(--pad) var(--gap)}
 .made b{font-weight:500}
 .made span{text-align:right;font-variant-numeric:tabular-nums}
 .made small{grid-column:1/-1;font-size:16px;color:#555}
+.made .flag,.trade .you,.plan .report dl div:first-child{border-radius:12px}
 .made .flag{background:var(--blue);color:#fff;margin-inline:-14px;padding-inline:14px;border-color:#0000}
 .made .flag+li{border-color:#0000}
 .made .flag small{color:#fff}
@@ -136,7 +148,7 @@ main>section{padding:0 var(--pad) var(--gap)}
 .okay .btn{background:#000;color:#fff}.okay .btn:hover{background:var(--blue)}
 .okay .done{color:#000;font-weight:500}
 @media(prefers-reduced-motion:reduce){.note mark,.made li,.sum{transition:none}}
-@media(min-width:900px){.papers{grid-template-columns:1fr 1.12fr}.demo-head{grid-template-columns:1.3fr 1fr}.demo-head .tabs{justify-content:flex-end}}
+@media(min-width:900px){.papers{grid-template-columns:1fr 1.12fr}.demo-head{grid-template-columns:1.3fr 1fr}.demo-head .tabs{justify-self:end}}
 
 /* The services: the build and its promise as one block, blue then white, and the smaller offers under it */
 #services h2{max-width:11em}
@@ -152,7 +164,7 @@ main>section{padding:0 var(--pad) var(--gap)}
 .main-offer .sheet .you{background:#DCE5FF;color:#000}
 @media(max-width:799px){.main-offer .sheet,#services .aside,#talk .report .more{display:none}}
 @media(min-width:800px){.main-offer{grid-template-columns:1.1fr 1fr}.promise ul{grid-template-columns:1fr 1fr}}
-.sheet{background:#fff;color:#000;--in:28px;min-height:300px;padding:var(--in);display:flex;flex-direction:column;line-height:1.3;font-size:18px;font-variant-numeric:tabular-nums;overflow:hidden}
+.sheet{background:#fff;color:#000;border-radius:22px;--in:28px;min-height:300px;padding:var(--in);display:flex;flex-direction:column;line-height:1.3;font-size:18px;font-variant-numeric:tabular-nums;overflow:hidden}
 .sheet b{font-weight:400;font-size:24px;letter-spacing:-.025em}
 .lines{margin-top:auto;padding-top:14px}
 .lines li{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #C6C6C6;padding:11px 0}
@@ -181,17 +193,18 @@ main>section{padding:0 var(--pad) var(--gap)}
 /* Kinds of business */
 #trades h2{max-width:12em}
 .trades{margin-top:clamp(32px,4.5vw,64px);border-bottom:1px solid var(--line)}
-.trades>li>button{display:block;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:13px 40px 14px 0;text-align:left;font-size:clamp(21px,2vw,32px);line-height:1.2;letter-spacing:-.025em;cursor:pointer;position:relative}
+.trades>li>button{display:block;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:13px 52px 14px 0;text-align:left;font-size:clamp(21px,2vw,32px);line-height:1.2;letter-spacing:-.025em;cursor:pointer;position:relative}
 .trades>li>button:hover{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
-.trade{background:#fff;color:#000;padding:clamp(22px,3vw,44px);margin-bottom:20px}
+.trade{background:#fff;color:#000;border-radius:26px;padding:clamp(22px,3vw,44px);margin-bottom:20px}
 .trade>p{margin-top:18px;font-size:16px;color:#555}
 .trade ol{margin:8px 0 26px}.trade li{border-top:1px solid #C6C6C6;padding:11px 0;line-height:1.3}.trade li:first-child{border-color:#000}
 .trade .you{background:var(--blue);color:#fff;border-color:#0000;margin-inline:-14px;padding-inline:14px}
 .trade .btn{background:#000;color:#fff}.trade .btn:hover{background:var(--blue)}
-@media(max-width:999px){.trades>li>button::after{content:"";position:absolute;right:4px;top:50%;width:18px;height:18px;margin-top:-9px;background:linear-gradient(#fff,#fff) center/100% 2px no-repeat,linear-gradient(#fff,#fff) center/2px 100% no-repeat}.trades>li>button[aria-expanded=true]::after{background:linear-gradient(#fff,#fff) center/100% 2px no-repeat}}
+@media(max-width:999px){.trades>li>button::after{content:"";position:absolute;right:0;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;box-shadow:var(--edge);background:linear-gradient(#fff,#fff) center/16px 2px no-repeat,linear-gradient(#fff,#fff) center/2px 16px no-repeat,var(--sheen)}.trades>li>button[aria-expanded=true]::after{background:linear-gradient(#fff,#fff) center/16px 2px no-repeat,var(--sheen)}}
 @media(min-width:1000px){
   .trades{position:relative;border:0;min-height:560px}
   .trades>li{width:40%}.trades>li>button{color:var(--soft)}.trades>li>button[aria-expanded=true],.trades>li>button:hover{color:#fff}
+  .trades>li>button[aria-expanded=true]{padding-inline:20px;margin-inline:-20px;width:calc(100% + 40px);border-color:#0000;border-radius:18px;background:var(--sheen);background-origin:border-box;box-shadow:var(--edge)}.trades>li:has([aria-expanded=true])+li>button{border-color:#0000}
   .trades>li:last-child>button{border-bottom:1px solid var(--line)}
   .trade{position:absolute;inset:0 0 0 46.5%;margin:0;display:flex;flex-direction:column}.trade h3{font-size:clamp(28px,2.6vw,40px);letter-spacing:-.035em}.trade ol{margin-bottom:auto}.trade .btn{align-self:flex-start}
 }
@@ -235,15 +248,15 @@ main>section{padding:0 var(--pad) var(--gap)}
 
 /* Questions and examples */
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font-size:clamp(20px,1.6vw,24px);line-height:1.25;letter-spacing:-.015em;position:relative}
+summary{cursor:pointer;list-style:none;padding:20px 56px 20px 0;font-size:clamp(20px,1.6vw,24px);line-height:1.25;letter-spacing:-.015em;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";position:absolute;right:4px;top:33px;width:18px;height:18px;margin-top:-9px;background:linear-gradient(#fff,#fff) center/100% 2px no-repeat,linear-gradient(#fff,#fff) center/2px 100% no-repeat}
-details[open] summary::after{background:linear-gradient(#fff,#fff) center/100% 2px no-repeat}
+summary::after{content:"";position:absolute;right:0;top:35px;width:36px;height:36px;margin-top:-18px;border-radius:50%;box-shadow:var(--edge);background:linear-gradient(#fff,#fff) center/16px 2px no-repeat,linear-gradient(#fff,#fff) center/2px 16px no-repeat,var(--sheen)}
+details[open] summary::after{background:linear-gradient(#fff,#fff) center/16px 2px no-repeat,var(--sheen)}
 details>p{padding:0 44px 26px 0;max-width:36em;color:#C9C9C9}
 .sounds>div{margin-top:clamp(36px,4.5vw,64px)}
 .sounds summary{font-size:clamp(24px,2.5vw,40px);letter-spacing:-.03em;line-height:1.1}
 .sounds summary h2{font:inherit;letter-spacing:inherit}
-.sounds summary::after{top:40px}
+.sounds summary::after{top:42px}
 .sounds summary small{display:block;font-size:19px;line-height:1.35;letter-spacing:0;margin-top:8px;color:var(--soft)}
 .job{display:grid;gap:30px 48px;padding:8px 0 44px}
 .job h3{letter-spacing:0;font-size:17px;font-weight:500;margin-bottom:10px}
@@ -253,7 +266,7 @@ details>p{padding:0 44px 26px 0;max-width:36em;color:#C9C9C9}
 
 /* The sample review */
 .review p{margin-top:20px;max-width:32em}.review .btn{margin-top:32px}
-.report{background:#fff;color:#000;padding:clamp(22px,3vw,44px);align-self:start}
+.report{background:#fff;color:#000;border-radius:26px;padding:clamp(22px,3vw,44px);align-self:start}
 .report header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;border-bottom:1px solid #000;padding-bottom:14px}
 .report header b{font-weight:400;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.03em}
 .report header span{color:#555;font-size:16px}
@@ -271,7 +284,7 @@ details>p{padding:0 44px 26px 0;max-width:36em;color:#C9C9C9}
 /* The cost */
 .sentence{font-size:clamp(26px,3vw,46px);line-height:1.5;letter-spacing:-.025em;max-width:22em;margin-top:32px}
 .sentence label{white-space:nowrap}
-.sentence input{width:2.7em;background:none;border:0;border-bottom:3px solid var(--blue);border-radius:0;padding:0 .1em;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.sentence input{width:2.7em;background:var(--sheen),#FFFFFF14;box-shadow:var(--edge);border:0;border-radius:.42em;margin:0 .12em;padding:0 .1em;line-height:1.3;text-align:center;appearance:textfield;-moz-appearance:textfield}
 .sentence input::-webkit-inner-spin-button{display:none}
 .total{container-type:inline-size}
 .total output{display:block;font-size:min(24cqi,200px);line-height:1;letter-spacing:-.065em;margin:0 0 0 -.03em;white-space:nowrap;font-variant-numeric:tabular-nums}

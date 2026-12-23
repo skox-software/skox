@@ -23,12 +23,6 @@ export function Shell({ className = '', children }: { className?: string; childr
     return () => { removeEventListener('keydown', onKey); removeEventListener('focusin', onFocus); };
   }, [open]);
   useEffect(() => {
-    const onScroll = () => top.current?.classList.toggle('solid', scrollY > 20);
-    onScroll();
-    addEventListener('scroll', onScroll, { passive: true });
-    return () => removeEventListener('scroll', onScroll);
-  }, [path]);
-  useEffect(() => {
     if (!services) return;
     /* On a phone the list opens inside the menu, so moving on to another link shouldn't fold it up mid-tap. */
     const outside = (t: EventTarget | null) => { if (innerWidth >= 900 && t instanceof Node && !drop.current?.contains(t)) setServices(false); };
