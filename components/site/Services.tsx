@@ -11,7 +11,7 @@ const [review, tools, training] = services;
 export const Services = () => (
   <section id="services">
     <h2>We figure it out and get it done</h2>
-    <p className="lead">A good idea is worth nothing until it’s running. So we don’t stop at advice. We build the fix.</p>
+    <p className="lead">A good idea is worth nothing until it’s running. So we don’t stop at advice. We look for the work that only gets done when you stay late, and build the tool that takes it on.</p>
     <div className="first">
       <div><h3>Start with a free {CALL}</h3><p>Twenty minutes by phone. By the end you’ll know:</p>
         <ul>{callAnswers.map((a) => <li key={a}>{a}</li>)}</ul>
