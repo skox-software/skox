@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { services as offers } from '@/content/pages/copy';
+import { CALL, services as offers } from '@/content/pages/copy';
 import { Logo } from './Logo';
 
 const links = [['/pricing', 'Pricing'], ['/about', 'About']];
@@ -45,7 +45,7 @@ export function Shell({ className = '', children }: { className?: string; childr
           </div>
           {links.map(([href, label]) => <Link key={href} href={href} onClick={close} aria-current={href === path ? 'page' : undefined}>{label}</Link>)}
         </nav>
-        <Link className="btn" href="/chat" onClick={close}>Book a chat</Link>
+        <Link className="btn" href="/chat" onClick={close}>Book a call</Link>
         <button className="menu" type="button" aria-label="Menu" aria-expanded={open} aria-controls="site-nav" onClick={() => { setOpen(!open); setServices(false); }}><i /></button>
       </header>
       <main id="top" tabIndex={-1}>{children}</main>
@@ -62,7 +62,7 @@ export function Shell({ className = '', children }: { className?: string; childr
   );
 }
 
-export const BookButton = () => <Link className="btn" href="/chat">Book a free 20-minute chat</Link>;
+export const BookButton = () => <Link className="btn" href="/chat">Book a free {CALL}</Link>;
 
 export const PageHead = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="pagehead"><h1>{title}</h1><p className="lead">{children}</p></section>

@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { builds, services } from '@/content/pages/copy';
+import { builds, CALL, services } from '@/content/pages/copy';
 import { Review } from './Review';
 import { Sheet } from './Sheets';
-import { Closing, PageHead } from './Shell';
+import { BookButton, Closing, PageHead } from './Shell';
 import { TalkButton } from './TalkButton';
 
 const [review, tools, training] = services;
@@ -10,8 +10,12 @@ const [review, tools, training] = services;
 /** The home page section: three cards, each opening its own page. */
 export const Services = () => (
   <section id="services">
-    <h2>Three things we do</h2>
-    <p className="lead">Pick the one you need. If you’re not sure, start with the first.</p>
+    <h2>We figure it out and get it done</h2>
+    <p className="lead">A good idea is worth nothing until it’s running. So we don’t stop at advice. We build the fix, and the second half of the price isn’t due until it does the job.</p>
+    <div className="first">
+      <div><h3>Start with a free {CALL}</h3><p>Twenty minutes by phone. You tell us the problem, and we tell you the next step. If we can’t help, we say so.</p></div>
+      <BookButton />
+    </div>
     <ul className="shelf">
       {services.map(({ slug, sheet, name, text, price }) => (
         <li key={slug}>
@@ -39,7 +43,7 @@ export const ReviewPage = () => (
     <section className="split">
       <h2>How it goes</h2>
       <ul className="rows">
-        <li><b>We talk first</b>A free 20-minute call. If we can’t help, we say so and you’ve spent nothing.</li>
+        <li><b>We talk first</b>A free 20-minute {CALL}. If we can’t help, we say so and you’ve spent nothing.</li>
         <li><b>We watch the work</b>In your office or over a screen share, with the people who do it every day.</li>
         <li><b>You get the plan in writing</b>What each problem costs a year, what to fix first, what to leave alone, and a fixed price for the first fix.</li>
         <li><b>You decide</b>Build it with us, build it with someone else, or do nothing. The plan is yours either way.</li>
@@ -70,7 +74,7 @@ export const ToolsPage = () => (
       <p className="quiet aside">The sheets show made-up details.</p>
     </section>
     <Others not={tools.slug} />
-    <Closing title="Got something odder?" line="Good. Bring it to the chat and we’ll think it through together." />
+    <Closing title="Got something odder?" line="Good. Bring it to the call and we’ll think it through together." />
   </>
 );
 

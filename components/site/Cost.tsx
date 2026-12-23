@@ -20,7 +20,7 @@ export function Cost() {
       <p className="sentence">It takes us <label><span className="sr">Hours a week</span><input id="hours" type="number" inputMode="decimal" min="1" max="200" value={hours} onChange={(e) => setHours(e.target.value)} /></label> hours a week, and an hour of that time costs me <label>$<span className="sr">Cost of an hour in dollars</span><input id="rate" type="number" inputMode="decimal" min="1" max="500" value={rate} onChange={(e) => setRate(e.target.value)} /></label></p>
       <p className="total"><output htmlFor="hours rate" style={{ fontSize: `min(${(150 / text.length).toFixed(1)}vw, 260px)` }}>{text}</output><span>a year, every year</span></p>
       <p className="verdict" role="status">{verdict(total)}</p>
-      {total > LATER_YEAR && <Link className="btn" href="/chat" onClick={() => saveNotes({ cost: text })}>Book a chat about this</Link>}
+      {total > LATER_YEAR && <Link className="btn" href="/chat" onClick={() => saveNotes({ cost: text })}>Book a call about this</Link>}
       <p className="quiet aside">Losing sales instead of hours? Tell us what happens and we’ll work out the number together.</p>
     </section>
   );

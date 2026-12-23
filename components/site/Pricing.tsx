@@ -24,6 +24,6 @@ export const Pricing = () => (
       <h2>More questions</h2>
       <div>{faq.filter(({ home }) => !home).map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
-    <Closing title="Not sure which one you need?" line="Start with the free chat. Twenty minutes, by phone." />
+    <Closing title="Not sure which one you need?" line="Start with the free Get It Done call. Twenty minutes, by phone." />
   </>
 );

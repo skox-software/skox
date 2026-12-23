@@ -133,6 +133,9 @@ main>section{padding:0 var(--pad) var(--gap)}
 @media(min-width:900px){.papers{grid-template-columns:1fr 1.12fr}.demo-head{grid-template-columns:1.3fr 1fr}.demo-head .tabs{justify-content:flex-end}}
 
 /* The three services */
+#services h2{max-width:11em}
+.first{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 48px;margin-top:clamp(40px,4.5vw,64px);padding:28px 0;border-block:1px solid var(--line)}
+.first p{margin-top:8px;max-width:34em;color:#C9C9C9}
 .shelf{display:grid;gap:56px 28px;margin-top:clamp(44px,5vw,72px)}
 .shelf li{position:relative}
 .shelf h3{margin-top:22px}.shelf h3 a{text-decoration:none}.shelf h3 a::after{content:"";position:absolute;inset:0}

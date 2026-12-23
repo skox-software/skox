@@ -31,7 +31,7 @@ export function Examples() {
         ))}</div>
         <p className="quiet aside">The surveying tool is in use today. The others are examples of what we could build, not past work.</p>
       </section>
-      <Closing title="Got something odder?" line="Good. Bring it to the chat and we’ll think it through together." />
+      <Closing title="Got something odder?" line="Good. Bring it to the call and we’ll think it through together." />
     </>
   );
 }

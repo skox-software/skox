@@ -34,7 +34,7 @@ export function Ask() {
       <form className="box" action="/chat" onSubmit={submit} data-clarity-mask="true">
         <textarea id="ask" value={text} placeholder={examples[example]} onChange={(e) => setText(e.target.value)} />
         <footer>
-          <p role="status">{picked ? <><b>Where we’d start:</b> {picked.look}</> : 'A free 20-minute call. If we can’t help, we say so.'}</p>
+          <p role="status">{picked ? <><b>Where we’d start:</b> {picked.look}</> : 'A free 20-minute Get It Done call. If we can’t help, we say so.'}</p>
           <button className="btn" type="submit">Talk it through with us</button>
         </footer>
       </form>

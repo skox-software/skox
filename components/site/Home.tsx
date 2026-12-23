@@ -32,7 +32,7 @@ export const Home = () => (
     <section className="talk split" id="talk">
       <div>
         <h2>Bring us anything</h2>
-        <p className="lead">A rough idea is enough. Pick a time and we’ll call you to think it through. It’s free, and if we can’t help, we say so.</p>
+        <p className="lead">A rough idea is enough. Pick a time for your Get It Done call and we’ll work out what to do next. It’s free, and if we can’t help, we say so.</p>
       </div>
       <ChatForm />
     </section>

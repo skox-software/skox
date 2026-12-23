@@ -27,6 +27,8 @@ export const examples = ['We’re always behind on…', 'Every Friday someone sp
 /** The three things we do. Each has a page at /services/<slug>, a card on the home page and a place in the menu.
     A build's price never appears without its upkeep. */
 export const TRAINING = 750;
+/** The free first call. */
+export const CALL = 'Get It Done call';
 export const services = [
   { slug: 'review', sheet: 'review', name: 'Find what to fix', text: 'We watch the work get done, then hand you a written plan: what each problem costs you, and which to fix first.', price: '$500, taken off the price of a build' },
   { slug: 'tools', sheet: 'quotes', name: 'Build the tool', text: 'An AI tool that does one job, in the software you already use. Quotes, paperwork, reports and more.', price: `From ${usd(BUILD)}, plus upkeep from ${usd(UPKEEP)} a month` },
@@ -49,7 +51,7 @@ export const included = [
 ];
 
 export const faq: { q: string; a: string; home?: true }[] = [
-  { home: true, q: 'What if I don’t know what to ask for?', a: 'That’s what the chat is for. Tell us how your week goes, and we’ll think it through together.' },
+  { home: true, q: 'What if I don’t know what to ask for?', a: 'That’s what the free call is for. Tell us how your week goes, and we’ll think it through together.' },
   { q: 'What kinds of problems do you take on?', a: 'Quotes, billing, paperwork, reports, planning, or something nobody has a name for yet. If AI isn’t the right fix, we say so.' },
   { home: true, q: 'What if the AI gets something wrong?', a: 'Sometimes it will. A person on your team approves the work before it goes out, and the tool flags what it can’t find. Upkeep covers the fix, and we rerun past mistakes before we change anything.' },
   { home: true, q: 'What if it doesn’t work?', a: 'We agree in writing what the job is. You pay half to start and half when the tool does that job. The monthly fee starts then too.' },

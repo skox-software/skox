@@ -17,7 +17,7 @@ export function GET() {
     "",
     "## Prices",
     "",
-    "- Free chat: 20 minutes by phone.",
+    "- Get It Done call: free, 20 minutes by phone.",
     "- The review: $500, taken off the price of a build.",
     `- Build one job: from ${usd(BUILD)}, half to start and half when the tool does the job.`,
     `- Upkeep, with every build: from ${usd(UPKEEP)} a month.`,
