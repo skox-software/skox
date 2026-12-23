@@ -199,3 +199,22 @@ test("a line break in a name can't break the email subject, and the phone reache
   assert.equal(calls[0][1].subject, "Operations review: QA Bcc: x");
   assert.match(calls[1][1].message, /^Phone: 407 555 0100\n\nA client portal/);
 });
+test("the lead email carries our name and never runs what a visitor typed", async () => {
+  let payload;
+  const route = load("app/api/contact/route.ts", {
+    process: { env: { RESEND_API_KEY: "test-only", LEAD_FROM_EMAIL: "SKOX Leads <leads@example.com>" } },
+    fetch: async (url, options) => {
+      if (String(url).includes("resend")) payload = JSON.parse(options.body);
+      return new Response('{"id":"test"}', { status: 200 });
+    },
+  });
+  await route.POST(request({ ...valid, name: '<img src=x onerror="alert(1)">', broken: "<script>bad()</script>\nSecond line", projectType: "time_back_plan" }));
+  assert.equal(payload.from, "UnBusy <leads@example.com>");
+  assert.match(payload.html, /Time Back Plan/);
+  assert.match(payload.html, /Second line/);
+  assert.doesNotMatch(payload.html, /<script|<img src=x|SKOX/);
+});
+test("a bare sending address still gets our name", () => {
+  const { fromUnBusy } = load("lib/lead-email.ts");
+  assert.equal(fromUnBusy("leads@example.com"), "UnBusy <leads@example.com>");
+});

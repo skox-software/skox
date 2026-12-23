@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fromUnBusy, leadHtml } from "@/lib/lead-email";
 import { formatLead, validate, type Lead } from "@/lib/leads";
 import { sendMetaLead } from "@/lib/meta-capi";
 import { sendToPortal } from "@/lib/portal";
@@ -76,8 +77,14 @@ export async function POST(req: Request) {
 
   const to = process.env.CONTACT_EMAIL ?? "founders@gounbusy.com";
   const key = process.env.RESEND_API_KEY;
-  const text =
-    formatLead(lead) + formatVisitor(visitor);
+  const background = formatVisitor(visitor);
+  const text = formatLead(lead) + background;
+  const kind =
+    lead.projectType === "survey_5_address"
+      ? "Free sample, 5 addresses"
+      : Object.hasOwn(SUBJECTS, lead.projectType ?? "")
+        ? SUBJECTS[lead.projectType!]
+        : "Operations review";
 
   if (!key) {
     // No mail provider configured. Log it so it is recoverable, then FAIL LOUDLY.
@@ -106,15 +113,12 @@ export async function POST(req: Request) {
       },
       signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
-        from: process.env.LEAD_FROM_EMAIL ?? "SKOX <onboarding@resend.dev>",
+        from: fromUnBusy(process.env.LEAD_FROM_EMAIL ?? "onboarding@resend.dev"),
         to: [to],
         reply_to: lead.email,
-        subject: oneLine(
-          lead.projectType === "survey_5_address"
-            ? `Free sample, 5 addresses: ${lead.company || lead.name}`
-            : `${Object.hasOwn(SUBJECTS, lead.projectType ?? "") ? SUBJECTS[lead.projectType!] : "Operations review"}: ${lead.company || lead.name}`,
-        ),
+        subject: oneLine(`${kind}: ${lead.company || lead.name}`),
         text,
+        html: leadHtml(lead, kind, background),
       }),
     });
   } catch {
