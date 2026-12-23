@@ -218,3 +218,41 @@ test("a bare sending address still gets our name", () => {
   const { fromUnBusy } = load("lib/lead-email.ts");
   assert.equal(fromUnBusy("leads@example.com"), "UnBusy <leads@example.com>");
 });
+async function mailsFor(body, sender, failReply = false) {
+  const mails = [];
+  const route = load("app/api/contact/route.ts", {
+    process: { env: { RESEND_API_KEY: "test-only", LEAD_FROM_EMAIL: sender } },
+    fetch: async (url, options) => {
+      if (String(url).includes("resend")) mails.push(JSON.parse(options.body));
+      if (failReply && mails.length > 1) throw new Error("timeout");
+      return new Response('{"id":"test"}', { status: 200 });
+    },
+  });
+  const response = await route.POST(request(body));
+  return { mails, status: response.status };
+}
+test("the visitor gets a confirmation that repeats nothing they typed", async () => {
+  const typed = { ...valid, name: "Buy at evil.example", broken: "Click evil.example" };
+  for (const body of [
+    { ...typed, projectType: "time_back_plan", timeline: "Plan by email" },
+    { ...typed, projectType: "free_chat", timeline: "Call Monday, December 28 at 9:00 AM Eastern" },
+    { ...typed, projectType: "free_chat", timeline: "Call evil.example at 9:00 AM Eastern" },
+  ]) {
+    const { mails } = await mailsFor(body, "UnBusy <leads@gounbusy.com>");
+    assert.equal(mails.length, 2);
+    assert.deepEqual([...mails[1].to], [valid.email]);
+    assert.equal(mails[1].reply_to, "founders@gounbusy.com");
+    assert.doesNotMatch(JSON.stringify(mails[1]), /evil|SKOX/i);
+    assert.equal(/December 28 at 9:00 AM Eastern/.test(mails[1].text), body.timeline.includes("December"));
+  }
+});
+test("no confirmation goes out under the old address, or for other forms", async () => {
+  const plan = { ...valid, projectType: "time_back_plan" };
+  assert.equal((await mailsFor(plan, "SKOX Leads <leads@skoxsoftware.com>")).mails.length, 1);
+  assert.equal((await mailsFor(valid, "leads@gounbusy.com")).mails.length, 1);
+});
+test("a confirmation that fails doesn't lose the request", async () => {
+  const { mails, status } = await mailsFor({ ...valid, projectType: "free_chat" }, "leads@gounbusy.com", true);
+  assert.equal(mails.length, 2);
+  assert.equal(status, 200);
+});

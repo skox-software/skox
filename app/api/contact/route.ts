@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { fromUnBusy, leadHtml } from "@/lib/lead-email";
+import { confirmation, fromUnBusy, leadHtml } from "@/lib/lead-email";
 import { formatLead, validate, type Lead } from "@/lib/leads";
 import { sendMetaLead } from "@/lib/meta-capi";
 import { sendToPortal } from "@/lib/portal";
@@ -25,6 +25,25 @@ function limited(ip: string) {
   hits.set(ip, recent);
   if (hits.size > 5000) hits.clear();
   return recent.length > MAX;
+}
+
+/** Tells the visitor we have their request. A failure here never fails the request: we already have it. */
+async function confirm(lead: Lead, key: string, from: string, replyTo: string) {
+  // Starts by itself once LEAD_FROM_EMAIL is a gounbusy.com address. Until then a visitor would see our old name.
+  if (!from.endsWith("@gounbusy.com>")) return;
+  const reply = confirmation(lead);
+  if (!reply) return;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(4000),
+      body: JSON.stringify({ from, to: [lead.email], reply_to: replyTo, ...reply }),
+    });
+    if (!res.ok) console.error(`[UNBUSY CONFIRMATION — DELIVERY FAILED ${res.status}]`);
+  } catch {
+    console.error("[UNBUSY CONFIRMATION — PROVIDER UNAVAILABLE]");
+  }
 }
 
 export async function POST(req: Request) {
@@ -77,6 +96,7 @@ export async function POST(req: Request) {
 
   const to = process.env.CONTACT_EMAIL ?? "founders@gounbusy.com";
   const key = process.env.RESEND_API_KEY;
+  const from = fromUnBusy(process.env.LEAD_FROM_EMAIL ?? "onboarding@resend.dev");
   const background = formatVisitor(visitor);
   const text = formatLead(lead) + background;
   const kind =
@@ -113,7 +133,7 @@ export async function POST(req: Request) {
       },
       signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
-        from: fromUnBusy(process.env.LEAD_FROM_EMAIL ?? "onboarding@resend.dev"),
+        from,
         to: [to],
         reply_to: lead.email,
         subject: oneLine(`${kind}: ${lead.company || lead.name}`),
@@ -159,6 +179,7 @@ export async function POST(req: Request) {
       visitor,
     ),
     sendMetaLead(req, lead, visitor),
+    confirm(lead, key, from, to),
   ]);
 
   return NextResponse.json({ ok: true, delivered: "email" });
