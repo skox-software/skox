@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { builds, training } from '@/content/pages/copy';
+import { services as offers } from '@/content/pages/copy';
 import { Logo } from './Logo';
 
 const links = [['/pricing', 'Pricing'], ['/about', 'About']];
@@ -37,10 +37,10 @@ export function Shell({ className = '', children }: { className?: string; childr
         <Link className="logo" href="/" onClick={close} aria-label="UnBusy home"><Logo /></Link>
         <nav id="site-nav" aria-label="Main" className={open ? 'open' : ''}>
           <div className="drop" ref={drop}>
-            <button type="button" aria-expanded={services} aria-controls="services-menu" data-here={path === '/examples' || undefined} onClick={() => setServices(!services)}>Services<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg></button>
+            <button type="button" aria-expanded={services} aria-controls="services-menu" data-here={path.startsWith('/services/') || undefined} onClick={() => setServices(!services)}>Services<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg></button>
             <div id="services-menu" hidden={!services}>
-              <ul>{[...builds, training].map((b) => <li key={b.slug}><Link href={`/examples#${b.slug}`} onClick={close}>{b.name}<small>{b.text}</small></Link></li>)}</ul>
-              <p><Link href="/pricing#review" onClick={close}>Not sure which? Start with the $500 review</Link><Link href="/examples#by-business" onClick={close}>Examples by kind of business</Link></p>
+              <ul>{offers.map((o) => <li key={o.slug}><Link href={`/services/${o.slug}`} onClick={close} aria-current={path === `/services/${o.slug}` ? 'page' : undefined}><b>{o.name}</b><small>{o.text}</small><small className="price">{o.price}</small></Link></li>)}</ul>
+              <p><Link href="/examples" onClick={close}>See examples by kind of business</Link></p>
             </div>
           </div>
           {links.map(([href, label]) => <Link key={href} href={href} onClick={close} aria-current={href === path ? 'page' : undefined}>{label}</Link>)}

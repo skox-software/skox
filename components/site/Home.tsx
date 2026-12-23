@@ -3,8 +3,7 @@ import { faq } from '@/content/pages/copy';
 import { Ask } from './Ask';
 import { ChatForm } from './ChatForm';
 import { Demo } from './Demo';
-import { Offers } from './Offers';
-import { WhatWeBuild } from './WhatWeBuild';
+import { Services } from './Services';
 
 const short = faq.filter(({ home }) => home);
 const faqData = {
@@ -17,12 +16,7 @@ export const Home = () => (
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} />
     <Ask />
     <Demo />
-    <WhatWeBuild />
-    <section id="price">
-      <h2>First we look. Then we build.</h2>
-      <Offers />
-      <div className="links"><Link href="/pricing#review">See a sample review</Link><Link href="/pricing#included">See what’s included</Link></div>
-    </section>
+    <Services />
     <section className="split people">
       <h2>You talk to the two people who build it</h2>
       <div className="prose">

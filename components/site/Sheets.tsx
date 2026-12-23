@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react';
+import { office, SHEET, usd } from '@/content/pages/copy';
 
 /** One made-up sample per offer, on the same white paper as the live examples. Blue is what needs a person. */
 const week = [['Mon', 5200], ['Tue', 7900], ['Wed', 4100], ['Thu', 8600], ['Fri', 5600]] as const; // adds up to $31,400
 
 const sheets: Record<string, ReactNode> = {
+  review: <>
+    <b>What it costs you a year</b>
+    <ul className="lines">{office.slice(0, 4).map((o, i) => <li key={o.job} className={i ? undefined : 'you'}>{o.job}<span>{i ? '' : 'Fix first, '}{usd(o.sheets * SHEET)}</span></li>)}</ul>
+  </>,
   paperwork: <>
     <b>114 Oak Street</b>
     <ul className="lines"><li>Signed contract</li><li>City permit</li><li>Invoice 2207</li><li className="you">Scan 0412<span>Which job?</span></li></ul>

@@ -2,5 +2,5 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/pricing", "/examples", "/about", "/chat", "/terms", "/privacy"].map((path) => ({ url: `${site.url}${path}` }));
+  return ["", "/services/review", "/services/tools", "/services/training", "/pricing", "/examples", "/about", "/chat", "/terms", "/privacy"].map((path) => ({ url: `${site.url}${path}` }));
 }
