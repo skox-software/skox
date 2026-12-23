@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { builds, CALL, callAnswers, services } from '@/content/pages/copy';
+import { jobs } from '@/content/pages/jobs';
 import { Review } from './Review';
 import { Sheet } from './Sheets';
 import { BookButton, Closing, PageHead } from './Shell';
@@ -27,6 +28,15 @@ export const Services = () => (
       ))}
     </ul>
     <p className="quiet aside">The sheets show made-up details.</p>
+  </section>
+);
+
+/** So an owner can spot their own trade. These are samples, not clients, and the line under the list says so. */
+export const Trades = () => (
+  <section id="trades">
+    <h2>What could it look like in your business?</h2>
+    <ul className="trades">{jobs.map(({ slug, trade, title }) => <li key={slug}><Link href={`/examples#${slug}`}>{trade}<small>{title}</small></Link></li>)}</ul>
+    <p className="quiet aside">Not on the list? Bring it anyway. The surveying tool is in use today. The others are examples of what we could build, not past work.</p>
   </section>
 );
 

@@ -4,7 +4,7 @@ import { Ask } from './Ask';
 import { ChatForm } from './ChatForm';
 import { Cost } from './Cost';
 import { Demo } from './Demo';
-import { Safe, Services } from './Services';
+import { Safe, Services, Trades } from './Services';
 
 const short = faq.filter(({ home }) => home);
 const faqData = {
@@ -19,6 +19,7 @@ export const Home = () => (
     <Demo />
     <Cost />
     <Services />
+    <Trades />
     <Safe />
     <section className="split people">
       <h2>You talk to the two people who build it</h2>

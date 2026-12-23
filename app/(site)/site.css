@@ -177,6 +177,15 @@ main>section{padding:0 var(--pad) var(--gap)}
 .services article:has(+.aside){padding-bottom:0}
 @media(min-width:900px){.services article{grid-template-columns:1fr 1.05fr;gap:clamp(56px,7vw,120px)}}
 
+/* Kinds of business */
+#trades h2{max-width:12em}
+.trades{display:grid;gap:0 clamp(28px,3vw,48px);margin-top:clamp(36px,4.5vw,64px)}
+.trades a{display:block;height:100%;border-top:1px solid var(--line);padding:20px 0 24px;font-size:clamp(22px,1.8vw,28px);line-height:1.2;letter-spacing:-.025em;text-decoration:none}
+.trades a:hover{text-decoration:underline;border-color:#fff}
+.trades small{display:block;margin-top:6px;font-size:18px;letter-spacing:0;color:var(--soft)}
+@media(min-width:600px){.trades{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.trades{grid-template-columns:repeat(3,1fr)}}
+
 /* Prices */
 .prices{padding-top:0!important}
 .buy{background:#fff;color:#000;border-radius:26px;padding:clamp(24px,3.4vw,52px)}
