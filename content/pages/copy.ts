@@ -42,7 +42,7 @@ export type Build = { slug: string; name: string; text: string; give: string; ch
 export const builds: Build[] = [
   { slug: 'paperwork', name: 'Paperwork that files itself', text: 'It reads a document, pulls out what matters and puts it in the right place.', give: 'Scans, PDFs and photos, and how you like your folders named.', check: 'Anything it can’t read or can’t place.' },
   { slug: 'quotes', name: 'Quotes started for you', text: 'A first draft from your own prices and past quotes.', give: 'The customer’s request, your price list and a few old quotes.', check: 'The price, and whatever the customer left out.' },
-  { slug: 'typing', name: 'No more typing it twice', text: 'Details move from an email or a form into the system you use.', give: 'The emails or forms, and a login to the system they end up in.', check: 'Each entry before it saves, until you trust it.' },
+  { slug: 'typing', name: 'No more typing it twice', text: 'Details move from an email or a form into the system you use.', give: 'The emails or forms, and a login to the system they end up in.', check: 'Each entry before it saves.' },
   { slug: 'answers', name: 'Answers from your own files', text: 'Your team asks in plain English and sees where the answer came from.', give: 'Your price lists, how-to notes, policies and past jobs.', check: 'The source, which sits under every answer.' },
   { slug: 'numbers', name: 'The weekly numbers, ready', text: 'A report built from the tools you already have.', give: 'The numbers you’d want every Monday, and where each one lives today.', check: 'Anything that looks off. The report points it out.' },
 ];
@@ -56,8 +56,9 @@ export const faq: { q: string; a: string; home?: true }[] = [
   { home: true, q: 'What if I don’t know what to ask for?', a: 'That’s what the free call is for. Tell us how your week goes, and we’ll think it through together.' },
   { q: 'What kinds of problems do you take on?', a: 'Quotes, billing, paperwork, reports, planning, or something nobody has a name for yet. If AI isn’t the right fix, we say so.' },
   { home: true, q: 'What if the AI gets something wrong?', a: 'Sometimes it will. A person on your team approves the work before it goes out, and the tool flags what it can’t find. Upkeep covers the fix, and we rerun past mistakes before we change anything.' },
+  { q: 'How is the $500 review different from the free plan?', a: 'The free plan is half a page, written from what you tell us. For the review, we watch the work get done, put a yearly cost on each problem and give you a fixed price for the first fix.' },
   { q: 'What if it doesn’t work?', a: 'We agree in writing what the job is. You pay half to start and half when the tool does that job. The monthly fee starts then too.' },
-  { q: 'How long does a build take?', a: 'It depends on the job. The review gives you a date, and that date goes in the contract.' },
+  { q: 'How long does a build take?', a: 'It depends on the job. We give you a date before you pay for a build, and that date goes in the contract.' },
   { home: true, q: 'Do we have to change our software?', a: 'Usually not. We check yours before we quote a build. You keep paying those companies directly.' },
   { home: true, q: 'Where do our files go?', a: 'We tell you in writing which companies store or process them, before you send us any.' },
   { q: 'Who owns what?', a: 'Your files and your rules are yours. We own and run the software underneath, and keep improving it.' },

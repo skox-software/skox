@@ -18,8 +18,8 @@ export function PrivacyChoices() {
     return (
       <span>
         <strong>You’re already opted out.</strong> Your browser sends Global
-        Privacy Control, so the analytics and advertising tools above stay off
-        for you.
+        Privacy Control, so Google Analytics, session recording and the
+        advertising tools stay off for you.
       </span>
     );
   }
@@ -35,8 +35,8 @@ export function PrivacyChoices() {
     <span>
       <strong>
         {state === "out"
-          ? "Analytics and ad measurement are off in this browser."
-          : "Analytics and ad measurement are on in this browser."}
+          ? "Google Analytics, session recording and ad measurement are off in this browser."
+          : "Google Analytics, session recording and ad measurement are on in this browser."}
       </strong>{" "}
       <button type="button" onClick={toggle} className="underline">
         {state === "out" ? "Turn them back on" : "Turn them off"}

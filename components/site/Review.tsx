@@ -1,4 +1,4 @@
-import { BUILD, office, SHEET, usd } from '@/content/pages/copy';
+import { BUILD, office, SHEET, UPKEEP, usd } from '@/content/pages/copy';
 import { BookButton } from './Shell';
 
 export const Review = () => (
@@ -14,11 +14,11 @@ export const Review = () => (
       <header><b>Business review</b><span>Sample business</span></header>
       <table>
         <thead><tr><th>Problem</th><th>Why it costs you</th><th>Cost a year</th><th>What to do</th></tr></thead>
-        <tbody>{office.map((o, i) => <tr key={o.job} className={i ? undefined : 'first'}><td>{o.job}</td><td>{o.why}</td><td>{usd(o.sheets * SHEET)}</td><td>{o.todo}</td></tr>)}</tbody>
+        <tbody>{office.map((o, i) => <tr key={o.job} className={i ? undefined : 'first'}><td>{o.job}<small>{o.why}</small></td><td>{o.why}</td><td>{usd(o.sheets * SHEET)}</td><td>{o.todo}</td></tr>)}</tbody>
       </table>
       <dl>
         <div><dt>Fix first</dt><dd>{office[0].job}</dd></div>
-        <div><dt>Fixed price</dt><dd>{usd(BUILD)}</dd></div>
+        <div><dt>Fixed price</dt><dd>{usd(BUILD)}, plus {usd(UPKEEP)} a month</dd></div>
         <div><dt>Finished by</dt><dd>March 12</dd></div>
       </dl>
       <p>Next 90 days: build the first fix, run it beside the old way until your team trusts it, then price the second.</p>

@@ -29,7 +29,7 @@ export type Lead = {
 
 export type FieldErrors = Partial<Record<keyof Lead, string>>;
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const TIMELINES = [
   "This month",

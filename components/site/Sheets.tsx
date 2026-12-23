@@ -38,4 +38,4 @@ const sheets: Record<string, ReactNode> = {
   </>,
 };
 
-export const Sheet = ({ slug }: { slug: string }) => <div className={`sheet sheet-${slug}`} aria-hidden="true">{sheets[slug]}</div>;
+export const Sheet = ({ slug, read }: { slug: string; read?: boolean }) => <div className={`sheet sheet-${slug}`} aria-hidden={!read}>{sheets[slug]}</div>;

@@ -17,7 +17,7 @@ function load(path, overrides = {}) {
   const sandbox = {
     exports,
     require: (name) =>
-      name.startsWith("@/lib/") ? load(`lib/${name.slice(6)}.ts`) : dependency(name),
+      name.startsWith("@/lib/") ? load(`lib/${name.slice(6)}.ts`, overrides) : dependency(name),
     Response,
     Request,
     AbortSignal,
@@ -177,4 +177,25 @@ test("a Time Back Plan request names itself and carries the hours and the proble
   assert.equal(payload.subject, `Time Back Plan: ${valid.name}`);
   assert.match(payload.text, /Wants a Time Back Plan\.\nTakes: 7 to 10 hours a week\n\nQuotes after dinner/);
   assert.match(payload.text, /Does: +Roofing/);
+});
+
+test("call days skip the first working day, weekends and holidays", () => {
+  const { callDays } = load("lib/site/days.ts", { Date });
+  const list = (y, m, d) => callDays(new Date(y, m - 1, d, 23, 30)).map((x) => `${x.getMonth() + 1}/${x.getDate()}`).join(" ");
+  assert.equal(list(2026, 12, 23), "12/28 12/29 12/30 12/31 1/4"); // Dec 24 is the day we confirm; Christmas and New Year's are off
+  assert.equal(list(2027, 7, 1), "7/6 7/7 7/8 7/9 7/12"); // July 4 is a Sunday, so Monday is off
+  assert.equal(list(2027, 11, 23), "11/26 11/29 11/30 12/1 12/2"); // Thanksgiving
+  assert.equal(list(2027, 5, 27), "6/1 6/2 6/3 6/4 6/7"); // Memorial Day
+});
+
+test("a line break in a name can't break the email subject, and the phone reaches the portal", async () => {
+  const calls = [];
+  const { POST } = load("app/api/contact/route.ts", {
+    process: { env: { RESEND_API_KEY: "test", PORTAL_LEADS_URL: "https://portal.test", PORTAL_LEADS_SECRET: "test" } },
+    fetch: async (url, init) => { calls.push([url, JSON.parse(init.body)]); return new Response("{}", { status: 200 }); },
+  });
+  const res = await POST(request({ ...valid, name: "QA\r\nBcc: x", phone: "407 555 0100", projectType: "constructor" }));
+  assert.equal(res.status, 200);
+  assert.equal(calls[0][1].subject, "Operations review: QA Bcc: x");
+  assert.match(calls[1][1].message, /^Phone: 407 555 0100\n\nA client portal/);
 });
