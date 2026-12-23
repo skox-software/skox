@@ -4,6 +4,16 @@ import { inPlan, PLAN, sample } from '@/content/pages/plan';
 import { PlanForm } from './PlanForm';
 import { ShareButton } from './ShareButton';
 
+/** A made-up plan, on white paper. Its header says it's a sample. On a phone the home page skips the parts marked `more`. */
+export const SamplePlan = () => (
+  <article className="report" aria-label={`Sample ${PLAN}`}>
+    <header><b>{PLAN}</b><span>{sample.who}</span></header>
+    <p className="said">“{sample.said}”</p>
+    <dl>{sample.parts.map(([term, text, more]) => <div key={term} className={more}><dt>{term}</dt><dd>{text}</dd></div>)}
+      <div><dt>Rough price</dt><dd>From {usd(BUILD)} to build, plus upkeep from {usd(UPKEEP)} a month.</dd></div></dl>
+  </article>
+);
+
 export const Plan = () => (
   <>
     <section className="talk split booking">
@@ -21,12 +31,7 @@ export const Plan = () => (
         <ul className="rows">{inPlan.map(({ title, text }) => <li key={title}><b>{title}</b>{text}</li>)}</ul>
         <p className="quiet aside">Written for your business and checked by one of the two people who’d build it. Yours to keep, whoever does the work.</p>
       </div>
-      <article className="report" aria-label={`Sample ${PLAN}`}>
-        <header><b>{PLAN}</b><span>{sample.who}</span></header>
-        <p className="said">“{sample.said}”</p>
-        <dl>{sample.parts.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}
-          <div><dt>Rough price</dt><dd>From {usd(BUILD)} to build, plus upkeep from {usd(UPKEEP)} a month.</dd></div></dl>
-      </article>
+      <SamplePlan />
     </section>
   </>
 );

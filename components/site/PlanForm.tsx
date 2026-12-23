@@ -26,8 +26,8 @@ export function PlanForm() {
 
   useEffect(() => {
     const first = requestAnimationFrame(() => {
-      const { work } = readNotes(), early = typedEarly(form.current);
-      setV((old) => ({ ...old, ...(work ? { work } : {}), ...early }));
+      const { work, hours } = readNotes(), early = typedEarly(form.current);
+      setV((old) => ({ ...old, ...(work ? { work } : {}), ...(hours ? { hours } : {}), ...early }));
       setState('ready');
     });
     return () => cancelAnimationFrame(first);
@@ -54,7 +54,7 @@ export function PlanForm() {
     if (!(await sendLead(toPlanLead(v)).catch(() => false))) { track('review_request_failed', { from: 'plan' }); setState('failed'); return; }
     identify(v.email);
     track('review_request', { from: 'plan', industry: 'unspecified' });
-    saveNotes({ work: v.work.trim() }); // kept, so it's filled in if they go on to book a call
+    saveNotes({ work: v.work.trim(), hours: '' }); // kept, so it's filled in if they go on to book a call
     router.push('/plan/sent');
   }
 

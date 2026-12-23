@@ -1,10 +1,12 @@
 import Link from 'next/link';
-import { faq } from '@/content/pages/copy';
+import { CALL, faq } from '@/content/pages/copy';
 import { Ask } from './Ask';
-import { ChatForm } from './ChatForm';
 import { Cost } from './Cost';
 import { Demo } from './Demo';
-import { Safe, Services, Trades } from './Services';
+import { SamplePlan } from './Plan';
+import { PlanButton } from './PlanButton';
+import { Services } from './Services';
+import { Trades } from './Trades';
 
 const short = faq.filter(({ home }) => home);
 const faqData = {
@@ -17,10 +19,9 @@ export const Home = () => (
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} />
     <Ask />
     <Demo />
-    <Cost />
-    <Services />
     <Trades />
-    <Safe />
+    <Services />
+    <Cost />
     <section className="split people">
       <h2>You talk to the two people who build it</h2>
       <div className="prose">
@@ -33,13 +34,13 @@ export const Home = () => (
       <h2>Before you ask</h2>
       <div>{short.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
-    <section className="talk split" id="talk">
+    <section className="split plan" id="talk">
       <div>
         <h2>What would you do with your evenings back?</h2>
-        <p className="lead">Tell us what’s in the way. A rough idea is enough. Pick a time for your Get It Done call and we’ll work out what to do next. It’s free, and if we can’t help, we say so.</p>
-        <p className="lead">Rather not talk? <Link href="/plan">Get a free plan by email</Link>.</p>
+        <p className="lead">Tell us what’s in the way. Within one business day, we’ll email you a plan like this one. It’s free, and if AI won’t help, it’ll say so.</p>
+        <div className="links"><PlanButton /><Link href="/chat">Or book a free {CALL}</Link></div>
       </div>
-      <ChatForm />
+      <SamplePlan />
     </section>
   </>
 );
