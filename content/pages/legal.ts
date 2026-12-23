@@ -29,7 +29,7 @@ Email {email}.`,
 };
 
 export const privacy = {
-  updated: '22 December 2026',
+  updated: '23 December 2026',
   body: `## What we collect
 What you type into the call form: your name, your email address, your phone number, the day and time you pick, and whatever you tell us about the problem. If you picked a problem or worked out a cost on our site first, that comes with it. If you reached us from an ad or a search, the campaign parameters in the link are recorded alongside it.
 ## What arrives with an enquiry
@@ -39,7 +39,7 @@ To reply to you, to set up the call and to prepare a proposal for the work you h
 ## Who can see it
 The two of us. Enquiries are delivered by email through Resend and filed in our own client portal, which we built and run; the site and the portal run on Vercel, and the portal’s records are stored with Neon. All three process data on our behalf as hosting, storage and delivery providers. Usage data from Google Analytics is processed by Google, and the advertising tags described below are processed by Meta, Google and LinkedIn, and session recordings are processed by Microsoft Clarity.
 ## Analytics
-We use Vercel Analytics, which is privacy-focused and does not use cookies or fingerprinting to follow you across other websites. It tells us which pages get read and whether a form was started or submitted, which enquiry buttons were used and which examples were explored. Form contents are not sent as analytics events. It does not tell us who you are.
+We use Vercel Analytics, which is privacy-focused and does not use cookies or fingerprinting to follow you across other websites. It tells us which pages get read and whether a form was started or submitted, which enquiry buttons were used and which examples were explored. Form contents are not sent as analytics events. It does not tell us who you are. We also show different visitors different headlines on our home page. Your browser remembers which one you saw, and we record it with your enquiry if you send one.
 ## Google Analytics
 We also use Google Analytics 4. It sets cookies to tell one visit from the next and records which pages you view, roughly where you are, what device you use and how you arrived. We use it to see how the site is found and used, not to identify you. Google processes this data under its own privacy policy. Blocking cookies, or installing Google’s {optout}, will stop it.
 ## Session recordings

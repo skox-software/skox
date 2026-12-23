@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { asEmail, sendChat, type ChatRequest } from '@/lib/site/chat';
+import { seenHeadline } from '@/lib/site/headline';
 import { readNotes, saveNotes } from '@/lib/site/notes';
 import { identify, track } from '@/lib/track';
 
@@ -65,7 +66,7 @@ export function ChatForm() {
     setState('sending');
     if (!(await sendChat({ ...v, about }).catch(() => false))) { track('review_request_failed', { from: 'chat' }); setState('failed'); return; }
     identify(v.email);
-    track('review_request', { from: 'chat', industry: 'unspecified' });
+    track('review_request', { from: 'chat', industry: 'unspecified', headline: seenHeadline() || 'none' });
     saveNotes({ work: '', topic: '', cost: '', when: `${v.day} at ${v.time} Eastern` });
     router.push('/review/booked');
   }

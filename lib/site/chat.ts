@@ -1,4 +1,5 @@
 import { captureAttribution, formatAttribution, readAttribution, readJourney } from '@/lib/attribution';
+import { seenHeadline } from '@/lib/site/headline';
 import { formatLead, type Lead } from '@/lib/leads';
 
 export type ChatRequest = { name: string; email: string; phone: string; day: string; time: string; about: string; work: string; website: string };
@@ -6,11 +7,12 @@ export type ChatRequest = { name: string; email: string; phone: string; day: str
 /** The chat form in the shape /api/contact takes: it emails us, files the lead in the portal and tells the ad platforms. */
 export function toLead({ name, email, phone, day, time, about, work, website }: ChatRequest): Lead {
   captureAttribution();
+  const headline = seenHeadline();
   return {
     name, email, phone, website, company: '', projectType: 'free_chat',
     broken: [about && `Wants to talk about ${about}.`, work.trim()].filter(Boolean).join('\n') || 'Left blank.',
     timeline: day ? `Call ${day} at ${time} Eastern` : '',
-    attribution: formatAttribution(readAttribution()),
+    attribution: [headline && `Headline they saw: ${headline}`, formatAttribution(readAttribution())].filter(Boolean).join('\n'),
   };
 }
 
