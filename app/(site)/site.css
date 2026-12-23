@@ -31,7 +31,18 @@ main>section{padding:0 var(--pad) var(--gap)}
 
 /* Header */
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);padding:16px var(--pad)}
-.top.solid,.top:has(nav.open,#services-menu:not([hidden])){background:#000}
+/* Glass, like a phone's menu bar: the page blurs through once it scrolls under. It sits on a layer behind the links,
+   because a menu can't blur the page from inside a blurred header. Dark enough that white text reads over the white papers. */
+.top::before{content:"";position:absolute;z-index:-1;inset:0;background:#000;border-bottom:1px solid #FFFFFF1F;opacity:0;transition:opacity .25s}
+.top.solid::before,.top:has(nav.open,#services-menu:not([hidden]))::before{opacity:1}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .top::before{background:#000000C7;-webkit-backdrop-filter:saturate(200%) blur(24px);backdrop-filter:saturate(200%) blur(24px)}
+  .top nav.open{background:#000000E0!important;-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px)}
+  @media(min-width:900px){#services-menu{background:#000000E0!important;-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px)}}
+  .top:has(nav.open,#services-menu:not([hidden]))::before{background:#000000E0}
+}
+@media(prefers-reduced-transparency:reduce){.top::before,.top nav.open,#services-menu{background:#000!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.top::before{transition:none}}
 .logo{margin-right:auto}
 .logo svg{display:block;height:36px;width:auto;fill:#fff}
 @media(max-width:479px){.logo svg{height:30px}}
