@@ -26,6 +26,7 @@ main>section{padding:0 var(--pad) var(--gap)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin-top:40px}
 .aside{margin-top:26px;max-width:600px}
 .lead{max-width:34em;margin-top:24px;font-size:clamp(19px,1.55vw,23px);line-height:1.45}
+.lead a,.links a:not(.btn){text-decoration:underline}
 
 /* Header */
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);padding:16px var(--pad)}
@@ -268,6 +269,21 @@ fieldset{border:0;margin:0 0 26px;padding:0}legend{font-weight:500;padding:0 0 1
 .talk form .next{margin-top:14px;font-size:17px;color:#555}
 .optional{font-weight:400;color:#555}
 .trap{position:absolute;left:-9999px}
+
+/* The free plan */
+.talk .chips{justify-content:flex-start;gap:8px;margin:12px 0 28px}
+.talk .chips button{border-color:#8A8A8A;font-size:16px;padding:9px 14px}
+.talk .chips button:hover{border-color:#000}
+.talk .chips button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hours{grid-template-columns:repeat(4,minmax(0,1fr))}.adds{min-height:1.5em;margin-top:10px}
+@media(max-width:599px){.hours{grid-template-columns:1fr 1fr}}
+.talk textarea[aria-invalid=true]{border:2px solid #C4231C;padding:12px 15px}
+.plan .rows{margin-top:36px}
+.plan .report .said{margin-top:22px;font-size:clamp(20px,1.7vw,25px);line-height:1.4;letter-spacing:-.015em}
+.plan .report dl{display:block;border:0;padding-top:12px}
+.plan .report dl div{border-top:1px solid #C6C6C6;padding:14px 0}.plan .report dl div:first-child{background:var(--blue);color:#fff;border-color:#0000;margin-inline:-14px;padding-inline:14px}.plan .report dl div:first-child dt{color:#fff}.plan .report dl div:first-child+div{border-color:#0000}
+.plan .report dl div:last-child{padding-bottom:0}
+.pagehead h2.pass{font-size:clamp(30px,3.2vw,50px);margin-top:clamp(64px,7vw,110px)}
 
 /* Inner pages */
 .pagehead,.booking{padding-top:clamp(140px,15vw,230px)!important}

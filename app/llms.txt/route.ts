@@ -17,6 +17,7 @@ export function GET() {
     "",
     "## Prices",
     "",
+    "- Time Back Plan: free, by email within one business day of telling us what is eating your time.",
     "- Get It Done call: free, 20 minutes by phone.",
     "- The review: $500, taken off the price of a build.",
     `- Build one job: from ${usd(BUILD)}, half to start and half when the tool does the job.`,
@@ -38,7 +39,7 @@ export function GET() {
     "",
     "## Pages",
     "",
-    ...["/services/review", "/services/tools", "/services/training", "/pricing", "/examples", "/about", "/chat", "/terms", "/privacy"].map((path) => `- ${site.url}${path}`),
+    ...["/plan", "/services/review", "/services/tools", "/services/training", "/pricing", "/examples", "/about", "/chat", "/terms", "/privacy"].map((path) => `- ${site.url}${path}`),
     `- Email: ${site.email}`,
     "",
   ];

@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { CALL, services as offers } from '@/content/pages/copy';
 import { Logo } from './Logo';
 
-const links = [['/pricing', 'Pricing'], ['/about', 'About']];
+const links = [['/plan', 'Free plan'], ['/pricing', 'Pricing'], ['/about', 'About']];
 
 export function Shell({ className = '', children }: { className?: string; children: ReactNode }) {
   const path = usePathname();

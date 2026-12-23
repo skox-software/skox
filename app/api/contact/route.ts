@@ -11,6 +11,9 @@ const hits = new Map<string, number[]>();
 const WINDOW = 60_000;
 const MAX = 5;
 
+/* What the lead email is called, by form. */
+const SUBJECTS: Record<string, string> = { free_chat: "Free chat", time_back_plan: "Time Back Plan" };
+
 function limited(ip: string) {
   const now = Date.now();
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW);
@@ -106,7 +109,7 @@ export async function POST(req: Request) {
         subject:
           lead.projectType === "survey_5_address"
             ? `Free sample, 5 addresses: ${lead.company || lead.name}`
-            : `${lead.projectType === "free_chat" ? "Free chat" : "Operations review"}: ${lead.company || lead.name}`,
+            : `${SUBJECTS[lead.projectType ?? ""] ?? "Operations review"}: ${lead.company || lead.name}`,
         text,
       }),
     });

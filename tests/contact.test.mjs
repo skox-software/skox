@@ -159,3 +159,22 @@ test("a free chat request names itself and its call time in the lead email", asy
   assert.equal(payload.subject, `Free chat: ${valid.name}`);
   assert.match(payload.text, /Call Tuesday, December 29 at 10:30 AM Eastern/);
 });
+test("a Time Back Plan request names itself and carries the hours and the problem", async () => {
+  let payload;
+  const route = load("app/api/contact/route.ts", {
+    process: {
+      env: { RESEND_API_KEY: "test-only", CONTACT_EMAIL: "owner@example.com" },
+    },
+    fetch: async (url, options) => {
+      if (String(url).includes("resend")) payload = JSON.parse(options.body);
+      return new Response('{"id":"test"}', { status: 200 });
+    },
+  });
+  const { toPlanLead } = load("lib/site/chat.ts", { sessionStorage: { getItem: () => null, setItem() {} }, window: { location: { search: "", pathname: "/plan" } }, document: { referrer: "" }, URLSearchParams });
+  const lead = toPlanLead({ ...valid, work: "Quotes after dinner", hours: "7 to 10", business: "Roofing", website: "" });
+  const response = await route.POST(request(lead));
+  assert.equal(response.status, 200);
+  assert.equal(payload.subject, `Time Back Plan: ${valid.name}`);
+  assert.match(payload.text, /Wants a Time Back Plan\.\nTakes: 7 to 10 hours a week\n\nQuotes after dinner/);
+  assert.match(payload.text, /Does: +Roofing/);
+});

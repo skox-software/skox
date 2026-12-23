@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { asEmail, sendChat, type ChatRequest } from '@/lib/site/chat';
+import { asEmail, sendLead, toLead, type ChatRequest } from '@/lib/site/chat';
 import { readNotes, saveNotes } from '@/lib/site/notes';
 import { identify, track } from '@/lib/track';
 
@@ -63,7 +63,7 @@ export function ChatForm() {
     const bad = !v.day ? '[name=day]' : !v.time ? '[name=time]' : (Object.keys(checks) as Checked[]).filter((id) => checks[id](v[id])).map((id) => `#${id}`)[0];
     if (bad) { track('review_form_invalid', { fields: bad }); form.current?.querySelector<HTMLInputElement>(bad)?.focus(); return; }
     setState('sending');
-    if (!(await sendChat({ ...v, about }).catch(() => false))) { track('review_request_failed', { from: 'chat' }); setState('failed'); return; }
+    if (!(await sendLead(toLead({ ...v, about })).catch(() => false))) { track('review_request_failed', { from: 'chat' }); setState('failed'); return; }
     identify(v.email);
     track('review_request', { from: 'chat', industry: 'unspecified' });
     saveNotes({ work: '', topic: '', cost: '', when: `${v.day} at ${v.time} Eastern` });
@@ -88,7 +88,7 @@ export function ChatForm() {
       <div className="trap" aria-hidden="true"><label htmlFor="website">Website</label><input {...field('website')} tabIndex={-1} autoComplete="off" /></div>
       <button className="btn" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Ask for this time'}</button>
       <p className="next">We’ll email you within one business day to confirm. There’s nothing to pay or prepare.</p>
-      <p className="err" role="alert">{state === 'failed' && <>That didn’t send. Try again, or <a href={asEmail({ ...v, about })} onClick={() => track('review_email_fallback')}>email it to us</a>.</>}</p>
+      <p className="err" role="alert">{state === 'failed' && <>That didn’t send. Try again, or <a href={asEmail('Free chat', toLead({ ...v, about }))} onClick={() => track('review_email_fallback')}>email it to us</a>.</>}</p>
     </form>
   );
 }
