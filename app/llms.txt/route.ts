@@ -26,7 +26,7 @@ export function GET() {
     "",
     "## What we build",
     "",
-    ...builds.map((b) => `- ${Object.values(b).join(": ")}`),
+    ...builds.map(({ name, text }) => `- ${name}: ${text}`),
     "",
     "## Questions",
     "",

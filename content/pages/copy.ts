@@ -24,14 +24,19 @@ export const problems = [
 /** Shown one at a time in the empty box. */
 export const examples = ['We’re always behind on…', 'Every Friday someone spends the whole day on…', 'I wish I knew sooner when…', 'We keep losing track of…'];
 
-/** The five kinds of build. Only the first has a client behind it. */
-export const builds = [
-  ['Paperwork that files itself', 'It reads a document, pulls out what matters and puts it in the right place.'],
-  ['Quotes started for you', 'A first draft from your own prices and past quotes.'],
-  ['No more typing it twice', 'Details move from an email or a form into the system you use.'],
-  ['Answers from your own files', 'Your team asks in plain English and sees where the answer came from.'],
-  ['The weekly numbers, ready', 'A report built from the tools you already have.'],
+/** Everything we make or teach. Prices for the five tools are one line under the list, so a build never appears without its upkeep.
+    The slug picks the sample sheet in components/site/Sheets.tsx and is the link on /examples. */
+export type Build = { slug: string; name: string; text: string; give: string; check: string };
+export const builds: Build[] = [
+  { slug: 'paperwork', name: 'Paperwork that files itself', text: 'It reads a document, pulls out what matters and puts it in the right place.', give: 'Scans, PDFs and photos, and how you like your folders named.', check: 'Anything it can’t read or can’t place.' },
+  { slug: 'quotes', name: 'Quotes started for you', text: 'A first draft from your own prices and past quotes.', give: 'The customer’s request, your price list and a few old quotes.', check: 'The price, and whatever the customer left out.' },
+  { slug: 'typing', name: 'No more typing it twice', text: 'Details move from an email or a form into the system you use.', give: 'The emails or forms, and a login to the system they end up in.', check: 'Each entry before it saves, until you trust it.' },
+  { slug: 'answers', name: 'Answers from your own files', text: 'Your team asks in plain English and sees where the answer came from.', give: 'Your price lists, how-to notes, policies and past jobs.', check: 'The source, which sits under every answer.' },
+  { slug: 'numbers', name: 'The weekly numbers, ready', text: 'A report built from the tools you already have.', give: 'The numbers you’d want every Monday, and where each one lives today.', check: 'Anything that looks off. The report points it out.' },
 ];
+export const training = { slug: 'training', name: 'Training for your team', text: 'A half day of using AI on your team’s own tasks. Everyone leaves with one thing that works.', give: 'A room or a video call, and a real task from each person.', check: 'What’s safe to put into an AI tool, and what isn’t. We cover both.' };
+export const TRAINING = 750;
+export const toolPrice = `Each tool starts at ${usd(BUILD)} to build, plus upkeep from ${usd(UPKEEP)} a month. Training starts at ${usd(TRAINING)}, with no build needed.`;
 
 export const included = [
   { title: 'In the build', items: ['The one job written in your contract', 'Setup in the software you already use', 'Testing on your own past work', 'Showing your team how to use it'] },

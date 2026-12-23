@@ -4,6 +4,7 @@ import { Ask } from './Ask';
 import { ChatForm } from './ChatForm';
 import { Demo } from './Demo';
 import { Offers } from './Offers';
+import { WhatWeBuild } from './WhatWeBuild';
 
 const short = faq.filter(({ home }) => home);
 const faqData = {
@@ -16,6 +17,7 @@ export const Home = () => (
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} />
     <Ask />
     <Demo />
+    <WhatWeBuild />
     <section id="price">
       <h2>First we look. Then we build.</h2>
       <Offers />

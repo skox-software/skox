@@ -48,7 +48,7 @@ export function Demo() {
           </div>
         </div>
       </div>
-      <p className="quiet aside">Made-up businesses, to show what we could build for you. <Link href="/examples">See nine more, by kind of business</Link>.</p>
+      <p className="quiet aside">Made-up businesses, to show what we could build for you. <Link href="/examples#by-business">See nine more, by kind of business</Link>.</p>
     </section>
   );
 }
