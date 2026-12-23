@@ -52,17 +52,27 @@ const nextConfig: NextConfig = {
       { source: "/:path*", has: [{ type: "host", value: "www.gounbusy.com" }], destination: `${HOST}/:path*`, permanent: true },
 
       /* The SKOX pages, retired at cutover (SITE-PLAN §3). */
-      { source: "/for/property-management", destination: "/property-management", permanent: true },
-      { source: "/for/surveying", destination: "/surveying", permanent: true },
+      { source: "/for/property-management", destination: "/examples#property-management", permanent: true },
+      { source: "/for/surveying", destination: "/examples#surveying", permanent: true },
       { source: "/for/:trade", destination: "/", permanent: true },
       {
-        source: "/:slug(web-apps|dashboards|websites|customer-portals|internal-tools|integrations|mvp-development|examples|dashboard-examples|internal-tool-examples)",
+        source: "/:slug(web-apps|dashboards|websites|customer-portals|internal-tools|integrations|mvp-development|dashboard-examples|internal-tool-examples)",
         destination: "/",
         permanent: true,
       },
-      { source: "/scorecard", destination: "/review", permanent: true },
-      { source: "/scorecard/:path*", destination: "/review", permanent: true },
+      { source: "/scorecard", destination: "/chat", permanent: true },
+      { source: "/scorecard/:path*", destination: "/chat", permanent: true },
       { source: "/scope-received", destination: "/review/booked", permanent: true },
+
+      /* The trade pages and the review form, folded into the December 2026 site. */
+      {
+        source: "/:slug(surveying|property-management|title-and-escrow|accounting|law-offices|insurance-agencies|contractors|freight|hvac-and-plumbing)",
+        destination: "/examples#:slug",
+        permanent: true,
+      },
+      { source: "/review", destination: "/chat", permanent: true },
+      { source: "/contact", destination: "/chat", permanent: true },
+      { source: "/review/booked/confirmed", destination: "/review/booked", permanent: true },
     ];
   },
   async rewrites() {

@@ -1,5 +1,5 @@
-import { home, site } from "@/content/site";
-import { industries } from "@/content/industries";
+import { site } from "@/content/site";
+import { BUILD, FIRST_YEAR, UPKEEP, builds, faq, usd } from "@/content/pages/copy";
 
 /*
  * /llms.txt: a plain-text summary for AI assistants and answer engines
@@ -13,27 +13,30 @@ export function GET() {
     "",
     `> ${site.description}`,
     "",
-    "UnBusy builds and runs desks for owner-run firms of 5 to 50 people. A desk collects documents and data from the systems the office already uses, reads them against the firm's own rules, prepares the quote, filing, packet or work order as a finished draft, and stops at a person's decision. It is priced as a fixed monthly fee against the hire it replaces, with a one-time setup fee. The client's data and rulebook are theirs and exportable at any time. Every engagement starts with a free operations review.",
+    "Two people in Winter Park, Florida. They work on site around Central Florida and by screen share anywhere else in the US.",
     "",
-    "## Question pages",
+    "## Prices",
     "",
-    ...industries.map((i) => `- [${i.question}](${site.url}/${i.slug}): ${i.description}`),
+    "- Free chat: 20 minutes by phone.",
+    "- The review: $500, taken off the price of a build.",
+    `- Build one job: from ${usd(BUILD)}, half to start and half when the tool does the job.`,
+    `- Upkeep, with every build: from ${usd(UPKEEP)} a month.`,
+    `- A build plus its first year of upkeep starts at ${usd(FIRST_YEAR)}.`,
+    "- Team training: from $750 for a half day.",
     "",
-    "## How a desk works",
+    "## What we build",
     "",
-    ...home.how.parts.map((p) => `- **${p.title}** (${p.who}): ${p.body}`),
+    ...builds.map((b) => `- ${Object.values(b).join(": ")}`),
     "",
-    "## Contact",
+    "## Questions",
     "",
-    `- Free operations review: ${site.url}/review`,
+    ...faq.map(({ q, a }) => `- **${q}** ${a}`),
+    "",
+    "## Pages",
+    "",
+    ...["/pricing", "/examples", "/about", "/chat", "/terms", "/privacy"].map((path) => `- ${site.url}${path}`),
     `- Email: ${site.email}`,
-    `- About: ${site.url}/about`,
-    `- Contact: ${site.url}/contact`,
-    `- Terms: ${site.url}/terms`,
-    `- Privacy: ${site.url}/privacy`,
     "",
   ];
-  return new Response(lines.join("\n"), {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
-  });
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

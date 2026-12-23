@@ -1,0 +1,53 @@
+/** The offer, as Josh's offer list has it. A build's price and its monthly upkeep always appear together. */
+export const BUILD = 3500, UPKEEP = 500, FIRST_YEAR = BUILD + 12 * UPKEEP, WEEKS = 52;
+export const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+
+/** A sample business. Each unit stands for $156 a year. */
+export const SHEET = 156;
+export const office = [
+  { job: 'Slow quotes', sheets: 100, why: '8 lost jobs a year', todo: 'Fix first' }, // 8 x $1,950 profit
+  { job: 'Retyping orders', sheets: 70, why: '7 hours a week', todo: 'Fix second' }, // at $30 an hour
+  { job: 'Chasing payments', sheets: 50, why: '5 hours a week', todo: 'Look again later' },
+  { job: 'Unbilled extras', sheets: 30, why: '$390 a month missed', todo: 'Look again later' },
+  { job: 'Monthly report', sheets: 20, why: '2 hours a week', todo: 'Leave alone' },
+];
+
+/** The buttons under the question. `say` goes in the box, `look` is where we would start. */
+export const problems = [
+  { chip: 'Quotes go out late', say: 'We lose jobs because our quotes go out late.', look: 'We’d follow one request from the first call to the sent quote, find where it sits waiting, and see how much of it can be drafted for you.' },
+  { chip: 'Work never gets billed', say: 'We do work we forget to bill for.', look: 'We’d put a month of finished jobs next to the invoices that went out and add up what’s missing.' },
+  { chip: 'Typing it all twice', say: 'We type the same thing into three different places.', look: 'We’d watch it happen once, then see if the software you already have can share it without anyone retyping.' },
+  { chip: 'I can’t see my numbers', say: 'I don’t know my numbers until the end of the month.', look: 'We’d ask which five numbers you’d check every morning, then find where each one lives today.' },
+  { chip: 'Can’t grow without hiring', say: 'We can’t take on more work without hiring.', look: 'We’d find the point where work backs up, and see if a tool can clear it before you add a salary.' },
+  { chip: 'I don’t know where AI fits', say: 'I think AI could help us, but I don’t know where.', look: 'You’re who we built this for. Walk us through a normal week and we’ll point at the places worth a look.' },
+];
+/** Shown one at a time in the empty box. */
+export const examples = ['We’re always behind on…', 'Every Friday someone spends the whole day on…', 'I wish I knew sooner when…', 'We keep losing track of…'];
+
+/** The five kinds of build. Only the first has a client behind it. */
+export const builds = [
+  ['Paperwork that files itself', 'It reads a document, pulls out what matters and puts it in the right place.'],
+  ['Quotes started for you', 'A first draft from your own prices and past quotes.'],
+  ['No more typing it twice', 'Details move from an email or a form into the system you use.'],
+  ['Answers from your own files', 'Your team asks in plain English and sees where the answer came from.'],
+  ['The weekly numbers, ready', 'A report built from the tools you already have.'],
+];
+
+export const included = [
+  { title: 'In the build', items: ['The one job written in your contract', 'Setup in the software you already use', 'Testing on your own past work', 'Showing your team how to use it'] },
+  { title: 'In the monthly upkeep', items: ['Fixing the tool if it stops doing that job', 'Adjusting when a form, website or program it uses changes', 'Small changes to wording or rules, up to two hours a month', 'Questions from your team by email'] },
+  { title: 'A new project, priced first', items: ['A second job', 'Moving to different software', 'Extra steps the contract doesn’t list', 'A half-day training session'] },
+];
+
+export const faq: { q: string; a: string; home?: true }[] = [
+  { home: true, q: 'What if I don’t know what to ask for?', a: 'That’s what the chat is for. Tell us how your week goes, and we’ll think it through together.' },
+  { q: 'What kinds of problems do you take on?', a: 'Quotes, billing, paperwork, reports, planning, or something nobody has a name for yet. If AI isn’t the right fix, we say so.' },
+  { home: true, q: 'What if the AI gets something wrong?', a: 'Sometimes it will. A person on your team approves the work before it goes out, and the tool flags what it can’t find. Upkeep covers the fix, and we rerun past mistakes before we change anything.' },
+  { home: true, q: 'What if it doesn’t work?', a: 'We agree in writing what the job is. You pay half to start and half when the tool does that job. The monthly fee starts then too.' },
+  { q: 'How long does a build take?', a: 'It depends on the job. The review gives you a date, and that date goes in the contract.' },
+  { home: true, q: 'Do we have to change our software?', a: 'Usually not. We check yours before we quote a build. You keep paying those companies directly.' },
+  { home: true, q: 'Where do our files go?', a: 'We tell you in writing which companies store or process them, before you send us any.' },
+  { q: 'Who owns what?', a: 'Your files and your rules are yours. We own and run the software underneath, and keep improving it.' },
+  { q: 'Are you trying to replace my staff?', a: 'No. We’re after the work they’d happily give up.' },
+  { home: true, q: 'There are only two of you. What if you disappear?', a: 'You get a written copy of the steps and rules your tool follows, and a copy of your files any time you ask.' },
+];

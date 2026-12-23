@@ -106,7 +106,7 @@ export async function POST(req: Request) {
         subject:
           lead.projectType === "survey_5_address"
             ? `Free sample, 5 addresses: ${lead.company || lead.name}`
-            : `Operations review: ${lead.company || lead.name}`,
+            : `${lead.projectType === "free_chat" ? "Free chat" : "Operations review"}: ${lead.company || lead.name}`,
         text,
       }),
     });

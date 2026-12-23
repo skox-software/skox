@@ -141,3 +141,21 @@ test("validation accepts a missing 'heard' and rejects a non-text or overlong on
   assert.ok(validate({ ...valid, heard: 42 }).heard);
   assert.ok(validate({ ...valid, heard: "x".repeat(61) }).heard);
 });
+test("a free chat request names itself and its call time in the lead email", async () => {
+  let payload;
+  const route = load("app/api/contact/route.ts", {
+    process: {
+      env: { RESEND_API_KEY: "test-only", CONTACT_EMAIL: "owner@example.com" },
+    },
+    fetch: async (url, options) => {
+      if (String(url).includes("resend")) payload = JSON.parse(options.body);
+      return new Response('{"id":"test"}', { status: 200 });
+    },
+  });
+  const response = await route.POST(
+    request({ ...valid, company: "", projectType: "free_chat", timeline: "Call Tuesday, December 29 at 10:30 AM Eastern" }),
+  );
+  assert.equal(response.status, 200);
+  assert.equal(payload.subject, `Free chat: ${valid.name}`);
+  assert.match(payload.text, /Call Tuesday, December 29 at 10:30 AM Eastern/);
+});
