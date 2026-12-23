@@ -1,11 +1,12 @@
-import { FIRST_YEAR, included, usd } from '@/content/pages/copy';
+import Link from 'next/link';
+import { CALL, FIRST_YEAR, included, usd } from '@/content/pages/copy';
 
 export const Offers = () => (
   <>
     <ul className="offers">
-      <li><h3>Free chat</h3><p>Twenty minutes by phone, about any problem in your business. If we can’t help, we say so.</p><strong>$0</strong></li>
-      <li><h3>The review</h3><p>We watch the work, then hand you a written plan of what to fix and what it’s worth. Comes off the price of a build.</p><strong>$500</strong></li>
-      <li><h3>Build one job</h3><p>Half to start, half when the tool does the job. The finish date goes in the contract.</p><strong><small>from</small> $3,500</strong></li>
+      <li><h3>{CALL}</h3><p>Twenty minutes by phone, about any problem in your business. If we can’t help, we say so.</p><strong>$0</strong></li>
+      <li><h3><Link href="/services/review">The review</Link></h3><p>We watch the work, then hand you a written plan of what to fix and what it’s worth. Comes off the price of a build.</p><strong>$500</strong></li>
+      <li><h3><Link href="/services/tools">Build one job</Link></h3><p>Half to start, half when the tool does the job. The finish date goes in the contract.</p><strong><small>from</small> $3,500</strong></li>
       <li className="with"><h3>Plus upkeep, with every build</h3><p>We watch it, fix what breaks, and rerun past mistakes before we change anything. Starts when the tool does the job.</p><strong><small>from</small> $500<small>a month</small></strong></li>
     </ul>
     <p className="total-line">A build plus its first year of upkeep starts at {usd(FIRST_YEAR)}.</p>

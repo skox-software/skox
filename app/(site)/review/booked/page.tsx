@@ -3,7 +3,7 @@ import { Booked } from '@/components/site/Booked';
 
 export const metadata: Metadata = {
   title: { absolute: 'Got it | UnBusy' },
-  description: 'Your chat request.',
+  description: 'Your call request.',
   robots: { index: false },
 };
 

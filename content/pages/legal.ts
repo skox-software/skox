@@ -1,4 +1,4 @@
-/** Wording carried over from the live pages. Changes: "desk" is now "tool", the review form is now the chat form, and the chat form asks for a day and time.
+/** Wording carried over from the live pages. Changes: "desk" is now "tool", the review form is now the call form, and the call form asks for a day and time.
  *  Blocks starting with "## " are headings. "{email}" and "{optout}" become links. "{choices}" is where the opt-out switch goes. */
 export const terms = {
   updated: '22 December 2026',
@@ -8,8 +8,8 @@ These terms cover your use of this website. Work we do for a client is covered b
 This site is run by UnBusy, which traded as SKOX Software until October 2026.
 ## Samples and figures
 Every screen, job and firm shown on this site is a sample unless it says otherwise, and the numbers beside them are worked examples. They are not a quote and not a promise of results. What a tool would do for your firm, and what it would cost, is set out in your own proposal after a review.
-## Asking for a chat
-Sending the chat form is a request, not a contract. Neither of us owes the other anything until a proposal is signed. Please send only information you are allowed to share.
+## Asking for a call
+Sending the call form is a request, not a contract. Neither of us owes the other anything until a proposal is signed. Please send only information you are allowed to share.
 ## Our content
 The words, images, designs and software on this site are ours or used with permission. You may view and share pages from the site. Please don’t copy it wholesale, sell it or present it as your own.
 ## Acceptable use
@@ -29,13 +29,13 @@ Email {email}.`,
 };
 
 export const privacy = {
-  updated: '22 December 2026',
+  updated: '23 December 2026',
   body: `## What we collect
-What you type into the chat form: your name, your email address, your phone number, the day and time you pick, and whatever you tell us about the problem. If you picked a problem or worked out a cost on our site first, that comes with it. If you reached us from an ad or a search, the campaign parameters in the link are recorded alongside it.
+What you type into the call form: your name, your email address, your phone number, the day and time you pick, and whatever you tell us about the problem. If you picked a problem or worked out a cost on our site first, that comes with it. If you reached us from an ad or a search, the campaign parameters in the link are recorded alongside it.
 ## What arrives with an enquiry
 When you send an enquiry, it also carries: the pages you viewed on this site during that visit, how many times you have visited, how you first found us, your approximate city and region (worked out from your IP address), and your device type. This summary is only put together when you contact us.
 ## Why we collect it
-To reply to you, to set up the chat and to prepare a proposal for the work you have described, and to understand which kinds of businesses our advertising reaches. We do not sell it or rent it. The only sharing is the advertising measurement described below, which you can opt out of.
+To reply to you, to set up the call and to prepare a proposal for the work you have described, and to understand which kinds of businesses our advertising reaches. We do not sell it or rent it. The only sharing is the advertising measurement described below, which you can opt out of.
 ## Who can see it
 The two of us. Enquiries are delivered by email through Resend and filed in our own client portal, which we built and run; the site and the portal run on Vercel, and the portal’s records are stored with Neon. All three process data on our behalf as hosting, storage and delivery providers. Usage data from Google Analytics is processed by Google, and the advertising tags described below are processed by Meta, Google and LinkedIn, and session recordings are processed by Microsoft Clarity.
 ## Analytics

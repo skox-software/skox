@@ -87,6 +87,7 @@ export function ChatForm() {
       <label htmlFor="work">What’s going on? <span className="optional">(optional)</span></label><textarea {...field('work')} rows={3} placeholder="“Not sure” is fine" />
       <div className="trap" aria-hidden="true"><label htmlFor="website">Website</label><input {...field('website')} tabIndex={-1} autoComplete="off" /></div>
       <button className="btn" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Ask for this time'}</button>
+      <p className="next">We’ll email you within one business day to confirm. There’s nothing to pay or prepare.</p>
       <p className="err" role="alert">{state === 'failed' && <>That didn’t send. Try again, or <a href={asEmail({ ...v, about })} onClick={() => track('review_email_fallback')}>email it to us</a>.</>}</p>
     </form>
   );

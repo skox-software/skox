@@ -1,5 +1,5 @@
 import { site } from "@/content/site";
-import { BUILD, FIRST_YEAR, UPKEEP, builds, faq, usd } from "@/content/pages/copy";
+import { BUILD, FIRST_YEAR, UPKEEP, builds, faq, services, usd } from "@/content/pages/copy";
 
 /*
  * /llms.txt: a plain-text summary for AI assistants and answer engines
@@ -17,16 +17,20 @@ export function GET() {
     "",
     "## Prices",
     "",
-    "- Free chat: 20 minutes by phone.",
+    "- Get It Done call: free, 20 minutes by phone.",
     "- The review: $500, taken off the price of a build.",
     `- Build one job: from ${usd(BUILD)}, half to start and half when the tool does the job.`,
     `- Upkeep, with every build: from ${usd(UPKEEP)} a month.`,
     `- A build plus its first year of upkeep starts at ${usd(FIRST_YEAR)}.`,
     "- Team training: from $750 for a half day.",
     "",
-    "## What we build",
+    "## The three things we do",
     "",
-    ...builds.map((b) => `- ${Object.values(b).join(": ")}`),
+    ...services.map(({ name, text, price }) => `- ${name}: ${text} ${price}.`),
+    "",
+    "## Kinds of tool",
+    "",
+    ...builds.map(({ name, text }) => `- ${name}: ${text}`),
     "",
     "## Questions",
     "",
@@ -34,7 +38,7 @@ export function GET() {
     "",
     "## Pages",
     "",
-    ...["/pricing", "/examples", "/about", "/chat", "/terms", "/privacy"].map((path) => `- ${site.url}${path}`),
+    ...["/services/review", "/services/tools", "/services/training", "/pricing", "/examples", "/about", "/chat", "/terms", "/privacy"].map((path) => `- ${site.url}${path}`),
     `- Email: ${site.email}`,
     "",
   ];

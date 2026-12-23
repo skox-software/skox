@@ -3,7 +3,7 @@ import { Home } from '@/components/site/Home';
 
 export const metadata: Metadata = {
   title: { absolute: 'UnBusy | What’s holding your business back?' },
-  description: 'UnBusy builds AI tools for small businesses. Tell us the problem and we’ll think it through with you, then build the fix for a fixed price.',
+  description: 'Tell us what’s eating your nights and weekends. UnBusy builds AI tools that take it off a small business owner’s plate, for a fixed price.',
   alternates: { canonical: '/' },
 };
 
