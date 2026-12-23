@@ -25,9 +25,15 @@ export function toPlanLead({ work, hours, name, email, business, website }: Plan
   };
 }
 
+/** What someone typed or picked on a slow phone before the page was ready to listen. */
+export function typedEarly(form: HTMLFormElement | null): Record<string, string> {
+  if (!form) return {};
+  return Object.fromEntries([...new FormData(form)].filter((entry): entry is [string, string] => typeof entry[1] === 'string' && entry[1] !== ''));
+}
+
 /** The same request as an email the visitor can send themselves if ours fails. */
 export const asEmail = (subject: string, lead: Lead) =>
-  `mailto:founders@gounbusy.com?subject=${encodeURIComponent(`${subject}: ${lead.name}`)}&body=${encodeURIComponent(formatLead(lead))}`;
+  `mailto:founders@gounbusy.com?subject=${encodeURIComponent(`${subject}: ${lead.name}`)}&body=${encodeURIComponent(formatLead({ ...lead, projectType: subject }))}`;
 
 /** True only when the request really reached our inbox. */
 export async function sendLead(lead: Lead): Promise<boolean> {

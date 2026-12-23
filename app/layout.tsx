@@ -12,15 +12,15 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { company, site } from "@/content/site";
 import "./globals.css";
 
-/* The concept pages under app/concepts set type in these. The site's own face is in app/(site)/layout.tsx. */
-const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-const serif = Instrument_Serif({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--font-instrument", display: "swap" });
+/* The concept pages under app/concepts set type in these. Not preloaded, because the site itself never shows them. The site's own face is in app/(site)/layout.tsx. */
+const sans = Geist({ preload: false, subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const mono = Geist_Mono({ preload: false, subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const serif = Instrument_Serif({ preload: false, weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: site.title,
+    default: `AI tools for small businesses | ${site.name}`,
     template: `%s — ${site.name}`,
   },
   description: site.description,

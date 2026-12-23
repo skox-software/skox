@@ -4,7 +4,7 @@ import { Ask } from './Ask';
 import { ChatForm } from './ChatForm';
 import { Cost } from './Cost';
 import { Demo } from './Demo';
-import { Safe, Services } from './Services';
+import { Safe, Services, Trades } from './Services';
 
 const short = faq.filter(({ home }) => home);
 const faqData = {
@@ -19,6 +19,7 @@ export const Home = () => (
     <Demo />
     <Cost />
     <Services />
+    <Trades />
     <Safe />
     <section className="split people">
       <h2>You talk to the two people who build it</h2>
@@ -36,6 +37,7 @@ export const Home = () => (
       <div>
         <h2>What would you do with your evenings back?</h2>
         <p className="lead">Tell us what’s in the way. A rough idea is enough. Pick a time for your Get It Done call and we’ll work out what to do next. It’s free, and if we can’t help, we say so.</p>
+        <p className="lead">Rather not talk? <Link href="/plan">Get a free plan by email</Link>.</p>
       </div>
       <ChatForm />
     </section>

@@ -18,6 +18,11 @@ const HOST = "https://gounbusy.com";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   turbopack: { root: __dirname },
+  async headers() {
+    /* Private client mockups: never in search results. See app/robots.ts. */
+    const headers = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [{ source: "/concepts/:path*", headers }, { source: "/mccaughey/:path*", headers }];
+  },
   async redirects() {
     const oldHost = [{ type: "host" as const, value: "(www\\.)?skoxsoftware\\.com" }];
     return [
@@ -71,6 +76,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/review", destination: "/chat", permanent: true },
+      { source: "/services", destination: "/#services", permanent: false },
+      { source: "/favicon.ico", destination: "/icon.png", permanent: false },
       { source: "/contact", destination: "/chat", permanent: true },
       { source: "/review/booked/confirmed", destination: "/review/booked", permanent: true },
     ];

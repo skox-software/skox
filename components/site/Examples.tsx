@@ -4,7 +4,10 @@ import { jobs } from '@/content/pages/jobs';
 import { Closing, PageHead } from './Shell';
 import { TalkButton } from './TalkButton';
 
-const List = ({ title, items }: { title: string; items: string[] }) => <div><h4>{title}</h4><ul>{items.map((i) => <li key={i}>{i}</li>)}</ul></div>;
+const List = ({ title, items }: { title: string; items: string[] }) => <div><h3>{title}</h3><ul>{items.map((i) => <li key={i}>{i}</li>)}</ul></div>;
+
+/** Opening one closes the one above it, which can carry the new one off the top of a phone. */
+const bringBack = (el: HTMLElement) => requestAnimationFrame(() => requestAnimationFrame(() => { if (el.getBoundingClientRect().top < 80) el.scrollIntoView(); }));
 
 export function Examples() {
   /* Old industry pages link here with their name after the #. */
@@ -19,8 +22,8 @@ export function Examples() {
       <PageHead title="Examples by kind of business">Nine ways a tool could look in a real office. Yours doesn’t have to be on the list.</PageHead>
       <section className="sounds">
         <div>{jobs.map((j) => (
-          <details key={j.slug} id={j.slug} open={open === j.slug} onToggle={(e) => { if (e.currentTarget.open) setOpen(j.slug); else setOpen((o) => (o === j.slug ? '' : o)); }}>
-            <summary>{j.trade}<small>{j.title}</small></summary>
+          <details key={j.slug} id={j.slug} open={open === j.slug} onToggle={(e) => { const el = e.currentTarget; if (el.open) { setOpen(j.slug); bringBack(el); } else setOpen((o) => (o === j.slug ? '' : o)); }}>
+            <summary><h2>{j.trade}</h2><small>{j.title}</small></summary>
             <div className="job">
               <List title="What comes in" items={j.comesIn} />
               <List title="What the tool does" items={j.steps} />

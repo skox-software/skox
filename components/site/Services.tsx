@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { builds, CALL, callAnswers, services } from '@/content/pages/copy';
+import { jobs } from '@/content/pages/jobs';
 import { Review } from './Review';
 import { Sheet } from './Sheets';
 import { BookButton, Closing, PageHead } from './Shell';
@@ -12,7 +13,7 @@ export const Services = () => (
   <section id="services">
     <h2>We figure it out and get it done</h2>
     <p className="lead">You want it done, and you want your time back. How it gets done is our problem. We go after the work that only happens when you stay late, and we don’t stop at advice.</p>
-    <div className="first">
+    <div className="starter">
       <div><h3>Start with a free {CALL}</h3><p>Twenty minutes by phone. By the end you’ll know:</p>
         <ul>{callAnswers.map((a) => <li key={a}>{a}</li>)}</ul>
         <p>If it’s not for you, tell us once. We won’t chase you.</p></div>
@@ -27,6 +28,15 @@ export const Services = () => (
       ))}
     </ul>
     <p className="quiet aside">The sheets show made-up details.</p>
+  </section>
+);
+
+/** So an owner can spot their own trade. These are samples, not clients, and the line under the list says so. */
+export const Trades = () => (
+  <section id="trades">
+    <h2>What could it look like in your business?</h2>
+    <ul className="trades">{jobs.map(({ slug, trade, title }) => <li key={slug}><Link href={`/examples#${slug}`}>{trade}<small>{title}</small></Link></li>)}</ul>
+    <p className="quiet aside">Not on the list? Bring it anyway. The surveying tool is in use today. The others are examples of what we could build, not past work.</p>
   </section>
 );
 
@@ -71,7 +81,7 @@ export const ReviewPage = () => (
 
 export const ToolsPage = () => (
   <>
-    <PageHead title={tools.name}>Tell us the job you’re tired of doing. We build the tool that does it, in the software you already use. Here are five we build most readily. Yours doesn’t have to be on the list.</PageHead>
+    <PageHead title={tools.name}>Tell us the job you’re tired of doing. We build the tool that does it, in the software you already use. Here are five we could build for you. Yours doesn’t have to be on the list.</PageHead>
     <section className="services">
       {builds.map((b) => (
         <article key={b.slug} id={b.slug}>
@@ -86,7 +96,7 @@ export const ToolsPage = () => (
       ))}
       <p className="total-line">{tools.price}. You pay half to start and half when the tool does the job.</p>
       <div className="links"><Link href="/pricing#included">See what’s included</Link><Link href="/examples">See examples by kind of business</Link></div>
-      <p className="quiet aside">The sheets show made-up details.</p>
+      <p className="quiet aside">The sheets show made-up details. They’re examples of what we could build, not past work.</p>
     </section>
     <Others not={tools.slug} />
     <Closing title="Got something odder?" line="Good. Bring it to the call and we’ll think it through together." />
@@ -108,7 +118,7 @@ export const TrainingPage = () => (
           </dl>
           <TalkButton topic="training for your team">Talk about training</TalkButton>
         </div>
-        <Sheet slug="training" />
+        <Sheet slug="training" read />
       </article>
       <p className="quiet aside">A sample half day. We’d set the times around yours.</p>
     </section>

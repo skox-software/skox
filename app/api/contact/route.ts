@@ -14,6 +14,9 @@ const MAX = 5;
 /* What the lead email is called, by form. */
 const SUBJECTS: Record<string, string> = { free_chat: "Free chat", time_back_plan: "Time Back Plan" };
 
+/* A line break in a name would make the mail provider refuse the whole email. */
+const oneLine = (text: string) => text.replace(/\s+/g, " ");
+
 function limited(ip: string) {
   const now = Date.now();
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW);
@@ -106,10 +109,11 @@ export async function POST(req: Request) {
         from: process.env.LEAD_FROM_EMAIL ?? "SKOX <onboarding@resend.dev>",
         to: [to],
         reply_to: lead.email,
-        subject:
+        subject: oneLine(
           lead.projectType === "survey_5_address"
             ? `Free sample, 5 addresses: ${lead.company || lead.name}`
-            : `${SUBJECTS[lead.projectType ?? ""] ?? "Operations review"}: ${lead.company || lead.name}`,
+            : `${Object.hasOwn(SUBJECTS, lead.projectType ?? "") ? SUBJECTS[lead.projectType!] : "Operations review"}: ${lead.company || lead.name}`,
+        ),
         text,
       }),
     });
@@ -140,7 +144,8 @@ export async function POST(req: Request) {
         company: lead.company,
         // The pipeline's "type" column now carries what the firm does.
         projectType: lead.industry || lead.projectType,
-        message: lead.broken,
+        // The pipeline has no phone column, so the number goes above the message.
+        message: lead.phone ? `Phone: ${lead.phone}\n\n${lead.broken}` : lead.broken,
         timeline: lead.timeline,
         // The pipeline has no column for it; the answer rides along with the source.
         attribution: lead.heard

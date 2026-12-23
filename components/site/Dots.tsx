@@ -58,6 +58,7 @@ export function Dots({ calm }: { calm: boolean }) {
 
     const draw = (now: number) => {
       frame = 0;
+      if (w < 700 && !still && now - before < 30 && now > before) { frame = requestAnimationFrame(draw); return; } // half the frames on phones, to save battery
       const step = Math.min(.05, (now - before) / 1000 || 0); before = now; time += step;
       const R = w * .95, unit = Math.max(w, 440);
       rest.forEach(([x, y, r, pace], i) => {
@@ -81,11 +82,11 @@ export function Dots({ calm }: { calm: boolean }) {
 
     const measure = () => {
       const s = section.getBoundingClientRect(), b = box.getBoundingClientRect();
-      w = s.width; h = s.height; top = b.top - s.top + b.height / 2; scale = Math.min(devicePixelRatio || 1, 2);
+      w = s.width; h = s.height; top = b.top - s.top + b.height / 2; scale = Math.min(devicePixelRatio || 1, w < 700 ? 1.5 : 2);
       const cw = Math.round(w * scale), ch = Math.round(h * scale);
       if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; gl.viewport(0, 0, cw, ch); }
       if (frame) cancelAnimationFrame(frame);
-      draw(performance.now());
+      before = 0; draw(performance.now());
     };
     const sizes = new ResizeObserver(measure); sizes.observe(section); sizes.observe(box);
     const view = new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; start(); }); view.observe(section);

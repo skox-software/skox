@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { cases } from '@/content/pages/demo';
 
+/** The button that was pressed is gone, so the reader's place moves to what replaced it. */
+const takeFocus = (el: HTMLElement | null) => el?.focus({ preventScroll: true });
+
 /** A messy note on the left becomes finished work on the right, one line at a time. */
 export function Demo() {
   const papers = useRef<HTMLDivElement>(null);
@@ -44,7 +47,7 @@ export function Demo() {
           <ul className="made">{job.rows.map((r) => <li key={r.id} className={`${on(r.id)}${r.flag ? ' flag' : ''}`}><b>{r.label}</b><span>{r.value}</span>{r.note && <small>{r.note}</small>}</li>)}</ul>
           <p className={`sum ${step >= last ? 'on' : ''}`}><span>{job.sum[0]}</span><span>{job.sum[1]}</span></p>
           <div className="okay" role="status">
-            {approved ? <p className="done">{job.done}</p> : <><p>{job.ask}</p><button className="btn" type="button" onClick={() => { setStep(last); setApproved(true); }}>{job.button}</button></>}
+            {approved ? <p className="done" tabIndex={-1} ref={takeFocus}>{job.done}</p> : <><p>{job.ask}</p><button className="btn" type="button" onClick={() => { setStep(last); setApproved(true); }}>{job.button}</button></>}
           </div>
         </div>
       </div>
