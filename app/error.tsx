@@ -2,16 +2,11 @@
 
 export default function Error({ reset }: { error: Error; reset: () => void }) {
   return (
-    <div className="ub">
-      <main className="page">
-        <p className="meta">Error</p>
-        <h1>Something broke on our end.</h1>
-        <div className="page-actions">
-          <button onClick={reset} className="btn blue" type="button">
-            Try again <span className="dot" />
-          </button>
-        </div>
-      </main>
-    </div>
+    <main style={{ background: "#000", color: "#fff", minHeight: "100vh", padding: "20vh 6vw" }}>
+      <h1 style={{ fontSize: 48, lineHeight: 1.1 }}>Something broke on our end.</h1>
+      <button onClick={reset} type="button" style={{ background: "#fff", color: "#000", borderRadius: 99, padding: "14px 24px", marginTop: 32, cursor: "pointer" }}>
+        Try again
+      </button>
+    </main>
   );
 }

@@ -19,7 +19,8 @@ All three verification commands must pass before merging. CI runs lint, tests an
 | File | Purpose |
 | --- | --- |
 | `content/landing.ts` | Primary marketing copy, build offers, founders and visible FAQ. |
-| `content/site.ts` | Shared brand, domain, contact address and optional booking URL. Also retains legacy page copy. |
+| `content/site.ts` | Shared brand, domain, contact address and location. |
+| `content/pages/` | The words on the site: page copy, examples, live demo and legal pages. |
 | `components/LandingPage.tsx` | Shared page structure for home and each service. |
 | `components/BuildPreview.tsx` | Interactive website, app and dashboard concepts. Demo content is illustrative. |
 | `components/ConversionForm.tsx` | Accessible enquiry form, failure fallback and successful-delivery navigation. |

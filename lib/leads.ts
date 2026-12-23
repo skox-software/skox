@@ -9,7 +9,7 @@ export type Lead = {
   email: string;
   /** The firm. */
   company: string;
-  /** The busywork, in the owner's words. */
+  /** The problem, in the owner's words. */
   broken: string;
   timeline: string;
   phone?: string;
@@ -19,7 +19,7 @@ export type Lead = {
   people?: string;
   /** On site or screen share. */
   format?: string;
-  /** "How did you hear about us?" Optional; one of review.form.heardOptions (content/site.ts). */
+  /** "How did you hear about us?" Optional. */
   heard?: string;
   projectType?: string;
   leak?: string;
@@ -99,7 +99,7 @@ export function formatLead(lead: Lead): string {
     lead.timeline ? `Timeline: ${lead.timeline}` : null,
     lead.leak ? `Leak:     ${lead.leak}` : null,
     "",
-    "The busywork:",
+    "What’s going on:",
     lead.broken,
     lead.attribution || null,
   ]
