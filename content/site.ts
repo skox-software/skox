@@ -8,7 +8,7 @@
 
 export const site = {
   name: "UnBusy",
-  title: "UnBusy | What’s keeping you late?",
+  title: "UnBusy | What’s holding your business back?",
   description:
     "Tell us what’s eating your nights and weekends. UnBusy builds AI tools that take it off a small business owner’s plate, for a fixed price.",
   email: "founders@gounbusy.com",

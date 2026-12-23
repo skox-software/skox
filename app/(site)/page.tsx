@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Home } from '@/components/site/Home';
 
 export const metadata: Metadata = {
-  title: { absolute: 'UnBusy | What’s keeping you late?' },
+  title: { absolute: 'UnBusy | What’s holding your business back?' },
   description: 'Tell us what’s eating your nights and weekends. UnBusy builds AI tools that take it off a small business owner’s plate, for a fixed price.',
   alternates: { canonical: '/' },
 };
