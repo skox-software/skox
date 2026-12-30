@@ -41,7 +41,7 @@ export function GET() {
     "",
     "## Pages",
     "",
-    ...["/plan", "/services/review", "/services/tools", "/services/training", "/pricing", "/examples", "/about", "/chat", "/terms", "/privacy"].map((path) => `- ${site.url}${path}`),
+    ...["/plan", "/services/review", "/services/tools", "/services/training", "/pricing", "/examples", "/isp", "/about", "/chat", "/terms", "/privacy"].map((path) => `- ${site.url}${path}`),
     `- Email: ${site.email}`,
     "",
   ];

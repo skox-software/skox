@@ -42,7 +42,7 @@ export function Shell({ className = '', children }: { className?: string; childr
             <button type="button" aria-expanded={services} aria-controls="services-menu" data-here={path.startsWith('/services/') || undefined} onClick={() => setServices(!services)}>Services<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg></button>
             <div id="services-menu" hidden={!services}>
               <ul>{offers.map((o) => <li key={o.slug}><Link href={`/services/${o.slug}`} onClick={close} aria-current={path === `/services/${o.slug}` ? 'page' : undefined}><b>{o.name}</b><small>{o.text}</small><small className="price">{o.price}</small></Link></li>)}</ul>
-              <p><Link href="/examples" onClick={close}>See examples by kind of business</Link></p>
+              <p><Link href="/examples" onClick={close}>See examples by kind of business</Link><Link href="/isp" onClick={close} aria-current={path === '/isp' ? 'page' : undefined}>For internet providers</Link></p>
             </div>
           </div>
           {links.map(([href, label]) => <Link key={href} href={href} onClick={close} aria-current={href === path ? 'page' : undefined}>{label}</Link>)}

@@ -127,7 +127,7 @@ main>section{padding:0 var(--pad) var(--gap)}
 .paper{background:#fff;border-radius:26px;padding:clamp(22px,3vw,44px);display:flex;flex-direction:column}
 .paper>small{font-size:16px;color:#555}
 .paper h3{margin-top:4px}
-.note{margin-top:26px;font-size:clamp(20px,1.9vw,27px);line-height:1.62;letter-spacing:-.01em}
+.note{white-space:pre-line;margin-top:26px;font-size:clamp(20px,1.9vw,27px);line-height:1.62;letter-spacing:-.01em}
 .note mark{background:linear-gradient(#C9D7FF,#C9D7FF) 0/0 100% no-repeat;color:inherit;padding:.1em .12em;margin:0 -.12em;transition:background-size .45s}
 .note mark.on{background-size:100% 100%}
 .made{margin-top:26px;border-bottom:1px solid #000}
@@ -336,6 +336,9 @@ fieldset{border:0;margin:0 0 26px;padding:0}legend{font-weight:500;padding:0 0 1
 .plan .report dl div{border-top:1px solid #C6C6C6;padding:14px 0}.plan .report dl div:first-child{background:var(--blue);color:#fff;border-color:#0000;margin-inline:-14px;padding-inline:14px}.plan .report dl div:first-child dt{color:#fff}.plan .report dl div:first-child+div{border-color:#0000}
 .plan .report dl div:last-child{padding-bottom:0}
 .pagehead h2.pass{font-size:clamp(30px,3.2vw,50px);margin-top:clamp(64px,7vw,110px)}
+
+/* The page for internet providers: the examples follow a black heading here, so the blue curves in as well as out. */
+.pagehead+#demo{padding-top:calc(7vw + 48px);border-radius:50%/7vw}
 
 /* Inner pages */
 .pagehead,.booking{padding-top:clamp(140px,15vw,230px)!important}
