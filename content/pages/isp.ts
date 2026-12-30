@@ -5,6 +5,18 @@ import type { Job } from './jobs';
     We haven't built for an internet provider yet, and the page says so. Change that answer when it stops being true. */
 export const cases: Case[] = [
   {
+    tab: 'A new lead', from: 'What came in', subject: 'Website form, 8:47 PM',
+    note: ['Hi, this is ', ['who', 'Marcus Hale'], '. We’re at ', ['addr', '212 Quarry Ln'], ' and want ', ['plan', 'the 500 Mbps plan'], '. Best number is ', ['who', '555-0142, evenings'], '. I think ', ['dup', 'we had you guys a few years back'], '.'],
+    made: 'Ready for your billing system',
+    rows: [
+      { id: 'who', label: 'Contact', value: 'Marcus Hale', note: '555-0142, evenings' },
+      { id: 'addr', label: 'Service address', value: '212 Quarry Ln', note: 'On your coverage list' },
+      { id: 'plan', label: 'Plan', value: '500 Mbps, $79 a month' },
+      { id: 'dup', label: 'Old account, closed in 2023', value: 'Needs you', note: 'Reopen it, or start a new one?', flag: true },
+    ],
+    sum: ['Left to retype', 'Nothing'], ask: 'Nothing is saved until someone on your team approves it.', button: 'Approve the lead', done: 'Approved. When the install is done, your lead list gets updated too.',
+  },
+  {
     tab: 'Not on a bill', from: 'What came in', subject: 'Two lists that should match',
     note: ['Network, last night: ', ['ridge', '14 Ridge Rd, online'], ', ', ['mill', '220 Mill St, 500 Mbps'], ', ', ['harbor', '9 Harbor Ln, online'], ', ', ['depot', '31 Depot Rd, 200 Mbps'], '.\n\nBilling, today: ', ['mill', '220 Mill St, 200 Mbps plan'], ', ', ['harbor', '9 Harbor Ln, closed in May'], ', ', ['depot', '31 Depot Rd, 200 Mbps plan'], '.'],
     made: 'Four homes checked',
@@ -27,21 +39,14 @@ export const cases: Case[] = [
     ],
     sum: ['Ask before you pay', '$3,550'], ask: 'You decide what gets paid.', button: 'Approve the questions', done: 'Approved. The note to your contractor is ready to send.',
   },
-  {
-    tab: 'Filing data', from: 'What came in', subject: 'Customer export and coverage list',
-    note: [['in', '1,204 active customers at addresses on your coverage list'], '. ', ['out', '17 at addresses that aren’t on it'], '. ', ['speed', 'Two plans list no upload speed'], '. ', ['closed', 'Three accounts closed before the cutoff date'], ' are still in the export.'],
-    made: 'Ready for your engineer',
-    rows: [
-      { id: 'in', label: '1,204 customers', value: 'Match' },
-      { id: 'out', label: '17 customers', value: 'Need you', note: 'You serve them, but don’t list the address', flag: true },
-      { id: 'speed', label: '2 plans', value: 'Need you', note: 'Upload speed is missing', flag: true },
-      { id: 'closed', label: '3 accounts', value: 'Take out?', note: 'Closed before the cutoff date', flag: true },
-    ],
-    sum: ['Left to settle', '22'], ask: 'Your own people still certify and file.', button: 'Approve the list', done: 'Approved. That’s 22 things to settle before anyone signs.',
-  },
 ];
 
 export const jobs: Job[] = [
+  { slug: 'leads', trade: 'Stop copying leads between systems', title: 'A lead comes in once and lands everywhere it needs to be.',
+    comesIn: ['Web forms, emails and call notes', 'Your lead or order system', 'Your billing system’s customer list'],
+    steps: ['Read the lead', 'Check for the same person or address', 'Fill in the account in your billing system', 'Send the status back to your lead list'],
+    yours: 'You approve each one',
+    stays: ['Talking to the customer', 'Possible duplicates', 'Addresses it can’t place'] },
   { slug: 'unbilled', trade: 'Find who’s online and not on a bill', title: 'Your network and your billing system each keep a list. This compares them.',
     comesIn: ['Who’s online, from your network', 'Who’s billed, and for which plan', 'Recent cancellations'],
     steps: ['Match the two lists by address or account', 'Flag anyone online with no bill', 'Flag anyone on the wrong plan', 'Total what it’s worth a month'],
@@ -62,11 +67,6 @@ export const jobs: Job[] = [
     steps: ['Sort each paper by project and address', 'Fill in the state’s template', 'List what’s missing', 'Show what’s due next'],
     yours: 'You certify and submit',
     stays: ['Which costs are allowed', 'The engineer’s inspection', 'Signing and submitting'] },
-  { slug: 'leases-and-circuits', trade: 'Check tower leases and circuit bills', title: 'Every bill against the contract it came from.',
-    comesIn: ['Tower and rooftop leases', 'Circuit and bandwidth contracts', 'This month’s bills'],
-    steps: ['Read the rates, increases and end dates', 'Compare each bill with its contract', 'Flag charges that don’t match', 'Warn you before a contract renews'],
-    yours: 'You make the call',
-    stays: ['Paying the bills', 'Renewing or leaving', 'Reading unusual lease terms'] },
 ];
 
 export const software = [
@@ -83,7 +83,7 @@ export const leaveAlone = [
 
 export const faq = [
   { q: 'Have you built this for an internet provider before?', a: 'Not yet. The closest thing we’ve built is for a Florida land survey firm: type an address, and the county records for the job land in its folder. It’s in use today. You pay half to start and half when the tool does the job.' },
-  { q: 'Will it change anything in our billing system?', a: 'No. The checks on this page read, compare and hand you a list. Someone on your team makes the change.' },
-  { q: 'Do you need our customers’ names?', a: 'Usually not to compare two lists. Account numbers, service addresses, plans and status are enough. Before you send anything, we tell you in writing which companies would store or process it.' },
-  { q: 'What if our software already does this?', a: 'Then use it. Some billing systems can run part of these checks, so we look at yours before we quote anything.' },
+  { q: 'Will it change anything in our billing system?', a: 'Only what someone on your team approves. The lead tool adds an account or updates a status after a yes. The checking tools only read, and hand you a list.' },
+  { q: 'Do you need our customers’ names?', a: 'To move leads, yes. To compare two lists, account numbers, service addresses, plans and status are usually enough. Before you send anything, we tell you in writing which companies would store or process it.' },
+  { q: 'Don’t our systems already connect?', a: 'Maybe partly. Some order systems already send a finished order to billing. We look for what still gets typed: phone and event leads, orders nobody finished, and status changes that never come back. If yours covers it all, we’ll say so.' },
 ];

@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { CALL, services } from '@/content/pages/copy';
 import { cases, faq, jobs, leaveAlone, software } from '@/content/pages/isp';
+import { Cost } from './Cost';
 import { Demo } from './Demo';
 import { JobDetail } from './Examples';
 import { PlanButton } from './PlanButton';
 import { Closing } from './Shell';
-import { Unbilled } from './Unbilled';
 
 const tools = services.find((s) => s.slug === 'tools')!;
 
@@ -15,11 +15,11 @@ const Rows = ({ items }: { items: string[][] }) => <ul className="rows">{items.m
 export const Isp = () => (
   <>
     <section className="pagehead">
-      <h1>Running an ISP shouldn’t mean nights in spreadsheets</h1>
-      <p className="lead">Your software runs the network and sends the bills. Someone still has to check one against the other, and at a small provider that can mean you, after hours. We build the AI tool that does the checking, so you only look at what’s wrong.</p>
-      <div className="links"><PlanButton /><Link href="/chat">Or book a free {CALL}</Link></div>
+      <h1>You shouldn’t have to type in the same customer twice</h1>
+      <p className="lead">A lead comes in. Someone at your ISP copies it into the billing system, then copies the status back. We build the AI tool that does the copying, so your evening isn’t spent catching up on it.</p>
+      <div className="links"><PlanButton note={{ work: 'We copy leads by hand between our lead system and our billing system.' }} /><Link href="/chat">Or book a free {CALL}</Link></div>
     </section>
-    <Demo cases={cases} title="It does the checking. You make the call." />
+    <Demo cases={cases} title="It does the typing. You make the call." />
     <section className="sounds">
       <h2>Five jobs we’d take off your plate</h2>
       <p className="lead">Pick one to start. Yours doesn’t have to be on the list.</p>
@@ -33,7 +33,7 @@ export const Isp = () => (
       <p className="total-line">{tools.price}. You pay half to start and half when the tool does the job.</p>
       <div className="links"><Link href="/pricing#included">See what’s included</Link></div>
     </section>
-    <Unbilled />
+    <Cost />
     <section className="split">
       <div>
         <h2>You keep the software you have</h2>
@@ -49,6 +49,6 @@ export const Isp = () => (
       <h2>Before you ask</h2>
       <div>{faq.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
-    <Closing title="Which spreadsheet do you hate most?" line="Bring it to the call. In twenty minutes, we’ll tell you if a tool is worth building." />
+    <Closing title="What do you type in twice?" line="Bring it to the call. In twenty minutes, we’ll tell you if a tool is worth building." />
   </>
 );
