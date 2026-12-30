@@ -13,10 +13,10 @@ export const Isp = () => (
       <div>
         <h1>Stop typing every lead in twice</h1>
         <p className="lead">We build AI tools for internet providers. They do the typing and the checking. You approve it.</p>
-        <div className="links"><PlanButton note={{ work: 'We copy leads by hand between our lead system and our billing system.' }} /><Call /></div>
+        <div className="links"><PlanButton note={{ work: 'We type in leads by hand from phone calls, door hangers, events and email.' }} /><Call /></div>
       </div>
       <div className="isp-move">
-        <div className="isp-card"><small>A lead comes in</small><p>“Hi, it’s Marcus Hale at 212 Quarry Ln. Can we get the 500 Mbps plan?”</p></div>
+        <div className="isp-card"><small>Leads come in from everywhere</small><p className="isp-from">{['Phone call', 'Door hanger', 'Community event', 'Email'].map((f) => <span key={f}>{f}</span>)}</p></div>
         <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2v34M3 27l9 9 9-9" /></svg>
         <div className="isp-card"><small>It’s in Sonar, Splynx or whatever you use</small><Rows rows={[{ left: 'Customer', right: 'Marcus Hale' }, { left: 'Address', right: '212 Quarry Ln' }, { left: 'Plan', right: '500 Mbps' }, { left: 'Typed by you', right: 'Nothing', mark: true }]} /></div>
       </div>
