@@ -9,6 +9,9 @@ export const cards: Card[] = [
   { title: 'Check contractor invoices', rows: [{ left: 'They billed', right: '4,200 ft' }, { left: 'They built', right: '3,850 ft' }, { left: 'Ask about', right: '350 ft', mark: true }] },
   { title: 'Get your FCC data ready', rows: [{ left: 'Due', right: 'March 1' }, { left: 'Addresses', right: 'Checked' }, { left: 'Missing speeds', right: '12 to fix', mark: true }] },
   { title: 'Put grant paperwork together', rows: [{ left: 'Invoices', right: 'Filed' }, { left: 'Permits', right: 'Filed' }, { left: 'Photos', right: '3 missing', mark: true }] },
+  { title: 'Track equipment nobody returned', rows: [{ left: 'Canceled', right: '14 homes' }, { left: 'Came back', right: '11 routers' }, { left: 'Still out', right: '3 routers', mark: true }] },
+  { title: 'Catch old bills you still pay', rows: [{ left: 'Tower lease', right: 'Matches' }, { left: 'Main circuit', right: 'Matches' }, { left: 'Circuit you dropped', right: '$240 a month', mark: true }] },
+  { title: 'Keep up with dig tickets and permits', rows: [{ left: 'New tickets', right: '9' }, { left: 'Permits waiting', right: '2' }, { left: 'Due tomorrow', right: '3 tickets', mark: true }] },
 ];
 
 /** Published stories about other companies' work, checked 2026-12-30. None of it is ours, and the page says so. */
