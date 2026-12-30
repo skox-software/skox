@@ -1,12 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { cases as samples } from '@/content/pages/demo';
+import { cases } from '@/content/pages/demo';
 
 /** The button that was pressed is gone, so the reader's place moves to what replaced it. */
 const takeFocus = (el: HTMLElement | null) => el?.focus({ preventScroll: true });
 
 /** A messy note on the left becomes finished work on the right, one line at a time. */
-export function Demo({ cases = samples, title = 'Messy work goes in. Finished work comes out.' }) {
+export function Demo() {
   const result = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState({ which: 0, id: 0 });
   const [step, setStep] = useState(0);
@@ -33,7 +33,7 @@ export function Demo({ cases = samples, title = 'Messy work goes in. Finished wo
   return (
     <section id="demo">
       <div className="demo-head">
-        <h2>{title}</h2>
+        <h2>Messy work goes in. Finished work comes out.</h2>
         <div className="tabs" role="group" aria-label="Pick an example">{cases.map((c, i) => (
           <button key={c.tab} type="button" aria-pressed={i === run.which} onClick={() => { setSeen(false); setApproved(false); setStep(0); setRun({ which: i, id: run.id + 1 }); }}>{c.tab}</button>
         ))}</div>

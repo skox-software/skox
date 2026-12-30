@@ -1,61 +1,47 @@
 import Link from 'next/link';
-import { CALL, services } from '@/content/pages/copy';
-import { cases, faq, jobs, leaveAlone, others, software } from '@/content/pages/isp';
-import { Cost } from './Cost';
-import { Demo } from './Demo';
-import { JobDetail } from './Examples';
+import { BUILD, CALL, UPKEEP, usd } from '@/content/pages/copy';
+import { cards, faq, others, type Card } from '@/content/pages/isp';
 import { PlanButton } from './PlanButton';
-import { Closing } from './Shell';
 
-const tools = services.find((s) => s.slug === 'tools')!;
+const Rows = ({ rows }: { rows: Card['rows'] }) => <ul>{rows.map((r) => <li key={r.left} className={r.mark && 'mark'}><span>{r.left}</span><b>{r.right}</b></li>)}</ul>;
+const Call = () => <Link href="/chat">Book a free {CALL}</Link>;
 
-const Rows = ({ items }: { items: string[][] }) => <ul className="rows">{items.map(([name, text, link]) => <li key={name}><b>{name}</b>{text}{link && <> <a href={link} aria-label={`Read the story: ${name}`}>Read the story</a></>}</li>)}</ul>;
-
-/** The page we send to small internet providers. */
+/** The page we send to small internet providers. White and blue, one picture per job, very few words. */
 export const Isp = () => (
   <>
-    <section className="pagehead">
-      <h1>Your ISP shouldn’t run on copy and paste</h1>
-      <p className="lead">Leads retyped into Sonar, or whatever you bill from. Homes online with no bill. Contractor invoices nobody has time to check. Pick the one that keeps you late, and we’ll build the AI tool that does it.</p>
-      <div className="links"><PlanButton note={{ work: 'We copy leads by hand between our lead system and our billing system.' }} /><Link href="/chat">Or book a free {CALL}</Link></div>
-    </section>
-    <Demo cases={cases} title="It does the typing. You make the call." />
-    <section className="split">
+    <section className="isp-top">
       <div>
-        <h2>Other ISPs have already fixed this</h2>
-        <p className="quiet aside">We didn’t do this work. These are published stories, mostly told by the companies that did. They show you don’t have to live with it.</p>
+        <h1>Stop typing every lead in twice</h1>
+        <p className="lead">We build AI tools for internet providers. They do the typing and the checking. You approve it.</p>
+        <div className="links"><PlanButton note={{ work: 'We copy leads by hand between our lead system and our billing system.' }} /><Call /></div>
       </div>
-      <Rows items={others} />
-    </section>
-    <section className="sounds">
-      <h2>Which one is costing you?</h2>
-      <p className="lead">Open one to see what we’d build. Yours doesn’t have to be on the list.</p>
-      <div>{jobs.map((j, i) => (
-        <details key={j.slug} id={j.slug} name="isp-jobs" open={i === 0}>
-          <summary><h3>{j.trade}</h3><small>{j.title}</small></summary>
-          <JobDetail job={j} topic={`“${j.trade}”`} />
-        </details>
-      ))}</div>
-      <p className="quiet aside">These are examples of what we could build, not past work. On that FCC filing: in 2024 it <a href="https://broadbandbreakfast.com/fcc-cracks-down-on-isps-for-not-filing-broadband-data/">proposed fines for nine providers</a> over missing data, most of them $30,000.</p>
-      <p className="total-line">{tools.price}. You pay half to start and half when the tool does the job.</p>
-      <div className="links"><Link href="/pricing#included">See what’s included</Link></div>
-    </section>
-    <Cost />
-    <section className="split">
-      <div>
-        <h2>You keep the software you have</h2>
-        <p className="quiet aside">We’re not partners with any of these companies. We check yours before we quote a build.</p>
+      <div className="isp-move">
+        <div className="isp-card"><small>A lead comes in</small><p>“Hi, it’s Marcus Hale at 212 Quarry Ln. Can we get the 500 Mbps plan?”</p></div>
+        <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2v34M3 27l9 9 9-9" /></svg>
+        <div className="isp-card"><small>It’s in Sonar, Splynx or whatever you use</small><Rows rows={[{ left: 'Customer', right: 'Marcus Hale' }, { left: 'Address', right: '212 Quarry Ln' }, { left: 'Plan', right: '500 Mbps' }, { left: 'Typed by you', right: 'Nothing', mark: true }]} /></div>
       </div>
-      <Rows items={software} />
     </section>
-    <section className="split">
-      <h2>What we’d leave alone</h2>
-      <Rows items={leaveAlone} />
+    <section className="day">
+      <h2>What else we can take off your team</h2>
+      <ul className="isp-cards">
+        {cards.map((c) => <li key={c.title} className="isp-card"><h3>{c.title}</h3><Rows rows={c.rows} /></li>)}
+        <li className="isp-card isp-yours"><h3>Something else you still do by hand?</h3><PlanButton>Tell us what it is</PlanButton></li>
+      </ul>
+      <p className="quiet aside">Examples of what we could build, with made-up details.</p>
     </section>
-    <section className="split" id="questions">
-      <h2>Before you ask</h2>
+    <section className="day isp-proof">
+      <h2>Other ISPs already fixed this</h2>
+      <ul>{others.map((o) => <li key={o.who}><strong>{o.big}</strong><p>{o.text}</p><a href={o.href}>{o.who}</a></li>)}</ul>
+      <p className="quiet aside">Other companies did this work, not us. The numbers are theirs.</p>
+    </section>
+    <section className="day split" id="questions">
+      <h2>Quick answers</h2>
       <div>{faq.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
-    <Closing title="What’s your ISP still doing by hand?" line="Bring it to the call. In twenty minutes, we’ll tell you if a tool is worth building." />
+    <section className="isp-price">
+      <h2>From {usd(BUILD)}. Half now, half when it works.</h2>
+      <p className="lead">Upkeep starts at {usd(UPKEEP)} a month. You keep the software you have.</p>
+      <div className="links"><PlanButton /><Call /></div>
+    </section>
   </>
 );

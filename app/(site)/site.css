@@ -127,7 +127,7 @@ main>section{padding:0 var(--pad) var(--gap)}
 .paper{background:#fff;border-radius:26px;padding:clamp(22px,3vw,44px);display:flex;flex-direction:column}
 .paper>small{font-size:16px;color:#555}
 .paper h3{margin-top:4px}
-.note{white-space:pre-line;margin-top:26px;font-size:clamp(20px,1.9vw,27px);line-height:1.62;letter-spacing:-.01em}
+.note{margin-top:26px;font-size:clamp(20px,1.9vw,27px);line-height:1.62;letter-spacing:-.01em}
 .note mark{background:linear-gradient(#C9D7FF,#C9D7FF) 0/0 100% no-repeat;color:inherit;padding:.1em .12em;margin:0 -.12em;transition:background-size .45s}
 .note mark.on{background-size:100% 100%}
 .made{margin-top:26px;border-bottom:1px solid #000}
@@ -337,8 +337,34 @@ fieldset{border:0;margin:0 0 26px;padding:0}legend{font-weight:500;padding:0 0 1
 .plan .report dl div:last-child{padding-bottom:0}
 .pagehead h2.pass{font-size:clamp(30px,3.2vw,50px);margin-top:clamp(64px,7vw,110px)}
 
-/* The page for internet providers: the examples follow a black heading here, so the blue curves in as well as out. */
-.pagehead+#demo{padding-top:calc(7vw + 48px);border-radius:50%/7vw}
+/* The page for internet providers: blue and white instead of black, with a small picture for each job. */
+.isp-top,.isp-price{background:var(--blue);--soft:#DFE6FF}
+.isp-top{display:grid;gap:52px;align-items:center;padding-top:clamp(130px,11vw,190px)!important;padding-bottom:clamp(64px,7vw,110px)!important}
+.isp-top h1{font-size:clamp(46px,6vw,98px)}
+.isp-top .btn:hover,.isp-price .btn:hover,.isp-yours .btn:hover{background:#000;color:#fff}.isp-top :focus-visible,.isp-price :focus-visible,.isp-yours :focus-visible{outline-color:#fff}
+.isp-card{background:#fff;color:#000;border-radius:26px;padding:clamp(22px,2.2vw,34px);display:flex;flex-direction:column}
+.isp-card small{font-size:17px;color:#555}
+.isp-card p{margin-top:8px;font-size:clamp(20px,1.7vw,25px);line-height:1.35;letter-spacing:-.015em}
+.isp-card ul{margin-top:auto;padding-top:22px;font-variant-numeric:tabular-nums}
+.isp-card li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #C6C6C6;padding:11px 0;line-height:1.3}
+.isp-card li b{font-weight:500;text-align:right}
+.isp-card .mark{background:var(--blue);color:#fff;border-color:#0000;border-radius:12px;margin-inline:-14px;padding-inline:14px}
+.isp-move>svg{display:block;height:44px;margin:12px auto;fill:none;stroke:#fff;stroke-width:3}
+.day{background:#fff;color:#000;color-scheme:light;--soft:#555;--line:#C6C6C6;padding-block:clamp(64px,7.5vw,120px) 0!important}
+.day:has(+.isp-price){padding-bottom:clamp(72px,8vw,128px)!important}
+.day details>p{color:#444}
+.day summary::after{box-shadow:none;background:linear-gradient(#000,#000) center/16px 2px no-repeat,linear-gradient(#000,#000) center/2px 16px no-repeat,#E9EEFF}
+.day details[open] summary::after{background:linear-gradient(#000,#000) center/16px 2px no-repeat,#E9EEFF}
+.isp-cards{display:grid;gap:14px;margin-top:clamp(32px,4vw,56px)}
+.isp-cards .isp-card{background:#E9EEFF}.isp-cards li li{border-color:#B9C4E6}
+.isp-cards .isp-yours{background:var(--blue);color:#fff;justify-content:space-between;align-items:flex-start;gap:32px}
+.isp-proof ul{display:grid;gap:36px 48px;margin-top:clamp(32px,4vw,56px)}
+.isp-proof strong{display:block;font-weight:400;font-size:clamp(44px,4.4vw,70px);line-height:1;letter-spacing:-.05em;color:var(--blue);white-space:nowrap}
+.isp-proof a{text-decoration:underline}
+.isp-proof li p{margin:12px 0 6px;max-width:20em}
+.isp-price{padding-block:clamp(72px,8vw,128px)!important}.isp-price h2{max-width:11em}
+@media(min-width:700px){.isp-cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.isp-top{grid-template-columns:1.15fr 1fr;gap:clamp(48px,6vw,110px)}.isp-cards,.isp-proof ul{grid-template-columns:repeat(3,1fr)}}
 
 /* Inner pages */
 .pagehead,.booking{padding-top:clamp(140px,15vw,230px)!important}
